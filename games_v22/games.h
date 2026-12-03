@@ -52,7 +52,7 @@ typedef struct {
 } save_t;
 
 /* ---- per-game state ---- */
-typedef struct { uint8_t x[256], y[256]; uint16_t len; uint8_t dir, ndir, fx, fy, wait, speed, level, grow_pend; } snake_t;
+typedef struct { uint8_t x[256], y[256]; uint16_t len; uint8_t dir, ndir, fx, fy, wait, speed, level, grow_pend, bx, by, b_ticks, eaten; } snake_t;
 typedef struct {                                   /* jserv/tetris (MIT) */
     uint8_t board[22][14];                         /* GAME_BOARD 20x12 + wall frame */
     int8_t  ox, oy; uint8_t type, orient, has, next, next_orient;

@@ -374,12 +374,17 @@ static void on_key(app_t *a, uint8_t k) {
     /* SC_PLAY */
     if (k == KEY_RSK) {
         timer_stop(a);
-        if (!a->over && k_games[a->game]->tick && a->score > a->sv.best[a->game]) {   /* action games keep the score */
+        if (!a->over && !(k_games[a->game]->flags & (GF_WINS | GF_LOWER)) && a->score > a->sv.best[a->game]) {
             a->sv.best[a->game] = a->score; g_save(a);
         }
         a->screen = SC_LIST; return;
     }
-    if (k == KEY_LSK) { start_game(a, a->game); return; }
+    if (k == KEY_LSK) {
+        if (!a->over && !(k_games[a->game]->flags & (GF_WINS | GF_LOWER)) && a->score > a->sv.best[a->game]) {
+            a->sv.best[a->game] = a->score; g_save(a);
+        }
+        start_game(a, a->game); return;
+    }
     if (a->game == 0 && (k == KEY_0 || k == KEY_HASH)) { timer_stop(a); a->screen = SC_SNAKE_SET; a->sel = 0; return; }
     if (a->paused) { a->paused = 0; timer_start(a); return; }
     if (a->over) { if (g_is_ok(k)) start_game(a, a->game); return; }
@@ -413,6 +418,9 @@ static uint32_t win_proc(uint32_t win, uint32_t msg, uint32_t param) {
         return 1;
     case MSG_CLOSE_WINDOW:
         timer_stop(a);
+        if (a->screen == SC_PLAY && !a->over && !(k_games[a->game]->flags & (GF_WINS | GF_LOWER)) && a->score > a->sv.best[a->game]) {
+            a->sv.best[a->game] = a->score; g_save(a);
+        }
         FN_MMIDEFAULT_AllowTurnOffBackLight(1);
         a->magic = 0;
         FN_SCI_FREE(a, "games.c", 1);

@@ -10,12 +10,21 @@ static void sn_food(app_t *a) {
         if (!hit) { s->fx = fx; s->fy = fy; return; }
     }
 }
+static void sn_bonus_spawn(app_t *a) {
+    snake_t *s = &a->u.sn;
+    for (int t = 0; t < 200; t++) {
+        uint8_t bx = (uint8_t)g_rnd(a, 16), by = (uint8_t)g_rnd(a, 16);
+        int hit = (bx == s->fx && by == s->fy);
+        for (uint16_t i = 0; !hit && i < s->len; i++) if (s->x[i] == bx && s->y[i] == by) hit = 1;
+        if (!hit) { s->bx = bx; s->by = by; s->b_ticks = 180; return; }
+    }
+}
 static void sn_init(app_t *a) {
-    static const uint8_t spd_tbl[4] = { 4, 6, 2, 1 };
+    static const uint8_t spd_tbl[4] = { 7, 10, 4, 2 };
     snake_t *s = &a->u.sn;
     s->len = 3; s->dir = s->ndir = D_RIGHT;
     s->speed = spd_tbl[a->sv.sn_speed & 3];
-    s->level = 1; s->grow_pend = 0;
+    s->level = 1; s->grow_pend = 0; s->b_ticks = 0; s->eaten = 0;
     for (int i = 0; i < 3; i++) { s->x[i] = (uint8_t)(8 - i); s->y[i] = 8; }
     sn_food(a);
 }
@@ -25,6 +34,7 @@ static void sn_key(app_t *a, int k) {
 }
 static void sn_step(app_t *a) {
     snake_t *s = &a->u.sn;
+    if (s->b_ticks > 0) s->b_ticks--;
     if (++s->wait < s->speed) return;
     s->wait = 0; s->dir = s->ndir;
     int nx = (int)s->x[0] + (s->dir == D_RIGHT) - (s->dir == D_LEFT);
@@ -36,16 +46,24 @@ static void sn_step(app_t *a) {
     }
     for (uint16_t i = 0; i + 1 < s->len; i++) if (s->x[i] == nx && s->y[i] == ny) { g_finish(a, 0); return; }
     int eat = (nx == s->fx && ny == s->fy);
+    int eat_b = (s->b_ticks > 0 && nx == s->bx && ny == s->by);
     if (eat) s->grow_pend = (uint8_t)(s->grow_pend + (a->sv.sn_grow ? 2 : 1));
+    if (eat_b && s->grow_pend < 200) s->grow_pend++;
     if (s->grow_pend && s->len < 250) { s->len++; s->grow_pend--; }
     for (int i = (int)s->len - 1; i > 0; i--) { s->x[i] = s->x[i - 1]; s->y[i] = s->y[i - 1]; }
     s->x[0] = (uint8_t)nx; s->y[0] = (uint8_t)ny;
+    if (eat_b) {
+        a->score += 20u + ((uint32_t)s->b_ticks * 80u) / 180u;
+        s->b_ticks = 0;
+    }
     if (eat) {
         a->score += a->sv.sn_grow ? 20u : 10u;
+        s->eaten++;
         s->level = (uint8_t)(1 + (s->len - 3) / 5);
         uint8_t min_spd = (a->sv.sn_speed == 3) ? 1 : 2;
-        if (s->len % 8 == 0 && s->speed > min_spd) s->speed--;
+        if ((s->eaten & 3u) == 0 && s->speed > min_spd) s->speed--;
         sn_food(a);
+        if ((s->eaten % 5u) == 0 && s->b_ticks == 0) sn_bonus_spawn(a);
     }
 }
 static void sn_draw(app_t *a) {
@@ -54,15 +72,24 @@ static void sn_draw(app_t *a) {
     if (a->sv.sn_walls) g_fill(a, 6, 58, 228, 228, RGB(200,50,50));
     g_fill(a, 8, 60, 224, 224, RGB(10,15,10));
     g_fill(a, 8 + s->fx * 14 + 2, 60 + s->fy * 14 + 2, 10, 10, RGB(240,60,60));
+    if (s->b_ticks > 0 && (s->b_ticks > 40 || (s->b_ticks & 4))) {
+        g_fill(a, 8 + s->bx * 14 + 1, 60 + s->by * 14 + 1, 12, 12, RGB(255,215,0));
+        g_fill(a, 8 + s->bx * 14 + 4, 60 + s->by * 14 + 4, 6, 6, RGB(255,255,220));
+    }
     for (uint16_t i = 0; i < s->len; i++)
         g_fill(a, 8 + s->x[i] * 14 + 1, 60 + s->y[i] * 14 + 1, 12, 12, i ? RGB(60,200,60) : RGB(160,255,160));
     int rk = (s->level >= 7) ? 3 : (s->level >= 4) ? 2 : (s->level >= 2) ? 1 : 0;
+    if (s->b_ticks > 0) {
+        int bw = (s->b_ticks * 38) / 180;
+        g_fill(a, 88, 286, 38, 5, RGB(40,55,40));
+        if (bw > 0) g_fill(a, 88, 286, bw, 5, RGB(255,215,0));
+    }
     g_text(a, 130, 281, 102, 15, ranks[rk], RGB(180,255,180), 12, ALIGN_RIGHT_VMID);
     g_text(a, 46, 281, 42, 15, "שלב", C_WHITE, 12, ALIGN_RIGHT_VMID);
     g_num(a, 8, 281, 36, 15, s->level, RGB(255,230,150), 12, ALIGN_LEFT_VMID);
 }
 const game_t game_snake = { "נחש", "חצים לכיוון, 0: הגדרות נחש (מהירות/קירות).",
-    IC_SNAKE, CAT_ACTION, 5, 0, RGB(20,30,20), RGB(40,110,40), sn_init, sn_key, sn_step, sn_draw };
+    IC_SNAKE, CAT_ACTION, 3, 0, RGB(20,30,20), RGB(40,110,40), sn_init, sn_key, sn_step, sn_draw };
 
 /* ================= Falling blocks - port of jserv/tetris game.c (MIT) ================= */
 #define BW 12
