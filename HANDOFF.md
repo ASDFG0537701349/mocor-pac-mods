@@ -42,6 +42,7 @@ All firmware mods run Thumb-2 (`-mcpu=cortex-a7 -mthumb -mno-unaligned-access -O
    - `build_v21.py`: hides Settings #6 (`0xB0F20` Mobile Data, `SET_COUNT 12 -> 11`) and moves Games (`0xB0C00`) to Main Menu slot 0.
 
 ## 4. Build & Verify Commands
+- Latest `v23` PAC (`TEST_6_holybooks_plus_epub_v23.pac`, see `REPORT_v23.md`): `python build_v23.py`
 - Build `v21` PAC: `python build_v21.py`
 - Verify `v21` PAC (Unicorn): `python verify_v21.py`
 - Compile `games_v22` only: `python -c "import build_v22 as b; print(b.build()[2])"`
