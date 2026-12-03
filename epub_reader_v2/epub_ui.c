@@ -2079,6 +2079,7 @@ static void on_close(app_t *a) {
 static uint32_t EpubWinProc(MMI_WIN_ID_T win, MMI_MESSAGE_ID_E msg, void *param) {
     (void)param;
     uint8_t key = (uint8_t)(msg & 0xFF);
+    if (key == KEY_WEB) key = KEY_OK;
     int is_key = ((msg & 0xFB00) == 0xFA00);
     if (is_key && key == KEY_RED) return 0;              /* hang-up/home always goes to the OS */
 

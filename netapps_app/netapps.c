@@ -251,6 +251,7 @@ static uint32_t dial_win_proc(uint32_t win, uint32_t msg, uint32_t param) {
     if (msg == MSG_CLOSE_WINDOW) { a->magic = 0; FN_SCI_FREE(a, "netapps", 3); return 1; }
     if ((msg & 0xFB00u) == 0xFA00u) {
         uint8_t k = (uint8_t)(msg & 0xFFu);
+        if (k == KEY_WEB) k = KEY_OK;
         if (k == KEY_RED) return 0;
         if (a->scr == 0) {
             if (k == KEY_RSK) { FN_MMK_CloseWin(win); return 1; }

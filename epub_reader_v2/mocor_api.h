@@ -112,6 +112,7 @@ typedef struct { uint32_t msg_id; uint32_t data; } MMI_WIN_TAB_ITEM_T;
 #define KEY_OK     0x16
 #define KEY_RSK    0x17
 #define KEY_RED    0x18
+#define KEY_WEB    0x1B   /* Center square key (SCI_VK_WEB) */
 
 #define ALIGN_LEFT_VMID   6
 #define ALIGN_RIGHT_VMID  7

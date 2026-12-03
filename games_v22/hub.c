@@ -428,6 +428,7 @@ static uint32_t win_proc(uint32_t win, uint32_t msg, uint32_t param) {
     }
     if ((msg & 0xFB00u) == 0xFA00u) {
         uint8_t k = (uint8_t)(msg & 0xFFu);
+        if (k == KEY_WEB) k = KEY_OK;
         if (k == KEY_RED) return 0;
         if (a->screen == SC_HOME && k == KEY_RSK) { FN_MMK_CloseWin(win); return 1; }   /* a may be freed */
         a->rng ^= (uint32_t)k * 0x01000193u;
