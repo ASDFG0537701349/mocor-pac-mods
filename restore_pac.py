@@ -6,6 +6,7 @@ DL = os.path.join(os.path.expanduser("~"), "Downloads")
 os.makedirs(DL, exist_ok=True)
 
 PACS = [
+    ("v24_zim.pac.xz", "TEST_6_holybooks_plus_epub_v24_zim.pac", "664e769a9c0723dd48fe4e87f36fd7adf9e569ec4d83736bc3cb7e7aa3ecefd6"),
     ("v20_base.pac.xz", "TEST_6_holybooks_plus_epub_v20_browser_data.pac", "9f652b70bfb382655e67a6399fa68b1221a5d133ee5d835cb869b02913745cca"),
     ("v23_latest.pac.xz", "TEST_6_holybooks_plus_epub_v23.pac", "f2977e40a3554f4bd016fe18733900bf3ac326192a789b3d307ff3ef75c7bc74"),
 ]
