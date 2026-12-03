@@ -19,7 +19,7 @@
  * Design rules: no .data/.bss (state lives in the heap ctx), byte-only
  * unaligned reads, key handlers only update state + PostMsg(FULL_PAINT).
  */
-#include "..\epub_reader_v2\mocor_api.h"
+#include "../epub_reader_v2/mocor_api.h"
 
 #define APP_MAGIC   0x4D415053u /* "MAPS" */
 #define WIN_ID_MAPS 0x00330079u
@@ -568,8 +568,10 @@ static void scan_maps(maps_t *a) {
     a->nfiles = 0; a->card = 0; a->sel = 0; a->top = 0;
     scan_dir(a, "E:\\");
     scan_dir(a, "E:\\maps\\");
+    scan_dir(a, "E:\\Downloads\\");
     scan_dir(a, "D:\\");
     scan_dir(a, "D:\\maps\\");
+    scan_dir(a, "D:\\Downloads\\");
 }
 
 static void show_msg(maps_t *a, uint8_t m) { a->mode = MODE_MSG; a->msg = m; }
@@ -943,7 +945,7 @@ static void draw_hud(maps_t *a) {
     fill_bar(a, 0, SK_Y, LCD_W, LCD_H - SK_Y, COL_HDR);
     static const uint16_t wl[] = { 0x05DE,0x05E4,0x05D5,0x05EA };                        /* מפות */
     static const uint16_t wr[] = { 0x05D9,0x05E6,0x05D9,0x05D0,0x05D4 };                   /* יציאה */
-    if (a->nfiles > 1) draw_wstr(4, SK_Y, 90, LCD_H - SK_Y, wl, 4, COL_WHITE, 12, ALIGN_LEFT_VMID);
+    if (a->nfiles >= 1) draw_wstr(4, SK_Y, 90, LCD_H - SK_Y, wl, 4, COL_WHITE, 12, ALIGN_LEFT_VMID);
     draw_wstr(LCD_W - 94, SK_Y, 90, LCD_H - SK_Y, wr, 5, COL_WHITE, 12, ALIGN_RIGHT_VMID);
     static const uint16_t wm[] = { '2','4','6','8',' ','/',' ','*','#' };
     draw_wstr(94, SK_Y, 52, LCD_H - SK_Y, wm, 9, COL_WHITE, 11, ALIGN_CENTER_VMID);
@@ -1129,7 +1131,7 @@ static uint32_t win_proc(uint32_t win, uint32_t msg, uint32_t param) {
             return 0;
         }
         if (k == KEY_LSK) {
-            if (a->nfiles > 1) {
+            if (a->nfiles >= 1) {
                 a->mode = MODE_LIST;
                 if (a->cur_file < a->nfiles) a->sel = (uint8_t)a->cur_file;
                 FN_MMK_PostMsg(win, MSG_FULL_PAINT, NULL, 0);
