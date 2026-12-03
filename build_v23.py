@@ -176,6 +176,8 @@ def main():
     for va in MAIN_ICO_SITES:
         patch(pac, va, enc_branch(va, 0x88FC14D8, True), enc_branch(va, gsym["MainMenu_LoadIconsHook"], True),
               f"MainMenu icon loader {va:#x} -> MainMenu_LoadIconsHook", log)
+    patch(pac, 0x88F761F6, bytes.fromhex("2ad1174b"), bytes.fromhex("e9d029e0"),
+          "MainMenu[5] bypass Vaada RLE icon -> use custom ARGB icon", log)
     SI = b21.SET_ITEMS
     for k in range(5, 11):
         pac[off(SI + k * SL):off(SI + (k + 1) * SL)] = pac[off(SI + (k + 1) * SL):off(SI + (k + 2) * SL)]
