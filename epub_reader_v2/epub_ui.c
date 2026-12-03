@@ -709,7 +709,7 @@ static void pimg_load(app_t *a, uint8_t mode, uint32_t val) {
     pimg_free(a);
     if (a->book.fmt != DOC_FMT_PDF || !a->book.pdf) return;
     uint8_t want = a->rec.pad[0];
-    if (want == 1 || (want == 0 && !page_has_no_text(a))) return;
+    if (want == 1) return;
     if (a->pimg_zoom > 4) a->pimg_zoom = 0;
     int rc;
     uint32_t oh = 0;
