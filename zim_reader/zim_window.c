@@ -24,7 +24,8 @@ static pal_key_t key_from_code(uint8_t code) {
     case KEY_DOWN: return PAL_KEY_DOWN;
     case KEY_LEFT: return PAL_KEY_LEFT;
     case KEY_RIGHT: return PAL_KEY_RIGHT;
-    case KEY_OK: return PAL_KEY_OK;
+    case KEY_OK:
+    case KEY_WEB: return PAL_KEY_OK;
     case KEY_LSK: return PAL_KEY_SOFT_LEFT;
     case KEY_RSK: return PAL_KEY_SOFT_RIGHT;
     case KEY_STAR: return PAL_KEY_STAR;

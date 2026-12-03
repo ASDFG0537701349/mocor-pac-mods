@@ -643,7 +643,7 @@ static void render_search(const kiwix_app_t *app, const kx_theme_palette_t *th, 
     draw_softkeys(th, sw, sh,
                   app->deep_search_mode ? "\xD7\x94\xD7\x9E\xD7\xA9\xD7\x9A" : "\xD7\x9E\xD7\x95\xD7\xA8\xD7\x97\xD7\x91",
                   "\xD7\xA4\xD7\xAA\xD7\x97",
-                  "\xD7\x97\xD7\x96\xD7\x95\xD7\xA8");
+                  (app->search_input.len > 0) ? "\xD7\x9E\xD7\x97\xD7\xA7" : "\xD7\x97\xD7\x96\xD7\x95\xD7\xA8");
 }
 
 static kx_bool line_has_find_match(const kiwix_app_t *app, int line_idx, kx_bool *out_is_current)
@@ -1249,7 +1249,12 @@ kx_bool kiwix_app_handle_key(kiwix_app_t *app, pal_key_t key, char ch)
         } else if (key == PAL_KEY_SOFT_LEFT) {
             run_deep_title_search(app, app->deep_search_mode);
         } else if (key == PAL_KEY_SOFT_RIGHT || key == PAL_KEY_BACK) {
-            app->screen = app->has_article ? KX_SCR_READER : KX_SCR_HOME;
+            if (app->search_input.len > 0) {
+                kx_keypad_handle_key(&app->search_input, PAL_KEY_HASH, 0, pal_get_ticks_ms());
+                refresh_search(app);
+            } else {
+                app->screen = app->has_article ? KX_SCR_READER : KX_SCR_HOME;
+            }
         } else {
             if (kx_keypad_handle_key(&app->search_input, key, ch, pal_get_ticks_ms())) {
                 refresh_search(app);
@@ -1271,8 +1276,13 @@ kx_bool kiwix_app_handle_key(kiwix_app_t *app, pal_key_t key, char ch)
             kx_keypad_clear(&app->find_input);
             refresh_find_in_page(app);
         } else if (key == PAL_KEY_SOFT_RIGHT || key == PAL_KEY_BACK) {
-            app->find_banner_active = KX_FALSE;
-            app->screen = KX_SCR_READER;
+            if (app->find_input.len > 0) {
+                kx_keypad_handle_key(&app->find_input, PAL_KEY_HASH, 0, pal_get_ticks_ms());
+                refresh_find_in_page(app);
+            } else {
+                app->find_banner_active = KX_FALSE;
+                app->screen = KX_SCR_READER;
+            }
         } else if (kx_keypad_handle_key(&app->find_input, key, ch, pal_get_ticks_ms())) {
             refresh_find_in_page(app);
         }
