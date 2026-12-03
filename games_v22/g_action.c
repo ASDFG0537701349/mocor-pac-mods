@@ -57,9 +57,9 @@ static void sn_draw(app_t *a) {
     for (uint16_t i = 0; i < s->len; i++)
         g_fill(a, 8 + s->x[i] * 14 + 1, 60 + s->y[i] * 14 + 1, 12, 12, i ? RGB(60,200,60) : RGB(160,255,160));
     int rk = (s->level >= 7) ? 3 : (s->level >= 4) ? 2 : (s->level >= 2) ? 1 : 0;
-    g_text(a, 130, 284, 102, 12, ranks[rk], RGB(180,255,180), 12, ALIGN_RIGHT_VMID);
-    g_text(a, 46, 284, 42, 12, "שלב", C_WHITE, 12, ALIGN_RIGHT_VMID);
-    g_num(a, 8, 284, 36, 12, s->level, RGB(255,230,150), 12, ALIGN_LEFT_VMID);
+    g_text(a, 130, 281, 102, 15, ranks[rk], RGB(180,255,180), 12, ALIGN_RIGHT_VMID);
+    g_text(a, 46, 281, 42, 15, "שלב", C_WHITE, 12, ALIGN_RIGHT_VMID);
+    g_num(a, 8, 281, 36, 15, s->level, RGB(255,230,150), 12, ALIGN_LEFT_VMID);
 }
 const game_t game_snake = { "נחש", "חצים לכיוון, 0: הגדרות נחש (מהירות/קירות).",
     IC_SNAKE, CAT_ACTION, 5, 0, RGB(20,30,20), RGB(40,110,40), sn_init, sn_key, sn_step, sn_draw };
@@ -381,9 +381,9 @@ static void sh_draw(app_t *a) {
     }
     g_fill(a, s->tank, TANK_Y + 6, 24, 10, RGB(90,200,120));
     g_fill(a, s->tank + 9, TANK_Y, 6, 7, RGB(90,200,120));
-    g_fill(a, 0, TANK_Y + 18, LCD_W, BOT - TANK_Y - 18, RGB(110,100,90));
-    g_text(a, 170, TANK_Y + 18, 60, 10, "גל", C_WHITE, 12, ALIGN_RIGHT_VMID);
-    g_num(a, 140, TANK_Y + 18, 28, 10, s->wave, RGB(255,230,150), 12, ALIGN_LEFT_VMID);
+    g_fill(a, 0, TANK_Y + 16, LCD_W, BOT - TANK_Y - 16, RGB(110,100,90));
+    g_text(a, 170, TANK_Y + 16, 60, BOT - TANK_Y - 16, "גל", C_WHITE, 12, ALIGN_RIGHT_VMID);
+    g_num(a, 140, TANK_Y + 16, 28, BOT - TANK_Y - 16, s->wave, RGB(255,230,150), 12, ALIGN_LEFT_VMID);
     for (int i = 0; i < s->hp; i++) g_fill(a, 228 - i * 12, 58, 8, 8, RGB(240,70,70));
 }
 const game_t game_shooter = { "מגן החלל", "4/6 תזוזה, 5 או 2 ירי. פגע בחלליות והתחמק מהפצצות.",

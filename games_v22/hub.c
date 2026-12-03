@@ -81,7 +81,7 @@ static void draw_w(int x, int y, int w, int h, const uint16_t *ws, uint32_t len,
     GUISTR_STYLE_T st;
     g_zero(&st, sizeof(st));
     FN_GUISTR_STYLE_Init(&st, align, font, col);
-    FN_GUISTR_DrawTextInRect(LCD_DEV_MAIN, &r, &r, &ms, &st, GUISTR_STATE_STD, -1);
+    FN_GUISTR_DrawTextInRect(LCD_DEV_MAIN, &r, &r, &ms, &st, 0x01u | GUISTR_STATE_WORDBREAK, -1);
 }
 
 /* UTF-8 (1..3 byte sequences) -> UTF-16 into a->wbuf */
@@ -226,7 +226,7 @@ static void render_home(app_t *a) {
         g_num(a, 14, y + 36, 40, 26, cat_games((uint8_t)c, 0), on ? C_WHITE : C_TXT, 14, ALIGN_LEFT_VMID);
         g_text(a, 40, y + 36, 130, 26, "משחקים", on ? C_WHITE : C_TXT, 14, ALIGN_RIGHT_VMID);
     }
-    g_text(a, 10, 280, 220, 16, "אישור או שמאלי - בחירה   # - שיאים", C_TXT, 12, ALIGN_CENTER_VMID);
+    g_text(a, 6, 278, 228, 18, "אישור / שמאלי - בחירה   # - שיאים", C_TXT, 12, ALIGN_CENTER_VMID);
     softkeys(a, "בחר", "יציאה", C_BAR, 1);
 }
 
@@ -246,7 +246,7 @@ static void render_list(app_t *a) {
         uint32_t b = a->sv.best[idx[i]];
         if (b) g_num(a, 8, y, 52, 29, b, on ? RGB(255,230,150) : RGB(120,90,20), 14, ALIGN_LEFT_VMID);
     }
-    if (a->sel < n) g_text(a, 6, 274 - 6, 228, 26, k_games[idx[a->sel]]->help, C_TXT, 13, ALIGN_RIGHT_VMID);
+    if (a->sel < n) g_text(a, 6, 268, 228, 28, k_games[idx[a->sel]]->help, C_TXT, 12, ALIGN_RIGHT_VMID);
     softkeys(a, "שחק", "חזור", C_BAR, 1);
 }
 
@@ -254,8 +254,8 @@ static void render_scores(app_t *a) {
     uint8_t idx[N_GAMES]; uint32_t n = cat_games(a->cat, idx);
     g_fill(a, 0, STATUS_H, LCD_W, BOT - STATUS_H, C_BG);
     g_fill(a, 0, HDR_Y, LCD_W, 32, C_BAR);
-    g_text(a, 10, HDR_Y, 100, 32, "שיאים:", C_WHITE, 16, ALIGN_LEFT_VMID);
-    g_text(a, 90, HDR_Y, 140, 32, k_cat_name[a->cat], RGB(255,230,150), 16, ALIGN_RIGHT_VMID);
+    g_text(a, 10, HDR_Y, 76, 32, "שיאים:", C_WHITE, 16, ALIGN_LEFT_VMID);
+    g_text(a, 88, HDR_Y, 142, 32, k_cat_name[a->cat], RGB(255,230,150), 16, ALIGN_RIGHT_VMID);
     uint32_t total = 0;
     for (uint32_t i = 0; i < n; i++) {
         uint8_t gi = idx[i];
@@ -307,14 +307,14 @@ static void render_play(app_t *a) {
     g_text(a, 60, HDR_Y, 120, 32, g->name, C_WHITE, 16, ALIGN_CENTER_VMID);
     g_num(a, 6, HDR_Y, 56, 32, a->score, C_WHITE, 16, ALIGN_LEFT_VMID);
     uint32_t b = a->sv.best[a->game];
-    g_text(a, 196, HDR_Y, 40, 32, "שיא", RGB(255,230,150), 13, ALIGN_RIGHT_VMID);
-    g_num(a, 176, HDR_Y, 26, 32, b, RGB(255,230,150), 13, ALIGN_LEFT_VMID);
+    g_text(a, 202, HDR_Y, 34, 32, "שיא", RGB(255,230,150), 13, ALIGN_RIGHT_VMID);
+    g_num(a, 166, HDR_Y, 34, 32, b, RGB(255,230,150), 13, ALIGN_LEFT_VMID);
     g->draw(a);
     if (a->over || a->paused) {
         g_fill(a, 24, 136, 192, 64, RGB(30,30,30));
         g_fill(a, 26, 138, 188, 60, a->over == 2 ? RGB(30,110,50) : RGB(60,60,60));
         g_text(a, 26, 138, 188, 32, a->paused ? "מושהה" : a->over == 2 ? "כל הכבוד!" : "המשחק נגמר", C_WHITE, 20, ALIGN_CENTER_VMID);
-        g_text(a, 26, 168, 188, 28, a->paused ? "לחץ על מקש להמשך" : "5 - שוב   ימני - רשימה", C_WHITE, 13, ALIGN_CENTER_VMID);
+        g_text(a, 26, 168, 188, 28, a->paused ? "לחץ על מקש להמשך" : "אישור - שוב   ימני - רשימה", C_WHITE, 12, ALIGN_CENTER_VMID);
     }
     softkeys(a, "חדש", "חזור", g->bar, 0);
 }

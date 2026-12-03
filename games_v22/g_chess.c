@@ -64,8 +64,8 @@ static void ch_draw(app_t *a) {
         if (p & MCUMAX_BLACK) g_icon(a, g_pieces[t - 1], px + 2, py + 2, 2, RGB(25,25,25));
         else { g_icon(a, g_pieces[t - 1], px + 3, py + 3, 2, RGB(40,40,40)); g_icon(a, g_pieces[t - 1], px + 2, py + 2, 2, C_WHITE); }
     }
-    g_text(a, 4, 278, 232, 18, c->state == CS_THINK ? "הטלפון חושב..." : c->state == CS_CHECK ? "שח! תורך (לבן)" : "תורך (לבן): 5 בחר, 5 הזז",
-           C_WHITE, 14, ALIGN_CENTER_VMID);
+    g_text(a, 4, 276, 232, 20, c->state == CS_THINK ? "הטלפון חושב..." : c->state == CS_CHECK ? "שח! תורך (לבן)" : "תורך (לבן): אישור בחר/הזז",
+           C_WHITE, 12, ALIGN_CENTER_VMID);
 }
 const game_t game_chess = { "שחמט", "אתה הלבן נגד הטלפון. חצים לסמן, 5 לבחור כלי ו-5 ביעד. 0 ביטול בחירה.",
     IC_CHESS, CAT_BOARD, 0, GF_WINS, RGB(60,45,35), RGB(90,60,40), ch_init, ch_key, ch_step, ch_draw };

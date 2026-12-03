@@ -80,7 +80,7 @@ static void c4_draw(app_t *a) {
         uint16_t col = v == 1 ? RGB(235,55,55) : v == 2 ? RGB(245,215,45) : RGB(15,25,45);
         g_fill(a, 18 + c * 30, 76 + r * 30, 24, 24, col);
     }
-    g_text(a, 4, 266, 232, 24, g->think ? "הטלפון חושב..." : "ימינה/שמאלה עמודה, 5 הפל", C_WHITE, 14, ALIGN_CENTER_VMID);
+    g_text(a, 4, 266, 232, 24, g->think ? "הטלפון חושב..." : "חצים עמודה  |  אישור להפיל", C_WHITE, 12, ALIGN_CENTER_VMID);
 }
 const game_t game_c4 = { "ארבע בשורה", "צור רצף של 4 לפני הטלפון. 4/6 לבחור, 5 להפיל.",
     IC_C4, CAT_BOARD, 0, GF_WINS, RGB(15,25,45), RGB(30,75,180), c4_init, c4_key, c4_step, c4_draw };
@@ -168,7 +168,7 @@ static void rv_draw(app_t *a) {
         if (v) g_fill(a, px + 4, py + 4, 19, 19, v == 1 ? RGB(20,20,20) : C_WHITE);
         else if (!g->think && rv_flips(g->b, r, c, 1, 0)) g_fill(a, px + 11, py + 11, 5, 5, RGB(140,220,140));
     }
-    g_text(a, 4, 278, 232, 18, g->think ? "הטלפון חושב..." : "אתה השחור: חצים לסמן, 5 להניח", C_WHITE, 14, ALIGN_CENTER_VMID);
+    g_text(a, 4, 276, 232, 20, g->think ? "הטלפון חושב..." : "חצים לסמן  |  אישור להניח", C_WHITE, 12, ALIGN_CENTER_VMID);
 }
 const game_t game_reversi = { "רברסי", "הפוך את הכלים של הטלפון. תפוס פינות! 5 להניח.",
     IC_REVERSI, CAT_BOARD, 0, GF_WINS, RGB(15,50,25), RGB(25,100,45), rv_init, rv_key, rv_step, rv_draw };
@@ -257,7 +257,7 @@ static void ck_draw(app_t *a) {
         g_fill(a, px + 5, py + 5, 18, 18, col);
         if (ck_king(v)) g_fill(a, px + 10, py + 10, 8, 8, RGB(240,195,30));
     }
-    g_text(a, 4, 278, 232, 18, g->think ? "הטלפון חושב..." : "אתה הלבן: 5 לבחור כלי ו-5 להזיז", C_WHITE, 14, ALIGN_CENTER_VMID);
+    g_text(a, 4, 276, 232, 20, g->think ? "הטלפון חושב..." : "אישור לבחור ולהזיז (לבן)", C_WHITE, 12, ALIGN_CENTER_VMID);
 }
 const game_t game_checkers = { "דמקה", "אכול את כלי הטלפון והגיע למלכה. 5 בחר/הזז, 0 ביטול.",
     IC_CHECKERS, CAT_BOARD, 0, GF_WINS, RGB(50,35,25), RGB(110,70,40), ck_init, ck_key, ck_step, ck_draw };
