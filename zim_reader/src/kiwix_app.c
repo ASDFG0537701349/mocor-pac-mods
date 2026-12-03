@@ -46,7 +46,7 @@ static void load_config(kiwix_app_t *app)
     buf[got] = '\0';
 
     if (sscanf(buf, "%d %d %d", &fs, &sp, &th) == 3) {
-        if (fs >= 0 && fs <= 3) app->font_size = (pal_font_size_t)fs;
+        if (fs >= 0 && fs < PAL_FONT_COUNT) app->font_size = (pal_font_size_t)fs;
         if (sp >= 0 && sp <= 2) app->line_spacing = (kx_spacing_id_t)sp;
         if (th >= 0 && th <= 2) app->theme_id = (kx_theme_id_t)th;
     }
@@ -1331,7 +1331,7 @@ kx_bool kiwix_app_handle_key(kiwix_app_t *app, pal_key_t key, char ch)
             app->screen = KX_SCR_FIND_IN_PAGE;
             refresh_find_in_page(app);
         } else if (key == PAL_KEY_6) {
-            app->font_size = (pal_font_size_t)(((int)app->font_size + 1) % 4);
+            app->font_size = (pal_font_size_t)(((int)app->font_size + 1) % PAL_FONT_COUNT);
             save_config(app);
             rewrap_preserving_position(app);
         } else if (key == PAL_KEY_7) {
@@ -1416,7 +1416,7 @@ kx_bool kiwix_app_handle_key(kiwix_app_t *app, pal_key_t key, char ch)
         else if (key == PAL_KEY_OK || key == PAL_KEY_LEFT || key == PAL_KEY_RIGHT) {
             int delta = (key == PAL_KEY_LEFT) ? -1 : 1;
             if (app->settings_sel == 0) {
-                app->font_size = (pal_font_size_t)(((int)app->font_size + delta + 4) % 4);
+                app->font_size = (pal_font_size_t)(((int)app->font_size + delta + PAL_FONT_COUNT) % PAL_FONT_COUNT);
                 rewrap_preserving_position(app);
             } else if (app->settings_sel == 1) {
                 app->line_spacing = (kx_spacing_id_t)(((int)app->line_spacing + delta + 3) % 3);

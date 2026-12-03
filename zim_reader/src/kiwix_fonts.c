@@ -79,7 +79,7 @@ static const kx_theme_palette_t g_themes[3] = {
     }
 };
 
-static const kx_font_profile_t g_fonts[4] = {
+static const kx_font_profile_t g_fonts[PAL_FONT_COUNT] = {
     {
         PAL_FONT_COMPACT,
         "\xD7\xA7\xD7\x95\xD7\x9E\xD7\xA4\xD7\xA7\xD7\x98\xD7\x99 (12px)", /* קומפקטי */
@@ -103,7 +103,8 @@ static const kx_font_profile_t g_fonts[4] = {
         "\xD7\x92\xD7\x93\xD7\x95\xD7\x9C (20px)", /* גדול */
         "\xD7\x90\xD7\x95\xD7\xAA \xD7\x92\xD7\x93\xD7\x95\xD7\x9C\xD7\x94 \xD7\x95\xD7\x91\xD7\x95\xD7\x9C\xD7\x98\xD7\xAA",
         20, 15, KX_FALSE
-    }
+    },
+    { PAL_FONT_TINY, "קטן מאוד (10px)", "יותר טקסט בכל שורה", 10, 32, KX_FALSE }
 };
 
 const kx_theme_palette_t *kx_get_theme(kx_theme_id_t id)
@@ -116,7 +117,7 @@ const kx_theme_palette_t *kx_get_theme(kx_theme_id_t id)
 const kx_font_profile_t *kx_get_font_profile(pal_font_size_t size)
 {
     int idx = (int)size;
-    if (idx < 0 || idx > 3) idx = (int)PAL_FONT_RECOMMENDED;
+    if (idx < 0 || idx >= PAL_FONT_COUNT) idx = (int)PAL_FONT_RECOMMENDED;
     return &g_fonts[idx];
 }
 

@@ -34,8 +34,15 @@ with tempfile.TemporaryDirectory(prefix="zim-v24-") as sim:
         assert any("chabadpedia" in text for text in labels), labels
     assert not e.violations, e.violations
     e.key(0x16)
+    e.key(0x0C)  # settings (5)
+    e.key(0x03)  # 14 -> 12
+    e.key(0x03)  # 12 -> 10
+    assert any("10px" in line for line in e.paint())
+    assert (card / "kiwix_cfg.txt").read_text().split()[0] == "4"
+    e.key(0x17)
     e.key(0x09)  # main page
     assert any("ברוכים הבאים" in line for line in e.paint())
+    assert any(row["font"] == 10 and "ברוכים" in row["text"] for row in e.texts)
     e.call(0x8836674F, e.wid)
     assert not e.wins and not e.files and not e.blocks
     assert not e.violations

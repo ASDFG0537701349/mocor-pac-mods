@@ -41,7 +41,9 @@ typedef enum {
     PAL_FONT_COMPACT     = 0, /* 12px - dense info & lists */
     PAL_FONT_RECOMMENDED = 1, /* 14px - optimal default balance for V2000 */
     PAL_FONT_COMFORTABLE = 2, /* 16px - comfortable reading */
-    PAL_FONT_LARGE       = 3  /* 20px - large accessibility text */
+    PAL_FONT_LARGE       = 3, /* 20px - large accessibility text */
+    PAL_FONT_TINY = 4, /* appended to preserve saved settings */
+    PAL_FONT_COUNT
 } pal_font_size_t;
 
 typedef enum {

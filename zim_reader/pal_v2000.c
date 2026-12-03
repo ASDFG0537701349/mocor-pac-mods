@@ -160,8 +160,8 @@ void pal_lcd_draw_rect_outline(int x, int y, int w, int h, kx_u16 c) {
     pal_lcd_draw_vline(x, y, h, c); pal_lcd_draw_vline(x + w - 1, y, h, c);
 }
 int pal_lcd_font_height_px(pal_font_size_t size) {
-    static const uint8_t heights[] = {12, 14, 16, 20};
-    return (unsigned)size < 4 ? heights[size] : 14;
+    static const uint8_t heights[] = {12, 14, 16, 20, 10};
+    return (unsigned)size < PAL_FONT_COUNT ? heights[size] : 14;
 }
 void pal_lcd_draw_text_utf8(int x, int y, int w, int h, const char *text,
                             int bytes, kx_u16 fg, kx_u16 bg,
