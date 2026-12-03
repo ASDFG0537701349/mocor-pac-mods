@@ -1,0 +1,67 @@
+Created At: 2026-12-01T10:14:10+02:00
+Completed At: 2026-12-01T10:14:14+02:00
+Command exited with code 0.
+
+Command output:
+=== Strings 0x880c4500..0x880c4700 ===
+  0x880c450c: 'mmisms free srv handle'
+  0x880c4524: 'mmisms MMISMSAPP_HandleDeleteCnf  storage = %d,record_id =%d '
+  0x880c4588: 'mmisms new srv handle save sms'
+  0x880c45b8: 'mmisms SCI_TRACE_LOW SMSHandleSaveCnf result = %d'
+  0x880c45ef: '@SCI_TRACE_LOW MMISMSAPP_ReplaceSms'
+=== Functions around 0x885ee7cc & callers of 0x885ee7cc ===
+  BL 0x885ee7cc @ 0x880c5468
+  BL 0x885ee7cc @ 0x880c5c74
+  BL 0x885ee7cc @ 0x880c5c7c
+  BL 0x885ee7cc @ 0x8839d6f4
+  BL 0x885ee7cc @ 0x885ceaba
+  BL 0x885ee7cc @ 0x885ceac4
+  BL 0x885ee7cc @ 0x885ceb88
+  BL 0x885ee7cc @ 0x885cefca
+  BL 0x885ee7cc @ 0x885cf0ac
+  BL 0x885ee7cc @ 0x88b86fb2
+  BL 0x885ee7cc @ 0x88b87062
+  BL 0x885ee7cc @ 0x88b919c2
+=== 0x88b513b6 & NV size table ===
+  0x88b513b6: push     {r4, lr}
+  0x88b513b8: cmp      r0, #0x40
+  0x88b513ba: mov      r4, r0
+  0x88b513bc: blo      #0x88b513ca
+  0x88b513be: adr      r1, #0xd4
+  0x88b513c0: movw     r2, #0x27a
+  0x88b513c4: adr      r0, #0xdc
+  0x88b513c6: blx      #0x880a1ce4
+  0x88b513ca: ldr      r0, [pc, #0x74]  ; [0x88b51440] = 0x817daaac
+  0x88b513cc: subs     r0, #0x80
+  0x88b513ce: ldrh.w   r0, [r0, r4, lsl #1]
+  0x88b513d2: pop      {r4, pc}
+  0x88b513d4: ldr      r2, [sp, #0xe0]
+  0x88b513d6: ldrh     r1, [r5, #4]
+  0x88b513d8: add      r4, sp, #0x3c0
+  0x88b513da: strh     r5, [r7, #0xa]
+  0x88b513dc: ldrsh    r3, [r6, r5]
+  0x88b513de: ldr      r5, [r5, #0x54]
+  0x88b513e0: ldrsh    r1, [r5, r5]
+  0x88b513e2: strb     r6, [r5, #0x19]
+  0x88b513e4: ldr      r7, [r3, #0x44]
+  0x88b513e6: ldr      r5, [r4, #0x64]
+  0x88b513e8: ldr      r3, [r3, #0x54]
+  0x88b513ea: str      r7, [r5, #0x44]
+  0x88b513ec: ldr      r5, [r6, #0x44]
+  0x88b513ee: ldrsh    r5, [r4, r5]
+  0x88b513f0: str      r1, [r5, #0x44]
+  0x88b513f2: ldrh     r5, [r3, r5]
+  0x88b513f4: strb     r6, [r5, #0x19]
+  0x88b513f6: ldr      r7, [r3, #0x74]
+  0x88b513f8: str      r6, [r4, #0x64]
+  0x88b513fa: str      r3, [r6, #0x54]
+  0x88b513fc: ldrb     r4, [r6, r5]
+  0x88b513fe: movs     r1, #0x20
+  0x88b51400: movs     r0, #0x3d
+  0x88b51402: movs     r0, r6
+  0x88b51404: asrs     r4, r1
+  0x88b51406: strh     r0, [r6, #0xa]
+  0x88b51408: ldr      r5, [pc, #0x134]  ; [0x88b51540] = 0xa0fb124f
+  0x88b5140a: ldrsh    r1, [r1, r5]
+  0x88b5140c: adcs     r5, r1
+  0x88b5140e: ldrsh    r0, [r3, r5]

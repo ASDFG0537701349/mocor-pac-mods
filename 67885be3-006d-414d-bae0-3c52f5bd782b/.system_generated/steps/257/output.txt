@@ -1,0 +1,73 @@
+Created At: 2026-12-01T09:25:23+02:00
+Completed At: 2026-12-01T09:25:32+02:00
+Command exited with code 0.
+
+Command output:
+LabelHook(0x4000F001) -> rc=1, label='קורא EPUB'
+MenuHook(0x000b0b00) -> rc=1, created windows=[28673]
+MSG_OPEN_WINDOW -> rc=1
+MSG_FULL_PAINT -> rc=1, flushes=1, lines_drawn=15
+  [  6, 20] f=13 col=0xce79 al=6: '1/2 0%'
+  [ 84, 20] f=16 col=0xffff al=7: 'פרק א - בראשית'
+  [  8, 52] f=19 col=0x2b9 al=7: "פֶּרֶק א' — בְּרֵאשִׁית"
+  [  8, 74] f=17 col=0x18c3 al=7: 'בְּרֵאשִׁית בָּרָא אֱלֹהִים '
+  [  8, 96] f=17 col=0x18c3 al=7: 'אֵת הַשָּׁמַיִם וְאֵת '
+  [  8,118] f=17 col=0x18c3 al=7: 'הָאָרֶץ. וְהָאָרֶץ הָיְתָה '
+  [  8,140] f=17 col=0x18c3 al=7: 'תֹהוּ וָבֹהוּ & וְחֹשֶׁךְ '
+  [  8,162] f=17 col=0x18c3 al=7: 'עַל פְּנֵי תְהוֹם.'
+  [  8,184] f=17 col=0x18c3 al=7: 'זהו טקסט בדיקה בעברית עם '
+  [  8,206] f=17 col=0x18c3 al=7: 'ניקוד ויישויות HTML כגון אבג '
+  [  8,228] f=17 col=0x18c3 al=7: 'וגם מילים ארוכות לבדיקת '
+  [  8,250] f=17 col=0x18c3 al=7: 'שבירת שורות אוטומטית על מסך '
+  [  6,294] f=15 col=0x18c3 al=6: 'תפריט'
+  [ 82,294] f=13 col=0x18c3 al=8: '# תצוגה'
+  [158,294] f=15 col=0x18c3 al=7: 'חזור'
+
+=== Settings Screen ===
+  [  8, 20] 'הגדרות'
+  [  8, 49] 'בינוני'
+  [ 96, 49] 'גודל כתב'
+  [  8, 73] 'רגיל'
+  [ 96, 73] 'מרווח שורות'
+  [  8, 97] 'רגיל'
+  [ 96, 97] 'מצב תצוגה'
+  [  8,121] 'כחול'
+  [ 96,121] 'צבע כותרות'
+  [  8,145] 'הצג'
+  [ 96,145] 'הצגת ניקוד'
+  [  8,169] 'כבוי'
+  [ 96,169] 'מסך תמיד דלוק'
+  [  6,294] 'שנה'
+  [158,294] 'חזרה'
+
+=== Reader Screen (Night Mode, Nikud Hidden) ===
+  [  6, 20] col=0xce79 al=6: '1/2 0%'
+  [ 84, 20] col=0xffff al=7: 'פרק א - בראשית'
+  [  8, 52] col=0x7e3f al=7: "פרק א' — בראשית"
+  [  8, 74] col=0xdefb al=7: 'בראשית ברא אלהים את השמים '
+  [  8, 96] col=0xdefb al=7: 'ואת הארץ. והארץ היתה תהו '
+  [  8,118] col=0xdefb al=7: 'ובהו & וחשך על פני תהום.'
+  [  8,140] col=0xdefb al=7: 'זהו טקסט בדיקה בעברית עם '
+  [  8,162] col=0xdefb al=7: 'ניקוד ויישויות HTML כגון אבג '
+  [  8,184] col=0xdefb al=7: 'וגם מילים ארוכות לבדיקת '
+  [  8,206] col=0xdefb al=7: 'שבירת שורות אוטומטית על מסך '
+  [  8,228] col=0xdefb al=7: 'המכשיר 240 על 320 פיקסלים.'
+  [  6,294] col=0xdefb al=6: 'תפריט'
+  [ 82,294] col=0xdefb al=8: '# תצוגה'
+  [158,294] col=0xdefb al=7: 'חזור'
+
+=== Chapter 2 Screen ===
+  [  6, 20] col=0xce79 al=6: '2/2 0%'
+  [ 84, 20] col=0xffff al=7: 'פרק ב - שמות'
+  [  8, 52] col=0x7e3f al=7: 'פרק שני — English & Hebrew'
+  [  8, 74] col=0xdefb al=6: 'This is chapter two with '
+  [  8, 96] col=0xdefb al=6: 'mixed English text and '
+  [  8,118] col=0xdefb al=7: 'Hebrew: שלום עליכם ובהצלחה '
+  [  8,140] col=0xdefb al=7: 'בקריאת ספרים בפורמט EPUB '
+  [  8,162] col=0xdefb al=7: 'במכשיר הכשר.'
+  [  6,294] col=0xdefb al=6: 'תפריט'
+  [ 82,294] col=0xdefb al=8: '# תצוגה'
+  [158,294] col=0xdefb al=7: 'חזור'
+
+After MSG_CLOSE_WINDOW: remaining allocations=0
+Saved files in sim_sd: ['EPUB', 'epub_cfg.dat', 'epub_p_430389620.dat']

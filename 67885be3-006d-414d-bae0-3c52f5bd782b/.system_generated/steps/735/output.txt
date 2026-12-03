@@ -1,0 +1,12 @@
+Created At: 2026-12-01T10:44:00+02:00
+Completed At: 2026-12-01T10:44:02+02:00
+Command exited with code 1.
+
+Command output:
+At line:21 char:3
++ " && python "C:\Users\משתמש\.gemini\antigravity\brain\67885be3-006d-4 ...
++   ~~
+The token '&&' is not a valid statement separator in this version.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 

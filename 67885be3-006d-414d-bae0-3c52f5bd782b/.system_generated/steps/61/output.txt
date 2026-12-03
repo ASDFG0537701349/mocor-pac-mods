@@ -1,0 +1,14 @@
+Created At: 2026-12-01T09:05:04+02:00
+Completed At: 2026-12-01T09:05:05+02:00
+Command exited with code 0.
+
+Command output:
+arm-none-eabi-gcc -> None
+arm-none-eabi-ld -> None
+arm-none-eabi-objdump -> None
+clang -> None
+llvm-objdump -> None
+gcc -> None
+python -> C:\Users\משתמש\AppData\Local\Programs\Python\Python313\python.EXE
+nasm -> None
+7z -> None

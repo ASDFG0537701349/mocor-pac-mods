@@ -1,0 +1,130 @@
+Created At: 2026-12-01T09:13:39+02:00
+Completed At: 2026-12-01T09:13:41+02:00
+Command exited with code 0.
+
+Command output:
+=== Disasm 0x88e6ee80..0x88e6f0e0 ===
+  0x88e6ee80: ldr      r3, [r0, #4]
+  0x88e6ee82: movs     r2, #0
+  0x88e6ee84: push.w   {r4, r5, r6, r7, r8, sl, fp, lr}
+  0x88e6ee88: cmp      r3, #5
+  0x88e6ee8a: sub      sp, #0xf8
+  0x88e6ee8c: mov      r4, r0
+  0x88e6ee8e: bls.w    #0x88e6f156
+  0x88e6ee92: str.w    r2, [r0, #0xd10]
+  0x88e6ee96: cmp      r3, #6
+  0x88e6ee98: bne.w    #0x88e6f0e0
+  0x88e6ee9c: add.w    r3, r0, #0x4000
+  0x88e6eea0: mov.w    r7, #0x140
+  0x88e6eea4: ldr.w    r5, [r3, #0x7ac]
+  0x88e6eea8: str.w    r2, [r3, #0x7dc]
+  0x88e6eeac: ldr.w    r1, [r5, #0x6e8]
+  0x88e6eeb0: str.w    r7, [r3, #0x7e0]
+  0x88e6eeb4: ldr      r3, [r1]
+  0x88e6eeb6: cbz      r3, #0x88e6eeda
+  0x88e6eeb8: ldr.w    r6, [r5, #0x6ec]
+  0x88e6eebc: ldr      r3, [r6]
+  0x88e6eebe: cbz      r3, #0x88e6eeda
+  0x88e6eec0: ldr.w    r3, [r5, #0x6f0]
+  0x88e6eec4: ldr      r3, [r3]
+  0x88e6eec6: cbz      r3, #0x88e6eeda
+  0x88e6eec8: ldr.w    r3, [r5, #0x6f4]
+  0x88e6eecc: ldr      r3, [r3]
+  0x88e6eece: cbz      r3, #0x88e6eeda
+  0x88e6eed0: ldr.w    r3, [r5, #0x6f8]
+  0x88e6eed4: cbz      r3, #0x88e6eeda
+  0x88e6eed6: ldr      r3, [r3]
+  0x88e6eed8: cbnz     r3, #0x88e6eefe
+  0x88e6eeda: mov.w    r3, #0x140
+  0x88e6eede: mov.w    r7, #0x800000
+  0x88e6eee2: movs     r2, #0
+  0x88e6eee4: mov      r0, r4
+  0x88e6eee6: strd     r3, r7, [sp]
+  0x88e6eeea: mov      r1, r2
+  0x88e6eeec: movs     r3, #0xf0
+  0x88e6eeee: bl       #0x88ebf536
+  0x88e6eef2: mov      r0, r4
+  0x88e6eef4: add      sp, #0xf8
+  0x88e6eef6: pop.w    {r4, r5, r6, r7, r8, sl, fp, lr}
+  0x88e6eefa: b.w      #0x88e997c4
+  0x88e6eefe: ldr.w    r3, [r5, #0x748]
+  0x88e6ef02: cbz      r3, #0x88e6ef16
+  0x88e6ef04: ldr.w    r3, [r5, #0x700]
+  0x88e6ef08: mov      r1, r2
+  0x88e6ef0a: str      r7, [sp]
+  0x88e6ef0c: str      r3, [sp, #4]
+  0x88e6ef0e: movs     r3, #0xf0
+  0x88e6ef10: bl       #0x88ea1d5e
+  0x88e6ef14: b        #0x88e6eef2
+  0x88e6ef16: ldr.w    r3, [r5, #0x734]
+  0x88e6ef1a: cmp      r3, #4
+  0x88e6ef1c: beq      #0x88e6efd8
+  0x88e6ef1e: bgt      #0x88e6ef36
+  0x88e6ef20: cmp      r3, #2
+  0x88e6ef22: beq      #0x88e6efc8
+  0x88e6ef24: cmp      r3, #3
+  0x88e6ef26: beq      #0x88e6efd0
+  0x88e6ef28: cmp      r3, #1
+  0x88e6ef2a: beq      #0x88e6efc0
+  0x88e6ef2c: mov      r1, r5
+  0x88e6ef2e: mov      r0, r4
+  0x88e6ef30: bl       #0x88e7eaf8
+  0x88e6ef34: b        #0x88e6eef2
+  0x88e6ef36: cmp      r3, #5
+  0x88e6ef38: beq      #0x88e6efe0
+  0x88e6ef3a: cmp      r3, #6
+  0x88e6ef3c: bne      #0x88e6ef2c
+  0x88e6ef3e: ldr      r2, [r6, #0x1c]
+  0x88e6ef40: movs     r7, #0
+  0x88e6ef42: ldr.w    sl, [r5, #0xd24]
+  0x88e6ef46: add.w    r3, r2, #0x14
+  0x88e6ef4a: str      r3, [sp, #0x28]
+  0x88e6ef4c: ldr      r3, [r1, #0x1c]
+  0x88e6ef4e: mov      r1, r5
+  0x88e6ef50: adds     r3, #6
+  0x88e6ef52: lsls     r3, r3, #2
+  0x88e6ef54: str      r3, [sp, #0x2c]
+  0x88e6ef56: add.w    r3, r2, #0x18
+  0x88e6ef5a: str      r3, [sp, #0x24]
+  0x88e6ef5c: movs     r2, #0xac
+  0x88e6ef5e: addw     r3, r5, #0xc7c
+  0x88e6ef62: str      r3, [sp, #0x1c]
+  0x88e6ef64: bl       #0x88e9ea02
+  0x88e6ef68: ldr.w    r3, [r5, #0x704]
+  0x88e6ef6c: movs     r1, #8
+  0x88e6ef6e: ldr      r2, [sp, #0x28]
+  0x88e6ef70: mov      r0, r4
+  0x88e6ef72: str      r3, [sp, #4]
+  0x88e6ef74: ldr      r3, [sp, #0x2c]
+  0x88e6ef76: str      r3, [sp]
+  0x88e6ef78: movs     r3, #0xe0
+  0x88e6ef7a: bl       #0x88ea1d5e
+
+=== Calls to MMK_CreateWin (0x88364011) in 0x88e60000..0x88f20000 ===
+  lit at 0x88ea0050
+  lit at 0x88ea5c70
+  lit at 0x88ea737c
+  lit at 0x88eaed90
+  lit at 0x88eb43f0
+  lit at 0x88eb44d8
+  lit at 0x88ebef5c
+  lit at 0x88ee4818
+  lit at 0x88ee8680
+  lit at 0x88ee9e7c
+  lit at 0x88ef23f4
+  lit at 0x88ef28f0
+  lit at 0x88ef29d4
+  lit at 0x88ef6048
+  lit at 0x88ef9b28
+  lit at 0x88ef9c68
+  lit at 0x88f00b30
+  lit at 0x88f08098
+  lit at 0x88f0b360
+  lit at 0x88f0dc08
+  lit at 0x88f12a74
+  lit at 0x88f14cc8
+  lit at 0x88f18b60
+  lit at 0x88f18cc8
+  lit at 0x88f19920
+  lit at 0x88f1a024
+  BL at 0x88f0c40e -> 0x88364010

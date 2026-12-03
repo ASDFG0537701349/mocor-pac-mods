@@ -1,0 +1,127 @@
+Created At: 2026-12-01T10:12:05+02:00
+Completed At: 2026-12-01T10:12:06+02:00
+Command exited with code 0.
+
+Command output:
+=== Strings in EditSMSWin ===
+  0x880c5613: '@[MMISMS] EditSMSWin_SendSMS sim_num = %d'
+  0x880c5a84: 'MMISMS: MN_DUAL_SYS_MAX'
+  0x880c5a9c: 'MMISMS: MMISMS_MsgIsInDraftBox'
+=== Strings in SigWin ===
+=== Strings in NV ===
+  0x885ee610: 'MMISMS: receive APP_MN_SMS_STATUS_REPORT_IND'
+  0x885ee640: 'MMISMS: receive APP_MN_EDIT_SMS_CNF'
+  0x885ee664: 'MMISMS: receive APP_MN_SMS_MEM_FULL_IND'
+  0x885ee68c: 'MMISMS: receive APP_MN_WRITE_SMS_CNF'
+  0x885ee6b4: 'MMISMS: receive APP_MN_WRITE_SMS_PARAM_CNF'
+  0x885ee6e0: 'MMISMS: receive APP_MN_SET_SMS_RECEIVE_FUNC_CNF'
+  0x885ee710: 'MMISMS: receive APP_MN_SMSCB_MSG_IND'
+  0x885ee738: 'MMISMS: receive APP_MN_SMSCB_MACRO_MSG_IND'
+  0x885ee764: 'MMISMS: receive APP_MN_LTE_WARNING_IND'
+  0x885ee78c: 'MMISMS: receive APP_MN_ETWS_PRIM_IND'
+=== NV table @ 0x88c1a858 (entry 0x15, 0x16) ===
+  idx 0x15: 515 (0x203)
+  idx 0x16: 530 (0x212)
+=== NV table @ 0x88d37c84 (entry 0x15, 0x16) ===
+  idx 0x15: 29801 (0x7469)
+  idx 0x16: 28005 (0x6d65)
+=== 0x880c4284 (0x880c4284..0x880c4310) ===
+  0x880c4284: push.w   {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
+  0x880c4288: mov      r7, r0
+  0x880c428a: mov      r8, r1
+  0x880c428c: adr      r0, #0x2f8
+  0x880c428e: mov      r6, r2
+  0x880c4290: ldr.w    fp, [sp, #0x34]
+  0x880c4294: mov      sb, r3
+  0x880c4296: mov.w    sl, #0
+  0x880c429a: blx      #0x880a1d5c
+  0x880c429e: ldr      r5, [pc, #0x248]
+  0x880c42a0: ldr      r0, [r5, #4]
+  0x880c42a2: cbnz     r0, #0x880c42a8
+  0x880c42a4: bl       #0x880c3a54
+  0x880c42a8: ldr      r0, [pc, #0x23c]
+  0x880c42aa: adds     r0, #8
+  0x880c42ac: str      r0, [sp]
+  0x880c42ae: bl       #0x880c4800
+  0x880c42b2: ldr      r0, [r5, #4]
+  0x880c42b4: bl       #0x88bc6724
+  0x880c42b8: movs     r4, r0
+  0x880c42ba: beq      #0x880c42e4
+  0x880c42bc: str      r4, [r5, #0xc]
+  0x880c42be: movs     r0, #1
+  0x880c42c0: str.w    fp, [r4, #0x1c]
+  0x880c42c4: str      r0, [r4, #8]
+  0x880c42c6: ldr      r1, [sp, #0x30]
+  0x880c42c8: str      r1, [r4, #0x18]
+  0x880c42ca: ldr      r0, [sp, #0x2c]
+  0x880c42cc: str      r0, [r4, #0x20]
+  0x880c42ce: ldr      r0, [sp]
+  0x880c42d0: bl       #0x880c4810
+  0x880c42d4: mov      r0, r7
+  0x880c42d6: bl       #0x885eee02
+  0x880c42da: ldr      r0, [sp, #0x28]
+  0x880c42dc: ubfx     r0, r0, #8, #8
+  0x880c42e0: cbz      r0, #0x880c42e8
+  0x880c42e2: b        #0x880c430a
+  0x880c42e4: movs     r0, #0
+  0x880c42e6: b        #0x880c3cc8
+  0x880c42e8: uxth.w   r0, sb
+  0x880c42ec: ldr      r3, [pc, #0x2b8]
+  0x880c42ee: movs     r2, #1
+  0x880c42f0: mov      r1, r6
+  0x880c42f2: bl       #0x8838ce0e
+  0x880c42f6: ldr      r0, [pc, #0x2b0]
+  0x880c42f8: mov      r1, r8
+  0x880c42fa: movw     r2, #0x1032
+  0x880c42fe: adds     r0, #8
+  0x880c4300: blx      #0x880a1d8c
+  0x880c4304: movs     r0, #0
+  0x880c4306: bl       #0x885ef358
+  0x880c430a: movs     r1, #0
+  0x880c430c: mov      r0, r7
+  0x880c430e: mov      r2, sl
+=== 0x880c43cc (0x880c43cc..0x880c4440) ===
+  0x880c43cc: push.w   {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+  0x880c43d0: sub      sp, #0xbc
+  0x880c43d2: mov      r5, r0
+  0x880c43d4: mov      sb, r1
+  0x880c43d6: mov      r7, r2
+  0x880c43d8: movs     r1, #0xb4
+  0x880c43da: mov      sl, r3
+  0x880c43dc: ldrd     fp, r8, [sp, #0xe8]
+  0x880c43e0: mov      r0, sp
+  0x880c43e2: blx      #0x880a1d84
+  0x880c43e6: adr      r0, #0x208
+  0x880c43e8: blx      #0x880a1d5c
+  0x880c43ec: ldr      r6, [pc, #0xf8]
+  0x880c43ee: ldr      r0, [r6, #4]
+  0x880c43f0: cbnz     r0, #0x880c43f6
+  0x880c43f2: bl       #0x880c3a54
+  0x880c43f6: ldr      r0, [pc, #0xf0]
+  0x880c43f8: adds     r0, #8
+  0x880c43fa: str      r0, [sp, #0xb4]
+  0x880c43fc: bl       #0x880c4800
+  0x880c4400: ldr      r0, [r6, #4]
+  0x880c4402: bl       #0x88bc6724
+  0x880c4406: movs     r4, r0
+  0x880c4408: beq      #0x880c4430
+  0x880c440a: str      r4, [r6, #0xc]
+  0x880c440c: movs     r0, #2
+  0x880c440e: strd     fp, r8, [r4, #0x18]
+  0x880c4412: str      r0, [r4, #8]
+  0x880c4414: ldr      r0, [sp, #0xe4]
+  0x880c4416: str      r0, [r4, #0x20]
+  0x880c4418: ldr      r0, [sp, #0xb4]
+  0x880c441a: bl       #0x880c4810
+  0x880c441e: ldr      r0, [sp, #0xe0]
+  0x880c4420: ldr.w    r8, [pc, #0x184]
+  0x880c4424: add.w    r8, r8, #8
+  0x880c4428: ubfx     r1, r0, #8, #8
+  0x880c442c: cbz      r1, #0x880c4436
+  0x880c442e: b        #0x880c4456
+  0x880c4430: movs     r0, #0
+  0x880c4432: add      sp, #0xbc
+  0x880c4434: b        #0x880c4164
+  0x880c4436: mov      r0, r5
+  0x880c4438: bl       #0x885eee02
+  0x880c443c: uxth.w   r0, sl

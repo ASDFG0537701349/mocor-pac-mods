@@ -1,0 +1,20 @@
+Created At: 2026-12-01T10:19:38+02:00
+Completed At: 2026-12-01T10:19:40+02:00
+Command exited with code 0.
+
+Command output:
+mod7 lang 0: tbl=0x7e2c len=0x351 item0x31 @ 0x8eaba0: b'On/Off\x00\x00Voice mail empty\x00\x00\x00\x00Temp'
+mod7 lang 1: tbl=0x8198 len=0x326 item0x31 @ 0x8eb8dc: b'\x80\x00\x0c\x00\x0f\\:S\x7f^\xadd\x00_sQ\x80\x00\n\x00*g\xbe\x8bn\x7f\xf7S\x01x\x00\x00'
+mod7 lang 2: tbl=0x8504 len=0x32a item0x31 @ 0x8ec574: b'\x80\x00\x0c\x00\x0f\\@S\xe3^\xadd\x8b\x95\xdc\x95\x80\x00\n\x00*g-\x8a\x9a[_\x86\xbcx\x00\x00'
+mod7 lang 3: tbl=0x8870 len=0x6dc item0x31 @ 0x8ed4f0: b"\x80\x00\x16\x00'\x06:\x06D\x06'\x06B\x06/\x00*\x064\x06:\x06J\x06D\x06\x00\x00\x80\x00$\x00"
+mod7 lang 4: tbl=0x8bdc len=0x444 item0x31 @ 0x8eee50: b'Activ\xe9Activ\xe9\x00\x00\x00\x00Messagerie vide\x00'
+mod7 lang 5: tbl=0x8f48 len=0x687 item0x31 @ 0x8f00cc: b"\x80\x00\x12\x00\x1a\t>\t2\tB\t/\x00,\t\x02\t&\t \x00\x00\x00\x80\x00$\x00'\tM\t"
+mod7 lang 6: tbl=0x92b4 len=0x3b2 item0x31 @ 0x8f1944: b'Nyala/Mati\x00\x00Pesan Suara Kosong\x00\x00'
+mod7 lang 7: tbl=0x9620 len=0x3a3 item0x31 @ 0x8f27e4: b'On/off\x00\x00Mel suara kosong\x00\x00\x00\x00Temp'
+mod7 lang 8: tbl=0x998c len=0x408 item0x31 @ 0x8f367c: b'On/off\x00\x00Caixa de voz vazia\x00\x00Mode'
+mod7 lang 9: tbl=0x9cf8 len=0x769 item0x31 @ 0x8f4914: b'On/off\x00\x00\x80\x00*\x00\x13\x04>\x04;\x04>\x04A\x04>\x042\x040\x04O\x04 \x00'
+mod7 lang 10: tbl=0xa064 len=0x3ef item0x31 @ 0x8f644c: b'On/off\x00\x00Correo De Voz Vac\xedo\x00Plan'
+mod7 lang 11: tbl=0xa3d0 len=0x6c0 item0x31 @ 0x8f7670: b'\x80\x00\x10\x00@\x0e\x1b\x0e4\x0e\x14\x0e/\x00\x1b\x0e4\x0e\x14\x0e\x80\x006\x00\x01\x0e2\x0e#\x0e\x1d\x0e'
+mod7 lang 12: tbl=0xa73c len=0x718 item0x31 @ 0x8f9290: b'\x80\x00\x0e\x00B\x00\xad\x1et\x00/\x00T\x00\xaf\x1et\x00\x00\x00\x80\x00"\x00T\x00h\x00\xb0\x01 \x00'
+mod7 lang 13: tbl=0xaaa8 len=0x40c item0x31 @ 0x8fab60: b'Accendi/spegni\x00\x00Posta vocale vuo'
+mod7 lang 14: tbl=0xae14 len=0x69b item0x31 @ 0x8fbd68: b"\x80\x00\x14\x001\x06H\x064\x06F\x06/\x00.\x06'\x06E\x06H\x064\x06\x80\x00\x1c\x00~\x06\xcc\x06"

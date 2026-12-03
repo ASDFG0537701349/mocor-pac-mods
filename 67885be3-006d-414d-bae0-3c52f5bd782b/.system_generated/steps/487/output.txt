@@ -1,0 +1,97 @@
+Created At: 2026-12-01T10:02:53+02:00
+Completed At: 2026-12-01T10:02:55+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x880A1D80..0x880A1DC0 ===
+=== 0x880A3A50..0x880A3B30 ===
+0x880A3A50: push     {r4, lr}
+0x880A3A52: movs     r4, r0
+0x880A3A54: beq      #0x880a3a6a
+0x880A3A56: bl       #0x885ee8d8
+0x880A3A5A: movs     r1, #0
+0x880A3A5C: movs     r2, #3
+0x880A3A5E: cbz      r0, #0x880a3a64
+0x880A3A60: cmp      r0, #1
+0x880A3A62: beq      #0x880a3a6c
+0x880A3A64: ldrb     r0, [r4, #0x1f]
+0x880A3A66: cbz      r0, #0x880a3a72
+0x880A3A68: strb     r2, [r4, #1]
+0x880A3A6A: pop      {r4, pc}
+0x880A3A6C: movs     r0, #1
+0x880A3A6E: strb     r0, [r4, #1]
+0x880A3A70: pop      {r4, pc}
+0x880A3A72: strb     r1, [r4, #1]
+0x880A3A74: pop      {r4, pc}
+0x880A3A76: push.w   {r4, r5, r6, r7, r8, lr}
+0x880A3A7A: mov.w    r6, #0
+0x880A3A7E: movs     r4, r0
+0x880A3A80: mov      r7, r6
+0x880A3A82: beq      #0x880a3aa2
+0x880A3A84: movs     r0, #3
+0x880A3A86: bl       #0x880a2238
+0x880A3A8A: mov      r5, r0
+0x880A3A8C: subw     r2, pc, #0x14c
+0x880A3A90: ldr      r1, [pc, #0x340]
+0x880A3A92: movs     r0, #0x10
+0x880A3A94: ldr      r3, [r4, #0x10]
+0x880A3A96: adds     r1, #0x25
+0x880A3A98: blx      #0x880a1d44
+0x880A3A9C: ldr      r0, [r4, #0x10]
+0x880A3A9E: cbz      r0, #0x880a3aac
+0x880A3AA0: b        #0x880a3aae
+0x880A3AA2: subw     r2, pc, #0x158
+0x880A3AA6: ldr      r1, [pc, #0x32c]
+0x880A3AA8: adds     r1, #0x24
+0x880A3AAA: b        #0x880a3b48
+0x880A3AAC: movs     r7, #1
+0x880A3AAE: cbz      r5, #0x880a3af8
+0x880A3AB0: cbnz     r0, #0x880a3ada
+0x880A3AB2: add.w    r0, r5, #0x1c
+0x880A3AB6: mov      r8, r0
+0x880A3AB8: bl       #0x880a2952
+0x880A3ABC: cmp      r0, #1
+0x880A3ABE: beq      #0x880a3ada
+0x880A3AC0: mov      r0, r8
+0x880A3AC2: bl       #0x880a2952
+0x880A3AC6: cbz      r0, #0x880a3ada
+0x880A3AC8: mov      r0, r8
+0x880A3ACA: bl       #0x880a2952
+0x880A3ACE: mov      r6, r0
+0x880A3AD0: mov      r0, r8
+0x880A3AD2: bl       #0x880a3428
+0x880A3AD6: cmp      r6, r0
+0x880A3AD8: bne      #0x880a3af0
+0x880A3ADA: b.w      #0x88f9815c
+0x880A3ADE: ldr      r2, [r0, r5]
+0x880A3AE0: cbz      r2, #0x880a3af0
+0x880A3AE2: movs     r1, #0
+0x880A3AE4: mov      r0, r7
+0x880A3AE6: blx      r2
+0x880A3AE8: pop.w    {r4, r5, r6, r7, r8, lr}
+0x880A3AEC: b.w      #0x880a27c6
+0x880A3AF0: add.w    r5, r5, #0x1000
+0x880A3AF4: ldr.w    r6, [r5, #0x4bc]
+0x880A3AF8: cmp      r6, #7
+0x880A3AFA: beq      #0x880a3b10
+0x880A3AFC: cmp      r6, #0xb
+0x880A3AFE: beq      #0x880a3b10
+0x880A3B00: cmp      r6, #0xe
+0x880A3B02: beq      #0x880a3b10
+0x880A3B04: ldr      r1, [r4, #0x10]
+0x880A3B06: ldr      r0, [r4, #0x18]
+0x880A3B08: pop.w    {r4, r5, r6, r7, r8, lr}
+0x880A3B0C: b.w      #0x887f8c26
+0x880A3B10: ldrd     r6, r7, [r4, #0x18]
+0x880A3B14: ldr      r5, [r4, #0x10]
+0x880A3B16: movs     r0, #3
+0x880A3B18: bl       #0x880a2238
+0x880A3B1C: movs     r4, r0
+0x880A3B1E: beq      #0x880a3b40
+0x880A3B20: mov      r3, r5
+0x880A3B22: subw     r2, pc, #0x1e0
+0x880A3B26: ldr      r1, [pc, #0x2ac]
+0x880A3B28: movs     r0, #0x10
+0x880A3B2A: adds     r1, r1, #2
+0x880A3B2C: blx      #0x880a1d44
+=== 0x88AD6450..0x88AD6740 ===

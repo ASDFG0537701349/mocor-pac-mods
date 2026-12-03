@@ -1,0 +1,13 @@
+Created At: 2026-12-01T09:51:13+02:00
+Completed At: 2026-12-01T09:51:15+02:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "<string>", line 51, in <module>
+    mu.emu_start(0x88EBEC48 | 1, 0x8F3FFF00, count=50000)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\משתמש\AppData\Local\Programs\Python\Python313\Lib\site-packages\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Invalid instruction (UC_ERR_INSN_INVALID)
+0x88EF4099(0x4000F001) -> 'EPUB Reader'

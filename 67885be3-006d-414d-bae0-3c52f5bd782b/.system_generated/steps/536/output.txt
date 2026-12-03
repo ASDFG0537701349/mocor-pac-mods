@@ -1,0 +1,6 @@
+Created At: 2026-12-01T10:09:34+02:00
+Completed At: 2026-12-01T10:09:35+02:00
+Command exited with code 0.
+
+Command output:
+keys: dict_keys(['version', 'dw_size', 'prd_name', 'prd_ver', 'magic', 'crc1', 'crc2', 'entries'])

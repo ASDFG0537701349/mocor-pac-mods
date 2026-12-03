@@ -1,0 +1,13 @@
+Created At: 2026-12-01T09:03:31+02:00
+Completed At: 2026-12-01T09:03:32+02:00
+Command exited with code 0.
+
+Command output:
+0xfac000: 'seforim.cfg'
+0xfac00c: 'sfk_thl.cfg'
+0xfac018: 'sfk_shy.cfg'
+0xfac048: 'sfk_sa.cfg'
+0xfac053: 'sfk_tn.cfg'
+0xfac05e: 'sfk_kt.cfg'
+0xfac069: 'sfk_tk.cfg'
+0xfac074: 'sfk_sh.cfg'

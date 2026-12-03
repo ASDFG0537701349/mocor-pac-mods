@@ -1,0 +1,27 @@
+Created At: 2026-12-01T09:02:42+02:00
+Completed At: 2026-12-01T09:02:44+02:00
+Command exited with code 0.
+
+Command output:
+0xfa79a5: 'י,4R'
+0xfa9119: 'ZD:o'
+0xfaadf2: 'E:\\totp.txt.txt'
+0xfabd7c: 'sfk_miy.cfg'
+0xfabd88: 'sfk_mi.cfg'
+0xfabde9: ' pGsfk_rm.cfg'
+0xfabdf7: 'sfk_hb.cfg'
+0xfabe44: 'sfk_cr.cfg'
+0xfabe4f: 'sfk_sm.cfg'
+0xfabf9a: 'E:\\Seforim\\'
+0xfabfa6: 'E:\\sfk_sid.cfg'
+0xfabfc2: 'E:\\sfk_ch.cfg'
+0xfabfec: 'E:\\sfk_'
+0xfabff4: 'sfk_shd.cfg'
+0xfac000: 'seforim.cfg'
+0xfac00c: 'sfk_thl.cfg'
+0xfac018: 'sfk_shy.cfg'
+0xfac048: 'sfk_sa.cfg'
+0xfac053: 'sfk_tn.cfg'
+0xfac05e: 'sfk_kt.cfg'
+0xfac069: 'sfk_tk.cfg'
+0xfac074: 'sfk_sh.cfg'

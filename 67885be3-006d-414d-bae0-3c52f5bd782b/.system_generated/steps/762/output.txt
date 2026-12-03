@@ -1,0 +1,19 @@
+Created At: 2026-12-01T10:46:19+02:00
+Completed At: 2026-12-01T10:46:20+02:00
+Task: 67885be3-006d-414d-bae0-3c52f5bd782b/task-752
+Status: DONE
+Log: file:///C:/Users/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9/.gemini/antigravity/brain/67885be3-006d-414d-bae0-3c52f5bd782b/.system_generated/tasks/task-752.log
+Log output:
+<truncated 72 lines>
+T1           boot1.bin                                     off=    908648 size=     58224
+  [ 5] UserImg         EXEC_USER_IMAGE.bin                           off=    966872 size=  16773120
+  [ 6] MMIRes          mmi_res_240X320.bin                           off=  17739992 size=  15491312
+  [ 7] GSMDSPCODE      NEMOL_CAT1_EVS_DM_DSP.bin                     off=  33231304 size=   2654208
+  [ 8] LTEDSPCODE      T117_CAT1_LTEA_DSP.bin                        off=  35885512 size=   3145728
+  [18] KernelImg       EXEC_KERNEL_IMAGE.bin                         off=  39031240 size=  12603296
+  [19] CM4CODE         PM_nemol_cm4.bin                              off=  51634536 size=    462896
+  [21] CM4CODE_AB      PM_nemol_cm4_AB.bin                           off=  52097432 size=    463468
+  [22] DeltaNV         ums9117_240X320BAR_48MB_CAT1_rel_deltanv.bin  off=  52560900 size=        56
+  [26]                 UMS9117.xml                                   off=  52560956 size=     16086
+
+Last progress: 3s ago

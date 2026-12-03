@@ -1,0 +1,6 @@
+Created At: 2026-12-01T10:55:00+02:00
+Completed At: 2026-12-01T10:55:03+02:00
+Command exited with code 0.
+
+Command output:
+nFileCount: 0 dwFileOffset: 0x0

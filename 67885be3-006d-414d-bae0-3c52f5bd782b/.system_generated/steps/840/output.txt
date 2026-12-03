@@ -1,0 +1,13 @@
+Created At: 2026-12-01T11:00:47+02:00
+Completed At: 2026-12-01T11:00:50+02:00
+Command exited with code 0.
+
+Command output:
+  ALLOC(0x27ac) -> 0x82000000 lr=0x88ec3de3
+  ALLOC(0x18) -> 0x820027b0 lr=0x880214eb
+  ALLOC(0x70) -> 0x820027d0 lr=0x88364217
+  VENEER 0x880a1454 r0=0x0 r1=0x82fefef8 lr=0x8857891f
+  VENEER 0x880a1454 r0=0x0 r1=0x82fefef8 lr=0x8857891f
+  ALLOC(0x34) -> 0x82002840 lr=0x88af7cb7
+*** SCI_ASSERT! expr="PNULL != s_free_handle_node_ptr" file="mmk_handle.c" line=299 lr=0x88af7c4f
+End PC: 0x880a1ce4 R0: 0x88af7e34

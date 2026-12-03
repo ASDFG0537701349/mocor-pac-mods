@@ -1,0 +1,53 @@
+Created At: 2026-12-01T09:46:10+02:00
+Completed At: 2026-12-01T09:46:12+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88E51020..0x88E51060 ===
+0x88E51020: b.w      #0x88e51a70
+0x88E51024: b.w      #0x88e51aa4
+0x88E51028: b.w      #0x88e51acc
+0x88E5102C: b.w      #0x88e51af4
+0x88E51030: add.w    r0, r0, r1, lsl #2
+0x88E51034: push     {r4, lr}
+0x88E51036: bl       #0x88e51b28
+0x88E5103A: pop      {r4, pc}
+0x88E5103C: push     {r0, r1, r2, r3, r4, lr}
+0x88E5103E: add.w    r7, r1, r2, lsl #3
+0x88E51042: ldr      r0, [r7]
+0x88E51044: cmp      r0, #6
+0x88E51046: bne      #0x88e51050
+0x88E51048: bl       #0x88e51b20
+0x88E5104C: cbz      r0, #0x88e51050
+0x88E5104E: ldr      r7, [pc, #4]
+0x88E51050: pop      {r0, r1, r2, r3, r4, pc}
+0x88E51052: movs     r0, r0
+0x88E51054: movs     r5, #0x98
+0x88E51056: ldrh     r5, [r4, #6]
+0x88E51058: b.w      #0x88d87000
+0x88E5105C: cmp      r1, ip
+0x88E5105E: bne      #0x88e5106a
+
+Nearby group table around 0x8814045C..0x88140540 (0x1C bytes each?):
+0x8814045C: ptr=0x88811900 style=1 title=0x40000ddb cnt=4
+0x88140478: ptr=0x88f0c700 style=1 title=0x40000ddb cnt=11
+0x88140494: ptr=0x88d87bf0 style=1 title=0x40000de2 cnt=10
+0x881404B0: ptr=0x881402c8 style=1 title=0x40000b69 cnt=4
+0x881404CC: ptr=0x88403b8c style=5 title=0x40000019 cnt=6
+0x881404E8: ptr=0x88140368 style=1 title=0x40000b29 cnt=1
+0x88140504: ptr=0x88140368 style=1 title=0x40000b29 cnt=1
+0x88140520: ptr=0x88c0d35c style=1 title=0x40000dc3 cnt=3
+0x8814053C: ptr=0x88f04800 style=1 title=0x40000007 cnt=8
+
+With active Vaada state + patch=11: res=0x88140494, items=0x88d87bf0, count=11, title=0x40000de2
+   [ 0] id=0x000b0004 txt=0x400002db
+   [ 1] id=0x00000060 txt=0x40000d53
+   [ 2] id=0x00000023 txt=0x40000deb
+   [ 3] id=0x000b0002 txt=0x400002d7
+   [ 4] id=0x000b0200 txt=0x40000314
+   [ 5] id=0x000b0100 txt=0x40000444
+   [ 6] id=0x000b0400 txt=0x40000c33
+   [ 7] id=0x000b0402 txt=0x400002fd
+   [ 8] id=0x000b0a00 txt=0x4000030a
+   [ 9] id=0x000b0900 txt=0x40000c59
+   [10] id=0x000b0b00 txt=0x4000f001

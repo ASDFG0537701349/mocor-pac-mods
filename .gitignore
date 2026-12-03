@@ -1,0 +1,12 @@
+build_v21/
+build_v23/
+games_v22/build/
+__pycache__/
+*.o
+*.elf
+*.bin
+*.su
+*.map
+*.pac
+67885be3-006d-414d-bae0-3c52f5bd782b/scratch/unpacked/
+israel_maps/simM/

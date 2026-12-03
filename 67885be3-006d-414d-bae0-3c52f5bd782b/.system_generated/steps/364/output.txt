@@ -1,0 +1,105 @@
+Created At: 2026-12-01T09:46:25+02:00
+Completed At: 2026-12-01T09:46:27+02:00
+Command exited with code 0.
+
+Command output:
+Tools          : ascii at 0x1b89a8
+Extras         : ascii at -1
+Organizer      : ascii at -1
+Settings       : ascii at 0x1b8958
+Multimedia     : ascii at 0x1b0ebc
+Calculator     : ascii at 0x1b89f4
+Calendar       : ascii at 0x1b88e4
+Stopwatch      : ascii at 0x1b70fc
+Timer          : ascii at 0x1b7108
+World Clock    : ascii at -1
+כלים: found at 0x26e908, hdr=80000800
+   offset 0x26e904 found in table at 0x185ba8, diff from 0x1821E8 = 0x39c0 (entry=3696.0)
+יומן: found at 0x26be20, hdr=80001600
+מחשבון: found at 0x26e980, hdr=80000c00
+לוח שנה: found at 0x26b630, hdr=80001600
+
+=== 0x88E51A70..0x88E51B28 ===
+0x88E51A70: ldr      r3, [pc, #0x28]
+0x88E51A72: mov      r2, r0
+0x88E51A74: push     {r4, lr}
+0x88E51A76: ldr.w    r0, [r3, #0xeec]
+0x88E51A7A: cbz      r0, #0x88e51a96
+0x88E51A7C: ldr      r4, [r0]
+0x88E51A7E: mov      r3, r0
+0x88E51A80: ldr      r1, [pc, #0x1c]
+0x88E51A82: cmp      r4, r1
+0x88E51A84: bne      #0x88e51a98
+0x88E51A86: ldr      r0, [r0, #4]
+0x88E51A88: cbz      r0, #0x88e51a96
+0x88E51A8A: cmp      r2, #0xf
+0x88E51A8C: bhi      #0x88e51a98
+0x88E51A8E: ldr      r0, [r3, #8]
+0x88E51A90: lsrs     r0, r2
+0x88E51A92: and      r0, r0, #1
+0x88E51A96: pop      {r4, pc}
+0x88E51A98: movs     r0, #0
+0x88E51A9A: b        #0x88e51a96
+0x88E51A9C: adr      r0, #0
+0x88E51A9E: strh     r5, [r7, #0xa]
+0x88E51AA0: strh     r4, [r2, r5]
+0x88E51AA2: ldr      r3, [pc, #0xe0]
+0x88E51AA4: ldr      r3, [pc, #0x1c]
+0x88E51AA6: ldr.w    r0, [r3, #0xeec]
+0x88E51AAA: cbz      r0, #0x88e51ac0
+0x88E51AAC: ldr      r1, [r0]
+0x88E51AAE: mov      r3, r0
+0x88E51AB0: ldr      r2, [pc, #0x14]
+0x88E51AB2: cmp      r1, r2
+0x88E51AB4: bne      #0x88e51abe
+0x88E51AB6: ldr      r0, [r0, #4]
+0x88E51AB8: cbz      r0, #0x88e51ac0
+0x88E51ABA: ldr      r0, [r3, #8]
+0x88E51ABC: bx       lr
+0x88E51ABE: movs     r0, #0
+0x88E51AC0: bx       lr
+0x88E51AC2: nop      
+0x88E51AC4: adr      r0, #0
+0x88E51AC6: strh     r5, [r7, #0xa]
+0x88E51AC8: strh     r4, [r2, r5]
+0x88E51ACA: ldr      r3, [pc, #0xe0]
+0x88E51ACC: ldr      r3, [pc, #0x1c]
+0x88E51ACE: ldr.w    r0, [r3, #0xeec]
+0x88E51AD2: cbz      r0, #0x88e51ae8
+0x88E51AD4: ldr      r1, [r0]
+0x88E51AD6: mov      r3, r0
+0x88E51AD8: ldr      r2, [pc, #0x14]
+0x88E51ADA: cmp      r1, r2
+0x88E51ADC: bne      #0x88e51ae6
+0x88E51ADE: ldr      r0, [r0, #4]
+0x88E51AE0: cbz      r0, #0x88e51ae8
+0x88E51AE2: ldr      r0, [r3, #0xc]
+0x88E51AE4: bx       lr
+0x88E51AE6: movs     r0, #0
+0x88E51AE8: bx       lr
+0x88E51AEA: nop      
+0x88E51AEC: adr      r0, #0
+0x88E51AEE: strh     r5, [r7, #0xa]
+0x88E51AF0: strh     r4, [r2, r5]
+0x88E51AF2: ldr      r3, [pc, #0xe0]
+0x88E51AF4: ldr      r3, [pc, #0x24]
+0x88E51AF6: ldr.w    r0, [r3, #0xeec]
+0x88E51AFA: cbz      r0, #0x88e51b1a
+0x88E51AFC: ldr      r2, [r0]
+0x88E51AFE: sub.w    r3, r3, #0x36400000
+0x88E51B02: sub.w    r3, r3, #0x54800
+0x88E51B06: subw     r3, r3, #0x4ac
+0x88E51B0A: cmp      r2, r3
+0x88E51B0C: bne      #0x88e51b18
+0x88E51B0E: ldr      r0, [r0, #4]
+0x88E51B10: subs     r0, #0
+0x88E51B12: it       ne
+0x88E51B14: movne    r0, #1
+0x88E51B16: bx       lr
+0x88E51B18: movs     r0, #0
+0x88E51B1A: bx       lr
+0x88E51B1C: adr      r0, #0
+0x88E51B1E: strh     r5, [r7, #0xa]
+0x88E51B20: movs     r0, #0
+0x88E51B22: b.w      #0x88e51a70
+0x88E51B26: movs     r0, r0

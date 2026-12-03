@@ -1,0 +1,25 @@
+Created At: 2026-12-01T10:03:21+02:00
+Completed At: 2026-12-01T10:03:23+02:00
+Command exited with code 0.
+
+Command output:
+=== Trace/log strings in MMISMS code regions ===
+  ref@0x88ad5978 -> 0x88ad0180: MMI_MEMCPY: the _DEST_LEN is too small!
+  ref@0x88ad597c -> 0x88ad1ff0: (7) <= (buf_len - offset)
+  ref@0x88ad5dc8 -> 0x88ad118c: (8) <= (buf_len - offset)
+  ref@0x88ad6c34 -> 0x88c11838: EngBTNoSignalBLERxWinHandleMsg
+  ref@0x88ad831c -> 0x88ad1b94: (13) <= (buf_len - offset)
+  ref@0x88ad8330 -> 0x88ad1164: (9) <= (buf_len - offset)
+  ref@0x88ad8d1c -> 0x88c118a4: EngFMSetPlaySwitchWinHandleMsg
+  ref@0x88adaee0 -> 0x88c1193d: MMIENG_SetPowerBackOff
+  ref@0x88adc644 -> 0x88c11a75: Eng_IMS_NV_PARAM_ID_WinHandleMsg
+  ref@0x88adc688 -> 0x88545790: [eng] Eng_IMS_NV_PARAM_ID_WinHandleMsg uiIMS_NV_ID = %d dual_sys %d
+  ref@0x88adcad8 -> 0x885457d4: [eng] Eng_IMS_NV_PARAM_ID_WinHandleMsg  len %d sIMS_NV_VALUE = %s
+  ref@0x880a3dec -> 0x880a28ac: mmisms_send.c
+  ref@0x880a4b7c -> 0x88d39f7c: MMISMS: MMISMS_UpdateCurSendRecordId find record id back_mo_send_id = %d, sendin
+  ref@0x880a4b80 -> 0x88d39fe0: MMISMS: MMISMS_UpdateCurSendRecordId 1 find record id back_mo_send_id = %d, send
+  ref@0x8861f88c -> 0x88a9b808: MMIMMS_HandleNewMsgWin win_info_ptr is null, msg_id: %d , record_id: %d
+  ref@0x88620860 -> 0x887f3b94: BT_SetNonSigRxTestMode enable=%x, pattern=%d, channel=%d, pac_type=%d, rx_gain=%
+  ref@0x886208b0 -> 0x887f3c10: BT_SetNonSigTxTestMode enable=%d, pattern=%d, channel=%d, pac_type=%d, pac_len=%
+  ref@0x886208d0 -> 0x887f3c90: BT_NonSig_RX_Data_Callback: status %d, rssi %d, pkt_cnt %ld, pkt_err_cnt %ld, bi
+  ref@0x885d0efc -> 0x885cfcf4: mmisms_read.c

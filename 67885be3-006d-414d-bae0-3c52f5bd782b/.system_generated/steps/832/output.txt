@@ -1,0 +1,9 @@
+Created At: 2026-12-01T10:59:13+02:00
+Completed At: 2026-12-01T10:59:14+02:00
+Command exited with code 0.
+
+Command output:
+Found veneers: 828
+  ALLOC(0x27ac) -> 0x82000000 lr=0x88ec3de3
+  TRACE(0x10, 0x10200003, "", r3=0x0) lr=0x8836640f
+  FREE(0x82000000) lr=0x88ec0113

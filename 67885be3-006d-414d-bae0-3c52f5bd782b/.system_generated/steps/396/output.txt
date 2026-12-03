@@ -1,0 +1,3 @@
+Created At: 2026-12-01T09:50:20+02:00
+Completed At: 2026-12-01T09:50:22+02:00
+Made 1 replacement in C:\Users\משתמש\.gemini\config\skills\unisoc-mocor-modding\references\firmware_map.md starting at line 64 (+20/-8 lines).

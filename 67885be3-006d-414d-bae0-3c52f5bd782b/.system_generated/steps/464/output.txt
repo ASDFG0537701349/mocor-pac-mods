@@ -1,0 +1,200 @@
+Created At: 2026-12-01T09:59:36+02:00
+Completed At: 2026-12-01T09:59:38+02:00
+Command exited with code 0.
+
+Command output:
+b'BackLight': [('0x88544582', b'LT_IsAllowBackLightTurnOff: s_backlight_ctrol '), ('0x885f469e', b'T_StartLcdBackLightTimer\x00\x00\x00\x00ddd\x00\xa3\x00\x10\td\x00\x00\x00dd\x00\x00\xe8i'), ('0x885f54d5', b'ULT_HandleBackLightOver: backlight_type = %d.\x00'), ('0x885f550d', b'ULT_HandleBackLightOver: MMI_BACKLIGHT_HALF_ON')]
+
+=== 0x880B9C68..0x880B9CA0 ===
+0x880B9C68: push     {r3, r4, r5, lr}
+0x880B9C6A: movs     r4, #0
+0x880B9C6C: mov      r5, r1
+0x880B9C6E: bl       #0x883640b6
+0x880B9C72: bl       #0x88365f34
+0x880B9C76: cbz      r0, #0x880b9c8c
+0x880B9C78: bl       #0x88365f2c
+0x880B9C7C: movs     r1, #3
+0x880B9C7E: str      r1, [sp]
+0x880B9C80: ldr      r1, [pc, #0x344]
+0x880B9C82: movs     r2, #2
+0x880B9C84: mov      r3, r5
+0x880B9C86: bl       #0x8802155e
+0x880B9C8A: mov      r4, r0
+0x880B9C8C: mov      r0, r4
+0x880B9C8E: pop      {r3, r4, r5, pc}
+0x880B9C90: push     {r4, r5, r6, lr}
+0x880B9C92: movs     r5, #0
+0x880B9C94: bl       #0x880ba3e2
+0x880B9C98: movs     r4, r0
+0x880B9C9A: beq      #0x880b9cb0
+0x880B9C9C: ldr      r0, [r4, #8]
+0x880B9C9E: movs     r1, #0x80
+=== SFS_CreateFile 0x885D4402 ===
+0x885D4402: b.w      #0x88e31b0c
+0x885D4406: mov      r5, r0
+0x885D4408: mov      r6, r3
+0x885D440A: bic      r0, r1, #0xf
+0x885D440E: mov      r7, r2
+0x885D4410: cmp      r0, #0x10
+0x885D4412: mov      r4, r1
+0x885D4414: beq      #0x885d442a
+0x885D4416: cmp      r0, #0x20
+0x885D4418: beq      #0x885d442a
+0x885D441A: cmp      r0, #0x30
+0x885D441C: beq      #0x885d442a
+0x885D441E: cmp      r0, #0x40
+0x885D4420: beq      #0x885d442a
+0x885D4422: cmp      r0, #0x50
+0x885D4424: beq      #0x885d442a
+0x885D4426: adr      r0, #0x354
+0x885D4428: b        #0x885d4458
+0x885D442A: and      r0, r4, #0xf
+0x885D442E: cmp      r0, #1
+0x885D4430: beq      #0x885d4446
+0x885D4432: cmp      r0, #2
+0x885D4434: beq      #0x885d4446
+0x885D4436: cmp      r0, #3
+0x885D4438: beq      #0x885d4446
+0x885D443A: cmp      r0, #4
+0x885D443C: beq      #0x885d4446
+0x885D443E: cmp      r0, #8
+=== SFS_GetFileSize 0x885D4E1C ===
+0x885D4E1C: push     {r4, lr}
+0x885D4E1E: mov      r4, r0
+0x885D4E20: ldr      r0, [pc, #0x374]
+0x885D4E22: movs     r1, #0
+0x885D4E24: adds     r0, #0xc
+0x885D4E26: bl       #0x885d3d54
+0x885D4E2A: adr      r0, #0x370
+0x885D4E2C: mov      r1, r4
+0x885D4E2E: blx      #0x880a18dc
+0x885D4E32: movs     r1, #0
+0x885D4E34: mov      r0, r4
+0x885D4E36: bl       #0x8856dd38
+0x885D4E3A: mov      r4, r0
+0x885D4E3C: mov      r1, r0
+0x885D4E3E: subw     r0, pc, #0xb64
+0x885D4E42: blx      #0x880a18dc
+0x885D4E46: mov      r0, r4
+0x885D4E48: pop      {r4, pc}
+0x885D4E4A: b.w      #0x8802f470
+=== SFS_ReadFile 0x885D4E4E ===
+0x885D4E4E: push.w   {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+0x885D4E52: mov      r4, r0
+0x885D4E54: ldr      r0, [pc, #0x340]
+0x885D4E56: mov      r5, r3
+0x885D4E58: mov      r6, r2
+0x885D4E5A: ldr      r7, [sp, #0x28]
+0x885D4E5C: adds     r0, #0x22
+0x885D4E5E: mov      r8, r1
+0x885D4E60: movs     r1, #0
+0x885D4E62: bl       #0x885d3d54
+0x885D4E66: adr      r0, #0x34c
+0x885D4E68: mov      r3, r7
+0x885D4E6A: mov      r2, r6
+0x885D4E6C: mov      r1, r4
+0x885D4E6E: blx      #0x880a18dc
+0x885D4E72: add      r0, sp, #4
+0x885D4E74: mov      r1, r7
+0x885D4E76: bl       #0x885d5636
+0x885D4E7A: mov      r3, r5
+0x885D4E7C: mov      r2, r6
+0x885D4E7E: mov      r1, r8
+0x885D4E80: str      r0, [sp]
+0x885D4E82: mov      r0, r4
+0x885D4E84: bl       #0x8856dd6e
+0x885D4E88: ldr      r2, [r5]
+0x885D4E8A: mov      r4, r0
+0x885D4E8C: mov      r1, r0
+0x885D4E8E: adr      r0, #0x358
+=== SFS_WriteFile 0x885D4EA6 ===
+0x885D4EA6: push.w   {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+0x885D4EAA: mov      r4, r0
+0x885D4EAC: ldr      r0, [pc, #0x2e8]
+0x885D4EAE: mov      r5, r3
+0x885D4EB0: mov      r6, r2
+0x885D4EB2: ldr      r7, [sp, #0x28]
+0x885D4EB4: adds     r0, #0x37
+0x885D4EB6: mov      r8, r1
+0x885D4EB8: movs     r1, #0
+0x885D4EBA: bl       #0x885d3d54
+0x885D4EBE: adr      r0, #0x2f4
+0x885D4EC0: mov      r3, r7
+0x885D4EC2: mov      r2, r6
+0x885D4EC4: mov      r1, r4
+0x885D4EC6: blx      #0x880a18dc
+0x885D4ECA: add      r0, sp, #4
+0x885D4ECC: mov      r1, r7
+0x885D4ECE: bl       #0x885d5636
+0x885D4ED2: mov      r3, r5
+0x885D4ED4: mov      r2, r6
+0x885D4ED6: mov      r1, r8
+0x885D4ED8: str      r0, [sp]
+0x885D4EDA: mov      r0, r4
+0x885D4EDC: bl       #0x8856ddb8
+=== SFS_FindNextFile 0x885D5340 ===
+0x885D5340: push     {r4, r5, lr}
+0x885D5342: sub.w    sp, sp, #0x254
+0x885D5346: mov      r5, r1
+0x885D5348: movs     r1, #0
+0x885D534A: mov      r4, r0
+0x885D534C: ldr      r0, [pc, #0x328]
+0x885D534E: bl       #0x885d3d54
+0x885D5352: mov      r1, r4
+0x885D5354: subw     r0, pc, #0x1bc
+0x885D5358: blx      #0x880a18dc
+0x885D535C: movs     r2, #0
+0x885D535E: mov      r1, sp
+0x885D5360: mov      r0, r4
+0x885D5362: bl       #0x8856d94e
+0x885D5366: mov      r4, r0
+0x885D5368: mov      r1, r0
+0x885D536A: ldr      r0, [pc, #0x308]
+0x885D536C: blx      #0x880a18dc
+0x885D5370: cbnz     r4, #0x885d537a
+0x885D5372: mov      r1, r5
+0x885D5374: mov      r0, sp
+0x885D5376: bl       #0x8856e352
+0x885D537A: mov      r0, r4
+0x885D537C: b        #0x885d533a
+
+=== MMISMS source/assert strings in UserImg ===
+  0x8807656c: b'mmisms_set.c'
+  0x88077a9c: b'mmisms_commonui.c'
+  0x880868f8: b'mmismscb_control.c'
+  0x880a28ac: b'mmisms_send.c'
+  0x880ac728: b'mmismsapp_order.c'
+  0x880ad37c: b'mmismsapp_order.c'
+  0x880c55f0: b'mmisms_editsmswin.c'
+  0x880c6100: b'mmisms_editsmswin.c'
+  0x880d0ba0: b'mmisms_mainmenuwin.c'
+  0x880d0e48: b'mmisms_phizlistwin.c'
+  0x880d12e8: b'mmisms_delallwin.c'
+  0x88377134: b'mmisms_sendnumoptwin.c'
+  0x88386e10: b'mmisms_receive.c'
+  0x8838a800: b'mmisms_messageboxwin.c'
+  0x8838c770: b'mmisms_messageboxwin.c'
+  0x8838d10c: b'mmisms_edit.c'
+  0x8838e8bc: b'mmisms_wordlistwin.c'
+  0x8839cd40: b'mmisms_securitywin.c'
+  0x885b14f8: b'mmisms_api.c'
+  0x885c5a24: b'mmismscb_wintab.c'
+  0x885c9abc: b'mmismscb_wintab.c'
+  0x885ce74c: b'mmisms_appcontrol.c'
+  0x885cebbc: b'mmisms_appcontrol.c'
+  0x885cfcf4: b'mmisms_read.c'
+  0x885ee158: b'mmismsapp_main.c'
+  0x8861e6b0: b'mmisms_editsmswin.c'
+  0x88b22528: b'mmisms_filecontrol.c'
+  0x88b6e4d8: b'mmisms_voicemailwin.c'
+  0x88b85808: b'mmisms_showsmswin.c'
+  0x88b86704: b'mmisms_showsmswin.c'
+
+=== Disasm 0x88ADD6E2..0x88ADD746 and literals ===
+  0x88ADD79C: 0x83FEE8BD
+  0x88ADD7A0: 0x0012016B
+  0x88ADD7A4: 0x88C11B08
+  0x88ADD7A8: 0x88C101D8
+  0x88ADD7AC: 0xC80748FE
+  0x88ADD7B0: 0x0007E88D
+  0x88ADD7B4: 0x46692203

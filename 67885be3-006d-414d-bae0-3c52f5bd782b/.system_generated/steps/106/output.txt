@@ -1,0 +1,4 @@
+Created At: 2026-12-01T09:09:34+02:00
+Completed At: 2026-12-01T09:09:34+02:00
+You have 1 background task(s) currently running:
+[{"taskId":"67885be3-006d-414d-bae0-3c52f5bd782b/task-101","toolName":"run_command","toolSummary":"Search system for any installed compiler","description":"Get-ChildItem \"C:\\Program Files\", \"C:\\Program Files (x86)\", \"C:\\msys64\", \"C:\\mingw64\", \"$env:LOCALAPPDATA\" -Depth 2 -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'gcc|clang|llvm|arm|mingw|ndk' } | Select-Object FullName","startTime":"2026-12-01T07:08:22Z","logUri":"file:///C:/Users/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9/.gemini/antigravity/brain/67885be3-006d-414d-bae0-3c52f5bd782b/.system_generated/tasks/task-101.log"}]

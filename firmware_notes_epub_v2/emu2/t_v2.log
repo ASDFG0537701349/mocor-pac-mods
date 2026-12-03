@@ -1,0 +1,6 @@
+HOME: ['קורא EPUB / PDF', 'פתח ספר מהזיכרון...', 'הגדרות תצוגה', 'עזרה ומקשים', 'יציאה', 'בחר', 'יציאה']
+PASS 1 app opens without crash (fresh, no settings)
+BROWSER drives: ['טוען...', 'בחר זיכרון', 'E:', 'כרטיס זיכרון', 'D:', 'זיכרון הטלפון', 'פתח', '#:הכל', 'חזור']
+PASS 1 file browser opens (storage list)
+BROWSER E: ['טוען...', 'E:\\', '.. תיקייה קודמת', 'תיקייה', 'Bad', 'תיקייה', 'Books', 'תיקייה', 'Music', 'פתח', '#:הכל', 'חזור']
+PASS 1b E: root listed (folders first, epub filter)

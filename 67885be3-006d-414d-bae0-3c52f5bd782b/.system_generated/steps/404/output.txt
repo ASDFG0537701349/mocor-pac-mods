@@ -1,0 +1,46 @@
+Created At: 2026-12-01T09:50:57+02:00
+Completed At: 2026-12-01T09:50:58+02:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "<string>", line 52, in <module>
+    assert label == 'קורא EPUB'
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError
+=== 0x88EF4080..0x88EF40D0 ===
+0x88EF4080: ldr.w    ip, [pc, #0x4c]
+0x88EF4084: cmp      r2, ip
+0x88EF4086: beq      #0x88ef408e
+0x88EF4088: ldr.w    ip, [pc, #0x34]
+0x88EF408C: bx       ip
+0x88EF408E: push     {r4, lr}
+0x88EF4090: bl       #0x88ef6644
+0x88EF4094: movs     r0, #1
+0x88EF4096: pop      {r4, pc}
+0x88EF4098: ldr.w    ip, [pc, #0x38]
+0x88EF409C: cmp      r0, ip
+0x88EF409E: beq      #0x88ef40a6
+0x88EF40A0: ldr.w    ip, [pc, #0x20]
+0x88EF40A4: bx       ip
+0x88EF40A6: push     {r4, lr}
+0x88EF40A8: mov      r0, r1
+0x88EF40AA: bl       #0x88ef665c
+0x88EF40AE: movs     r0, #1
+0x88EF40B0: pop      {r4, pc}
+0x88EF40B2: nop      
+0x88EF40B4: bhs      #0x88ef40ba
+0x88EF40B6: ldrh     r4, [r4, #6]
+0x88EF40B8: bhs      #0x88ef40fe
+0x88EF40BA: ldrh     r4, [r4, #6]
+0x88EF40BC: ldr      r1, [pc, #4]
+0x88EF40BE: ldrh     r5, [r7, #6]
+0x88EF40C0: movs     r0, #0x15
+0x88EF40C2: ldrh     r1, [r6, #6]
+0x88EF40C4: lsls     r1, r4, #4
+0x88EF40C6: ldrh     r4, [r5, #6]
+0x88EF40C8: stm      r2!, {r0, r1, r4, r5}
+0x88EF40CA: ldrh     r1, [r0]
+0x88EF40CC: strb     r5, [r7, r0]
+0x88EF40CE: ldrh     r6, [r2, #2]
+0x88EF4081(0x4000F001) -> wptr=0x0, wlen=0, label=''

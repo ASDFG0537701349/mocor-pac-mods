@@ -1,0 +1,6 @@
+Created At: 2026-12-01T09:03:10+02:00
+Completed At: 2026-12-01T09:03:12+02:00
+Command exited with code 0.
+
+Command output:
+Free-space-to-used blocks in UserImg (PAC offsets):

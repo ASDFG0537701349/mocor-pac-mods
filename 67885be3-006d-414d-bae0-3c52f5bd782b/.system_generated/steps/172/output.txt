@@ -1,0 +1,11 @@
+Created At: 2026-12-01T09:14:20+02:00
+Completed At: 2026-12-01T09:14:24+02:00
+Command exited with code 0.
+
+Command output:
+0x88e6811c: 0x88f75415
+Refs to 0xb0a00:
+  0x88d87d30 (ui2=0x0)
+Refs to 0x88e68101:
+  0x88f0d61c (ui2=0x0)
+Refs to 0x88e68100:

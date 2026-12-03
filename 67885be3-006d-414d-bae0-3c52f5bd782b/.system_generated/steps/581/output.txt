@@ -1,0 +1,174 @@
+Created At: 2026-12-01T10:12:33+02:00
+Completed At: 2026-12-01T10:12:35+02:00
+Command exited with code 0.
+
+Command output:
+=== EditSMS Options Menu items at 0x88144f48 ===
+  0x88144f48: id=0x70021 text=0x40000011 sub=1073741842 0x40000be0 0x0
+  0x88144f70: id=0x70027 text=0x40000011 sub=1073741842 0x40070034 0x0
+  0x88144f98: id=0x70028 text=0x40000011 sub=1073741842 0x40070071 0x0
+  0x88144fc0: id=0x70026 text=0x40000011 sub=1073741842 0x4007006f 0x0
+  0x88144fe8: id=0x70024 text=0x40000011 sub=1073741842 0x40000d35 0x0
+  0x88145010: id=0x70091 text=0x40000c8d sub=1073741842 0x4000000d 0x0
+=== EditSMSWin controls at 0x8842a210..0x8842a274 ===
+  0x8842a210: 00000000  0x8842a214: 000700dc  0x8842a218: 000700db  0x8842a21c: 0000f105
+  0x8842a220: 00000001  0x8842a224: 00000064  0x8842a228: 00000028  0x8842a22c: 000700dd
+  0x8842a230: 000700db  0x8842a234: 0000f101  0x8842a238: 00000001  0x8842a23c: 00000396
+  0x8842a240: 000700de  0x8842a244: 00070076  0x8842a248: 0000f110  0x8842a24c: 00000000
+  0x8842a250: 00000001  0x8842a254: 000700e5  0x8842a258: 00070076  0x8842a25c: 0000f101
+  0x8842a260: 00000000  0x8842a264: 00000014  0x8842a268: 000700e6  0x8842a26c: 000700e5
+  0x8842a270: 0000f030
+=== mmisms_nv RegNv (0x885ee540..0x885ee57e) ===
+  0x885ee540: movs     r0, r0
+  0x885ee542: ldr      r0, [pc, #0x270]  ; [0x885ee7b4] = 0x70027
+  0x885ee544: subs     r0, #0x24
+  0x885ee546: bl       #0x88b50d98
+  0x885ee54a: cbz      r0, #0x885ee556
+  0x885ee54c: ldr      r0, [pc, #0x30]  ; [0x885ee580] = 0x81accd44
+  0x885ee54e: ldrb.w   r0, [r0, #0xc35]
+  0x885ee552: strb.w   r0, [sp]
+  0x885ee556: ldrb.w   r0, [sp]
+  0x885ee55a: pop      {r3, pc}
+  0x885ee55c: push     {r3, lr}
+  0x885ee55e: movs     r0, #0
+  0x885ee560: mov      r1, sp
+  0x885ee562: strb.w   r0, [sp]
+  0x885ee566: ldr      r0, [pc, #0x24c]  ; [0x885ee7b4] = 0x70027
+  0x885ee568: subs     r0, #0x26
+  0x885ee56a: bl       #0x88b50d98
+  0x885ee56e: cbz      r0, #0x885ee57a
+  0x885ee570: ldr      r0, [pc, #0xc]  ; [0x885ee580] = 0x81accd44
+  0x885ee572: ldrb.w   r0, [r0, #0xc36]
+  0x885ee576: strb.w   r0, [sp]
+  0x885ee57a: ldrb.w   r0, [sp]
+=== 0x8839c046 in SMS Settings (0x8839c046..0x8839c0a0) ===
+  0x8839c046: push.w   {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+  0x8839c04a: mov      r4, r0
+  0x8839c04c: ldr      r0, [pc, #0xd0]  ; [0x8839c120] = 0x700e8
+  0x8839c04e: sub      sp, #0x134
+  0x8839c050: subs     r0, #0x74
+  0x8839c052: movs     r1, #0x2c
+  0x8839c054: lsls     r5, r0, #0x1c
+  0x8839c056: str      r0, [sp, #0x104]
+  0x8839c058: add      r0, sp, #0xd8
+  0x8839c05a: blx      #0x880a1d84
+  0x8839c05e: movs     r1, #0x54
+  0x8839c060: add      r0, sp, #0x10
+  0x8839c062: blx      #0x880a1d84
+  0x8839c066: movs     r0, #0
+  0x8839c068: strb.w   r0, [sp, #0x120]
+  0x8839c06c: str      r0, [sp, #0xd0]
+  0x8839c06e: mov      r8, r0
+  0x8839c070: str      r0, [sp, #0xd4]
+  0x8839c072: mov      r6, r0
+  0x8839c074: mov      r7, r0
+  0x8839c076: ldr      r0, [pc, #0xac]  ; [0x8839c124] = 0x886bc040
+  0x8839c078: subs     r0, #0x10
+  0x8839c07a: ldrd     r1, r2, [r0]
+  0x8839c07e: strd     r1, r2, [sp, #0x124]
+  0x8839c082: ldrd     r1, r0, [r0, #8]
+  0x8839c086: strd     r1, r0, [sp, #0x12c]
+  0x8839c08a: cbz      r4, #0x8839c096
+  0x8839c08c: ldr      r0, [sp, #0x104]
+  0x8839c08e: bl       #0x8835f904
+  0x8839c092: mov      r6, r0
+  0x8839c094: b        #0x8839c0a0
+  0x8839c096: ldr      r0, [sp, #0x104]
+  0x8839c098: movs     r2, #0
+  0x8839c09a: movs     r1, #0xc
+  0x8839c09c: bl       #0x8835f56a
+=== 0x885f4470..4f0 (0x885f4470..0x885f44f0) ===
+  0x885f4470: bne      #0x885f4488
+  0x885f4472: b        #0x885f448e
+  0x885f4474: bl       #0x883665be
+  0x885f4478: movs     r3, #0
+  0x885f447a: movw     r2, #0x2ee0
+  0x885f447e: str      r4, [sp]
+  0x885f4480: str      r4, [sp, #4]
+  0x885f4482: movs     r1, #4
+  0x885f4484: bl       #0x88b4ab50
+  0x885f4488: pop.w    {r0, r1, r2, r3, r4, r5, r6, r7, r8, pc}
+  0x885f448c: ldr      r5, [sp, #8]
+  0x885f448e: bl       #0x883665be
+  0x885f4492: movs     r3, #0
+  0x885f4494: mov      r2, r5
+  0x885f4496: str      r4, [sp]
+  0x885f4498: str      r4, [sp, #4]
+  0x885f449a: b        #0x885f4482
+  0x885f449c: push     {r0, r1, r2, r3, r4, lr}
+  0x885f449e: movs     r4, #0
+  0x885f44a0: add      r0, sp, #8
+  0x885f44a2: str      r4, [sp, #8]
+  0x885f44a4: str      r4, [sp, #0xc]
+  0x885f44a6: bl       #0x880b2e00
+  0x885f44aa: ldr      r0, [sp, #8]
+  0x885f44ac: cmp      r0, #0
+  0x885f44ae: beq      #0x885f44c2
+  0x885f44b0: bl       #0x883665be
+  0x885f44b4: ldr      r2, [sp, #8]
+  0x885f44b6: movs     r3, #0
+  0x885f44b8: movs     r1, #6
+  0x885f44ba: str      r4, [sp]
+  0x885f44bc: str      r4, [sp, #4]
+  0x885f44be: bl       #0x88b4ab50
+  0x885f44c2: pop      {r0, r1, r2, r3, r4, pc}
+  0x885f44c4: ldr      r1, [pc, #0x1ec]  ; [0x885f46b4] = 0x91000a3
+  0x885f44c6: adr      r2, #0x1f0
+  0x885f44c8: push     {r4, lr}
+  0x885f44ca: adds     r1, r1, #1
+  0x885f44cc: mov      r4, r0
+  0x885f44ce: mov      r3, r0
+  0x885f44d0: movs     r0, #0x10
+  0x885f44d2: blx      #0x880a1d44
+  0x885f44d6: cbz      r4, #0x885f44e4
+  0x885f44d8: movs     r0, #1
+  0x885f44da: blx      #0x885f3ad8
+  0x885f44de: pop.w    {r4, lr}
+  0x885f44e2: b        #0x885f449c
+  0x885f44e4: pop.w    {r4, lr}
+  0x885f44e8: movs     r0, #0
+  0x885f44ea: b.w      #0x885f309a
+  0x885f44ee: push     {r4, lr}
+=== HolyBooks 0x88ea8000 (0x88ea8000..0x88ea8060) ===
+  0x88ea8000: cbnz     r0, #0x88ea801a
+  0x88ea8002: ldr      r3, [pc, #0x278]  ; [0x88ea827c] = 0x88b4a671
+  0x88ea8004: mov      r0, r5
+  0x88ea8006: blx      r3
+  0x88ea8008: ldr      r3, [pc, #0x274]  ; [0x88ea8280] = 0x88b4a611
+  0x88ea800a: movs     r1, #2
+  0x88ea800c: mov      r0, r5
+  0x88ea800e: movs     r2, #1
+  0x88ea8010: blx      r3
+  0x88ea8012: ldr      r3, [pc, #0x270]  ; [0x88ea8284] = 0x88b4a60d
+  0x88ea8014: movs     r1, #1
+  0x88ea8016: mov      r0, r5
+  0x88ea8018: blx      r3
+  0x88ea801a: ldr      r0, [pc, #0x26c]  ; [0x88ea8288] = 0x40000019
+  0x88ea801c: movs     r3, #0
+  0x88ea801e: strd     r3, r3, [sp, #0x48]
+  0x88ea8022: ldr      r3, [pc, #0x268]  ; [0x88ea828c] = 0x88b50ce9
+  0x88ea8024: add      r1, sp, #0x48
+  0x88ea8026: blx      r3
+  0x88ea8028: ldr      r2, [sp, #0x48]
+  0x88ea802a: cbz      r2, #0x88ea8062
+  0x88ea802c: ldrh.w   r3, [sp, #0x4c]
+  0x88ea8030: cbz      r3, #0x88ea804a
+  0x88ea8032: ldrh     r3, [r2]
+  0x88ea8034: sub.w    r2, r3, #0x590
+  0x88ea8038: cmp      r2, #0x6f
+  0x88ea803a: bls      #0x88ea8066
+  0x88ea803c: sub.w    r3, r3, #0x600
+  0x88ea8040: cmp      r3, #0xff
+  0x88ea8042: it       hi
+  0x88ea8044: movhi    r3, #0
+  0x88ea8046: it       ls
+  0x88ea8048: movls    r3, #1
+  0x88ea804a: subs     r2, r3, #0
+  0x88ea804c: it       ne
+  0x88ea804e: movne    r2, #1
+  0x88ea8050: strb.w   r2, [r4, #0x33]
+  0x88ea8054: subs     r2, r3, #2
+  0x88ea8056: rsbs     r3, r2, #0
+  0x88ea8058: adcs     r3, r2
+  0x88ea805a: strb.w   r3, [r4, #0x32]
+  0x88ea805e: movs     r0, #1

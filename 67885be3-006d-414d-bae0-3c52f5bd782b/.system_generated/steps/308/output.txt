@@ -1,0 +1,25 @@
+Created At: 2026-12-01T09:38:09+02:00
+Completed At: 2026-12-01T09:38:17+02:00
+Command exited with code 0.
+
+Command output:
+File: c:\Users\משתמש\Downloads\TEST_6_holybooks_plus_epub.pac (52,577,042 bytes, header dwSize=52,577,042)
+Product: UMS9117 | MOCOR_MOCOR_20A_MP_W20.46.4 | Magic=0xfffafffa
+CRC1: stored=0xac00 calc=0xac00 (OK)
+CRC2: stored=0x26b7 calc=0x26b7 (OK)
+
+Partitions:
+  [ 0] FDL             fdl1.bin                                      off=     71784 size=     22880
+  [ 1] FDL2            fdl2.bin                                      off=     94664 size=     66368
+  [ 2] NV              ums9117_240X320BAR_48MB_CAT1_rel_nvitem.bin   off=    161032 size=    717632
+  [ 3] BOOT0           boot0.bin                                     off=    878664 size=     29984
+  [ 4] BOOT1           boot1.bin                                     off=    908648 size=     58224
+  [ 5] UserImg         EXEC_USER_IMAGE.bin                           off=    966872 size=  16773120
+  [ 6] MMIRes          mmi_res_240X320.bin                           off=  17739992 size=  15491312
+  [ 7] GSMDSPCODE      NEMOL_CAT1_EVS_DM_DSP.bin                     off=  33231304 size=   2654208
+  [ 8] LTEDSPCODE      T117_CAT1_LTEA_DSP.bin                        off=  35885512 size=   3145728
+  [18] KernelImg       EXEC_KERNEL_IMAGE.bin                         off=  39031240 size=  12603296
+  [19] CM4CODE         PM_nemol_cm4.bin                              off=  51634536 size=    462896
+  [21] CM4CODE_AB      PM_nemol_cm4_AB.bin                           off=  52097432 size=    463468
+  [22] DeltaNV         ums9117_240X320BAR_48MB_CAT1_rel_deltanv.bin  off=  52560900 size=        56
+  [26]                 UMS9117.xml                                   off=  52560956 size=     16086

@@ -1,0 +1,167 @@
+Created At: 2026-12-01T10:37:31+02:00
+Completed At: 2026-12-01T10:37:33+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88b4a60d/11 -> 0x88b6c1cc/fe (0x88b6c1cc..0x88b6c220) ===
+  0x88b6c1cc: push     {r4, lr}
+  0x88b6c1ce: mov      r4, r1
+  0x88b6c1d0: bl       #0x88365ee8
+  0x88b6c1d4: bl       #0x88b6c1a2
+  0x88b6c1d8: cmp      r0, #0
+  0x88b6c1da: beq      #0x88b6c1e0
+  0x88b6c1dc: strb.w   r4, [r0, #0xd4]
+  0x88b6c1e0: pop      {r4, pc}
+  0x88b6c1e2: push     {r4, lr}
+  0x88b6c1e4: mov      r4, r1
+  0x88b6c1e6: bl       #0x88365ee8
+  0x88b6c1ea: bl       #0x88b6c1a2
+  0x88b6c1ee: cmp      r0, #0
+  0x88b6c1f0: beq      #0x88b6c1fc
+  0x88b6c1f2: str.w    r4, [r0, #0xa8]
+  0x88b6c1f6: movs     r1, #1
+  0x88b6c1f8: str.w    r1, [r0, #0xa0]
+  0x88b6c1fc: pop      {r4, pc}
+  0x88b6c1fe: push     {r4, r5, r6, lr}
+  0x88b6c200: mov      r4, r2
+  0x88b6c202: mov      r5, r1
+  0x88b6c204: bl       #0x88365ee8
+  0x88b6c208: bl       #0x88b6c1a2
+  0x88b6c20c: cmp      r0, #0
+  0x88b6c20e: beq      #0x88b6c21e
+  0x88b6c210: mov      r2, r4
+  0x88b6c212: mov      r1, r5
+  0x88b6c214: pop.w    {r4, r5, r6, lr}
+  0x88b6c218: adds     r0, #0xc0
+  0x88b6c21a: b.w      #0x88b6c338
+  0x88b6c21e: pop      {r4, r5, r6, pc}
+=== True Backlight TurnOn & AllowOff (0x885f449c..0x885f4506) ===
+  0x885f449c: push     {r0, r1, r2, r3, r4, lr}
+  0x885f449e: movs     r4, #0
+  0x885f44a0: add      r0, sp, #8
+  0x885f44a2: str      r4, [sp, #8]
+  0x885f44a4: str      r4, [sp, #0xc]
+  0x885f44a6: bl       #0x880b2e00
+  0x885f44aa: ldr      r0, [sp, #8]
+  0x885f44ac: cmp      r0, #0
+  0x885f44ae: beq      #0x885f44c2
+  0x885f44b0: bl       #0x883665be
+  0x885f44b4: ldr      r2, [sp, #8]
+  0x885f44b6: movs     r3, #0
+  0x885f44b8: movs     r1, #6
+  0x885f44ba: str      r4, [sp]
+  0x885f44bc: str      r4, [sp, #4]
+  0x885f44be: bl       #0x88b4ab50
+  0x885f44c2: pop      {r0, r1, r2, r3, r4, pc}
+  0x885f44c4: ldr      r1, [pc, #0x1ec]
+  0x885f44c6: adr      r2, #0x1f0
+  0x885f44c8: push     {r4, lr}
+  0x885f44ca: adds     r1, r1, #1
+  0x885f44cc: mov      r4, r0
+  0x885f44ce: mov      r3, r0
+  0x885f44d0: movs     r0, #0x10
+  0x885f44d2: blx      #0x880a1d44
+  0x885f44d6: cbz      r4, #0x885f44e4
+  0x885f44d8: movs     r0, #1
+  0x885f44da: blx      #0x885f3ad8
+  0x885f44de: pop.w    {r4, lr}
+  0x885f44e2: b        #0x885f449c
+  0x885f44e4: pop.w    {r4, lr}
+  0x885f44e8: movs     r0, #0
+  0x885f44ea: b.w      #0x885f309a
+  0x885f44ee: push     {r4, lr}
+  0x885f44f0: movs     r4, r0
+  0x885f44f2: beq      #0x885f44fc
+  0x885f44f4: movs     r0, #1
+  0x885f44f6: bl       #0x88af7b34
+  0x885f44fa: b        #0x885f4500
+  0x885f44fc: bl       #0x880b3f74
+  0x885f4500: ldr      r0, [pc, #0x140]
+  0x885f4502: strb     r4, [r0, #4]
+  0x885f4504: pop      {r4, pc}
+=== GUISTR_STYLE_Init (0x8833c680..0x8833c6b8) ===
+  0x8833c680: cmp      r0, #0
+  0x8833c682: beq      #0x8833c68e
+  0x8833c684: str      r2, [r0]
+  0x8833c686: str      r1, [r0, #8]
+  0x8833c688: movs     r1, #0
+  0x8833c68a: strh     r3, [r0, #4]
+  0x8833c68c: strh     r1, [r0, #0x18]
+  0x8833c68e: bx       lr
+  0x8833c690: push.w   {r4, r5, r6, r7, r8, sb, sl, lr}
+  0x8833c694: sub      sp, #0x48
+  0x8833c696: mov      r4, r0
+  0x8833c698: movs     r1, #0x2c
+  0x8833c69a: add      r0, sp, #0xc
+  0x8833c69c: blx      #0x880a1d84
+  0x8833c6a0: ldr      r1, [pc, #0x230]
+  0x8833c6a2: movs     r0, #0
+  0x8833c6a4: str      r0, [sp, #0x38]
+  0x8833c6a6: cmp      r4, #0
+  0x8833c6a8: str      r0, [sp, #0x3c]
+  0x8833c6aa: mov.w    sb, #0x19
+  0x8833c6ae: mov      sl, r0
+  0x8833c6b0: ldrd     r7, r2, [r1, #0x38]
+  0x8833c6b4: ldrd     r5, r6, [r1, #0x40]
+=== SFS_FindFirstFile (0x885d5040..0x885d5090) ===
+  0x885d5040: push     {r4, r5, r6, r7, lr}
+  0x885d5042: mov      r7, r1
+  0x885d5044: mov      r4, r0
+  0x885d5046: mov      r1, r0
+  0x885d5048: ldr      r0, [pc, #0x14c]
+  0x885d504a: sub.w    sp, sp, #0x264
+  0x885d504e: adds     r0, #0xc9
+  0x885d5050: bl       #0x885d3d54
+  0x885d5054: mov      r0, r4
+  0x885d5056: bl       #0x885d3e82
+  0x885d505a: movs     r6, r0
+  0x885d505c: beq      #0x885d50e0
+  0x885d505e: movw     r3, #0x57e
+  0x885d5062: subw     r2, pc, #0xf08
+  0x885d5066: mov.w    r1, #0x44444444
+  0x885d506a: movw     r0, #0x208
+  0x885d506e: blx      #0x880a1ca4
+  0x885d5072: movs     r5, r0
+  0x885d5074: bne      #0x885d5086
+  0x885d5076: movw     r2, #0x57f
+  0x885d507a: subw     r1, pc, #0xf20
+  0x885d507e: subw     r0, pc, #0x8ac
+  0x885d5082: blx      #0x880a1ce4
+  0x885d5086: mov      r1, r5
+  0x885d5088: mov      r0, r6
+  0x885d508a: bl       #0x88ac059e
+  0x885d508e: adr      r0, #0x280
+=== MMK_CreateWin (0x88364010..0x88364060) ===
+  0x88364010: push     {r4, r5, lr}
+  0x88364012: sub      sp, #0x1c
+  0x88364014: mov      r5, r1
+  0x88364016: movs     r1, #0x18
+  0x88364018: mov      r4, r0
+  0x8836401a: mov      r0, sp
+  0x8836401c: blx      #0x880a1d84
+  0x88364020: bl       #0x883665be
+  0x88364024: str      r0, [sp]
+  0x88364026: movs     r0, #0
+  0x88364028: str      r5, [sp, #0x10]
+  0x8836402a: strd     r0, r4, [sp, #4]
+  0x8836402e: mov      r0, sp
+  0x88364030: bl       #0x88366410
+  0x88364034: add      sp, #0x1c
+  0x88364036: pop      {r4, r5, pc}
+  0x88364038: push     {r4, r5, r6, lr}
+  0x8836403a: sub      sp, #0x18
+  0x8836403c: mov      r5, r2
+  0x8836403e: mov      r4, r1
+  0x88364040: mov      r6, r0
+  0x88364042: movs     r1, #0x18
+  0x88364044: mov      r0, sp
+  0x88364046: blx      #0x880a1d84
+  0x8836404a: movs     r0, #0
+  0x8836404c: str      r6, [sp]
+  0x8836404e: str      r5, [sp, #0x10]
+  0x88364050: strd     r0, r4, [sp, #4]
+  0x88364054: mov      r0, sp
+  0x88364056: bl       #0x88366410
+  0x8836405a: add      sp, #0x18
+  0x8836405c: pop      {r4, r5, r6, pc}
+  0x8836405e: push     {r4, r5, r6, lr}

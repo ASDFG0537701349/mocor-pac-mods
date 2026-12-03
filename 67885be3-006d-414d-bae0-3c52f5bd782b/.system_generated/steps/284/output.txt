@@ -1,0 +1,8 @@
+Created At: 2026-12-01T09:35:38+02:00
+Completed At: 2026-12-01T09:35:40+02:00
+Command exited with code 0.
+
+Command output:
+mr[0x266b60:0x266b94]: 46697273742043656c6c756c6172000080001200e105e405e805d9052000e705d505d305e9050000000000000000000080000e00
+כלים: data=0x26e908, ptr_at=0x185ba8, id_guess=0xe70
+שעון מעורר: data=0x26e658, ptr_at=0x185b30, id_guess=0xe52

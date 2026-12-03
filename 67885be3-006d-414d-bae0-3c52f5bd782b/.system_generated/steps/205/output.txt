@@ -1,0 +1,48 @@
+Created At: 2026-12-01T09:17:59+02:00
+Completed At: 2026-12-01T09:18:01+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88e31ddc..0x88e31e30 (SFS_SetFilePointer hook) ===
+  0x88e31ddc: push     {r4, r5, r6, lr}
+  0x88e31dde: mov      r5, r1
+  0x88e31de0: sub      sp, #0x30
+  0x88e31de2: mov      r4, r0
+  0x88e31de4: cbz      r0, #0x88e31df8
+  0x88e31de6: ldrh     r3, [r0]
+  0x88e31de8: bic      r3, r3, #0x20
+  0x88e31dec: uxth     r3, r3
+  0x88e31dee: cmp      r3, #0x44
+  0x88e31df0: bne      #0x88e31df8
+  0x88e31df2: ldrh     r3, [r0, #2]
+  0x88e31df4: cmp      r3, #0x3a
+  0x88e31df6: beq      #0x88e31e06
+  0x88e31df8: mov      r1, r5
+  0x88e31dfa: mov      r0, r4
+  0x88e31dfc: add      sp, #0x30
+  0x88e31dfe: pop.w    {r4, r5, r6, lr}
+  0x88e31e02: b.w      #0x88e31b36
+  0x88e31e06: bl       #0x88e31b40
+  0x88e31e0a: subs     r2, r0, #0
+  0x88e31e0c: blt      #0x88e31df8
+  0x88e31e0e: mov      r0, sp
+  0x88e31e10: movs     r1, #0x43
+  0x88e31e12: bl       #0x88e31b84
+  0x88e31e16: mov      r1, r5
+  0x88e31e18: mov      r0, sp
+  0x88e31e1a: bl       #0x88e31b36
+  0x88e31e1e: mov      r6, r0
+  0x88e31e20: mov      r1, r5
+  0x88e31e22: mov      r0, r4
+  0x88e31e24: bl       #0x88e31b36
+  0x88e31e28: cmp      r6, #0
+  0x88e31e2a: it       eq
+  0x88e31e2c: moveq    r0, r6
+  0x88e31e2e: add      sp, #0x30
+b'GUISTR_GetStringInfo' -> -1
+b'GUI_GetStringWidth' -> -1
+b'GUIFONT_GetStringWidth' -> -1
+b'GUISTR_DrawText' -> -1
+
+=== Functions near 0x880b6e96 ===
+  func at 0x880b6f4e

@@ -1,0 +1,11 @@
+Created At: 2026-12-01T09:51:22+02:00
+Completed At: 2026-12-01T09:51:23+02:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "<string>", line 54, in <module>
+    assert any(h[0] == 'MMK_CreateWin' for h in hits)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+0x88EBEC48(0x000B0B00) -> hits: [] rc: 2399207424

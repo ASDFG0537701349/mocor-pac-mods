@@ -1,0 +1,10 @@
+Created At: 2026-12-01T10:19:24+02:00
+Completed At: 2026-12-01T10:19:26+02:00
+Command exited with code 0.
+
+Command output:
+mo7+0x7e2c: b'@\xe8\x00\x00H\xe8\x00\x00\\\xe8\x00\x00t\xe8\x00\x00\x84\xe8\x00\x00\x98\xe8\x00\x00\xb0\xe8\x00\x00\xc0\xe8\x00\x00\xd0\xe8\x00\x00\xdc\xe8\x00\x00\xe8\xe8\x00\x00\xf8\xe8\x00\x00\x14\xe9\x00\x00,\xe9\x00\x004\xe9\x00\x00,\xe9\x00\x00'
+mo7+0x2e798 dwords: ['0x646a6977', '0x647265', '0x77746e41', '0x64726f6f', '0x646170', '0x74617453', '0x6e697375', '0x6c657473', '0x676e696c', '0x6e65', '0x76726553', '0x20656369', '0x64726f77', '0x65672074', '0x6564616c', '0x6e']
+mod6 (0x8c0694..0x8dc0e4) sample strs: ['No recipient', 'Recipients full', 'Deleted', 'MMS validity period', 'MMS center', 'Delivery report', 'Request read report', 'Anonymous send', 'Play audio', 'Manual receive', '1 week', 'Maximum duration']
+mod7 (0x8dc0e4..0x9125b0) sample strs: ['naXMDDMXan', '|mkjkm|', "6^%'V;", '\\kWZ<JYPe[', 'SIMbox', 'SIM card settings', 'Fixed dialing number', 'Write message', 'Channel settings', 'Channel list options', 'Channel index', 'Channel title']
+mod8 (0x9125b0..0x927638) sample strs: ['zABMP', 'Initialization failed, please try again!', 'Channel already existed, failed to save', 'Auto search and save', 'Background play', 'Close speaker', 'Open speaker', 'Background play off', 'FM is unavailable now', 'FM radio will be automatically off without headset! Please plug in headset!', 'Search channels...', 'No channel']

@@ -1,0 +1,281 @@
+Created At: 2026-12-01T10:36:34+02:00
+Completed At: 2026-12-01T10:36:36+02:00
+Command exited with code 0.
+
+Command output:
+0x88ebffcc: ['0x0', '0x0', '0x120f0c09', '0x1a090c0f']
+0x88f0e68c: ['0x0', '0x0', '0x0', '0x0']
+=== HB SFS_SetFilePointer caller (0x88ea0f00..0x88ea0f58) ===
+  0x88ea0f00: mov      r1, r0
+  0x88ea0f02: add      r2, sp, #0x18
+  0x88ea0f04: mov      r0, r4
+  0x88ea0f06: bl       #0x88e9bc2c
+  0x88ea0f0a: mov      r0, r4
+  0x88ea0f0c: movs     r3, #0x64
+  0x88ea0f0e: mov      r2, r5
+  0x88ea0f10: add      r1, sp, #0x18
+  0x88ea0f12: bl       #0x88ea2bb8
+  0x88ea0f16: movs     r0, #1
+  0x88ea0f18: add      sp, #0x30
+  0x88ea0f1a: pop      {r4, r5, r6, pc}
+  0x88ea0f1c: push     {r4, r5, r6, r7, lr}
+  0x88ea0f1e: mov      r5, r0
+  0x88ea0f20: ldr      r0, [r0, #0xc]
+  0x88ea0f22: sub      sp, #0x14
+  0x88ea0f24: movs     r6, #0
+  0x88ea0f26: mov      r7, r2
+  0x88ea0f28: str      r6, [sp, #0xc]
+  0x88ea0f2a: mov      r4, r3
+  0x88ea0f2c: cbz      r0, #0x88ea0f4e
+  0x88ea0f2e: str      r6, [sp]
+  0x88ea0f30: mov      r2, r1
+  0x88ea0f32: ldr      r1, [pc, #0x20]  ; [0x88ea0f54] = 0x885d4f3b
+  0x88ea0f34: mov      r3, r6
+  0x88ea0f36: blx      r1
+  0x88ea0f38: str      r6, [sp]
+  0x88ea0f3a: add      r3, sp, #0xc
+  0x88ea0f3c: ldr      r0, [r5, #0xc]
+  0x88ea0f3e: mov      r2, r4
+  0x88ea0f40: ldr      r5, [pc, #0x14]  ; [0x88ea0f58] = 0x885d4e4f
+  0x88ea0f42: mov      r1, r7
+  0x88ea0f44: blx      r5
+  0x88ea0f46: ldr      r0, [sp, #0xc]
+  0x88ea0f48: subs     r3, r0, r4
+  0x88ea0f4a: rsbs     r0, r3, #0
+  0x88ea0f4c: adcs     r0, r3
+  0x88ea0f4e: add      sp, #0x14
+  0x88ea0f50: pop      {r4, r5, r6, r7, pc}
+  0x88ea0f52: nop      
+  0x88ea0f54: ldr      r7, [pc, #0xec]  ; [0x88ea1044] = 0x6128230c
+  0x88ea0f56: ldrh     r5, [r3, #2]
+=== HB SFS_FindFirstFile caller (0x88e96690..0x88e96700) ===
+  0x88e96690: add      r0, r4
+  0x88e96692: strh.w   r2, [r4, sl, lsl #1]
+  0x88e96696: cmp      r1, r2
+  0x88e96698: ble      #0x88e9669e
+  0x88e9669a: cmp      r2, #0x1e
+  0x88e9669c: bne      #0x88e966e0
+  0x88e9669e: add      r3, r4
+  0x88e966a0: add      r3, r2
+  0x88e966a2: movs     r2, #0
+  0x88e966a4: strb.w   r2, [r3, #0x638]
+  0x88e966a8: ldr      r3, [pc, #0x54]  ; [0x88e96700] = 0x885d5341
+  0x88e966aa: mov      r1, r8
+  0x88e966ac: mov      r0, r6
+  0x88e966ae: blx      r3
+  0x88e966b0: cmp      r0, #0
+  0x88e966b2: beq      #0x88e96616
+  0x88e966b4: ldr      r3, [pc, #0x4c]  ; [0x88e96704] = 0x885d537f
+  0x88e966b6: mov      r0, r6
+  0x88e966b8: blx      r3
+  0x88e966ba: add      sp, #0x48
+  0x88e966bc: pop.w    {r4, r5, r6, r7, r8, sl, fp, pc}
+  0x88e966c0: strh     r2, [r1], #2
+  0x88e966c4: mov      r5, r3
+  0x88e966c6: b        #0x88e965cc
+  0x88e966c8: adds     r1, #1
+  0x88e966ca: b        #0x88e96622
+  0x88e966cc: ldrb     lr, [r0], #1
+  0x88e966d0: strh     lr, [r2, #2]!
+  0x88e966d4: b        #0x88e9665e
+  0x88e966d6: ldrh     lr, [r0, #2]!
+  0x88e966da: strh     lr, [r2, #2]!
+  0x88e966de: b        #0x88e96678
+  0x88e966e0: ldrh     ip, [fp, #2]!
+  0x88e966e4: adds     r2, #1
+  0x88e966e6: sub.w    lr, ip, #0x20
+  0x88e966ea: cmp.w    lr, #0x5e
+  0x88e966ee: it       hi
+  0x88e966f0: movhi.w  ip, #0x3f
+  0x88e966f4: strb     ip, [r0, #1]!
+  0x88e966f8: b        #0x88e96696
+  0x88e966fa: nop      
+  0x88e966fc: str      r1, [r0, r1]
+  0x88e966fe: ldrh     r5, [r3, #2]
+=== HB MMK_CreateWin caller (0x88e9ffa0..0x88ea0060) ===
+  0x88e9ffa0: mov.w    r3, #-1
+  0x88e9ffa4: str.w    r3, [r4, #0x8b4]
+  0x88e9ffa8: pop      {r4, pc}
+  0x88e9ffaa: nop      
+  0x88e9ffac: ldr      r6, [pc, #0x74]  ; [0x88ea0024] = 0x4809ff44
+  0x88e9ffae: ldrh     r5, [r3, #2]
+  0x88e9ffb0: adds     r4, r1, #5
+  0x88e9ffb2: ldrh     r2, [r1]
+  0x88e9ffb4: cmp      r4, #0x80
+  0x88e9ffb6: ldrh     r2, [r5, #6]
+  0x88e9ffb8: cmp      r2, #6
+  0x88e9ffba: push     {r3, r4, r5, r6, r7, lr}
+  0x88e9ffbc: mov      r5, r0
+  0x88e9ffbe: ldr.w    r6, [r0, #0x240]
+  0x88e9ffc2: mov      r7, r1
+  0x88e9ffc4: bne      #0x88e9ffda
+  0x88e9ffc6: adds     r0, r6, #4
+  0x88e9ffc8: bl       #0x88ebfcbc
+  0x88e9ffcc: add      r0, r1
+  0x88e9ffce: add.w    r0, r6, r0, lsl #2
+  0x88e9ffd2: pop.w    {r3, r4, r5, r6, r7, lr}
+  0x88e9ffd6: b.w      #0x88ebfcbc
+  0x88e9ffda: adds     r2, #1
+  0x88e9ffdc: mov      r0, r6
+  0x88e9ffde: bl       #0x88ebf6bc
+  0x88e9ffe2: tst.w    r0, #0xfe
+  0x88e9ffe6: beq      #0x88e9ffec
+  0x88e9ffe8: subs     r0, #1
+  0x88e9ffea: pop      {r3, r4, r5, r6, r7, pc}
+  0x88e9ffec: asrs     r4, r0, #8
+  0x88e9ffee: mov      r1, r7
+  0x88e9fff0: mov      r0, r6
+  0x88e9fff2: subs     r4, #1
+  0x88e9fff4: bl       #0x88ebfd40
+  0x88e9fff8: mov      r1, r0
+  0x88e9fffa: mov      r2, r4
+  0x88e9fffc: mov      r0, r5
+  0x88e9fffe: bl       #0x88ebf2bc
+  0x88ea0002: orr.w    r0, r0, r4, lsl #8
+  0x88ea0006: b        #0x88e9ffea
+  0x88ea0008: push     {r4, lr}
+  0x88ea000a: movw     r2, #0x32b
+  0x88ea000e: ldr      r1, [pc, #0x34]  ; [0x88ea0044] = 0x88ea2c80
+  0x88ea0010: movw     r0, #0x48f0
+  0x88ea0014: ldr      r3, [pc, #0x30]  ; [0x88ea0048] = 0x880a1d3c
+  0x88ea0016: blx      r3
+  0x88ea0018: mov      r4, r0
+  0x88ea001a: cbz      r0, #0x88ea0040
+  0x88ea001c: movs     r1, #0
+  0x88ea001e: movw     r2, #0x48f0
+  0x88ea0022: bl       #0x88ebfeae
+  0x88ea0026: ldr      r0, [pc, #0x24]  ; [0x88ea004c] = 0x88ebfe40
+  0x88ea0028: mov      r1, r4
+  0x88ea002a: ldr      r3, [pc, #0x24]  ; [0x88ea0050] = 0x88364011
+  0x88ea002c: blx      r3
+  0x88ea002e: cbnz     r0, #0x88ea0040
+  0x88ea0030: ldr      r1, [pc, #0x10]  ; [0x88ea0044] = 0x88ea2c80
+  0x88ea0032: mov      r0, r4
+  0x88ea0034: ldr      r3, [pc, #0x1c]  ; [0x88ea0054] = 0x880a1d4c
+  0x88ea0036: movw     r2, #0x32e
+  0x88ea003a: pop.w    {r4, lr}
+  0x88ea003e: bx       r3
+  0x88ea0040: pop      {r4, pc}
+  0x88ea0042: nop      
+  0x88ea0044: cmp      r4, #0x80
+  0x88ea0046: ldrh     r2, [r5, #6]
+  0x88ea0048: adds     r4, r7, #4
+  0x88ea004a: ldrh     r2, [r1]
+  0x88ea004c: cdp2     p8, #4, c8, c0, c11, #7
+  0x88ea0050: ands     r1, r2
+  0x88ea0052: ldrh     r6, [r6]
+  0x88ea0054: adds     r4, r1, #5
+  0x88ea0056: ldrh     r2, [r1]
+  0x88ea0058: push.w   {r0, r1, r2, r4, r5, r6, r7, r8, sl, lr}
+  0x88ea005c: mov      r6, r3
+=== GUISTR_LineBreak prologue (0x880b7202..0x880b7260) ===
+  0x880b7202: push.w   {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+  0x880b7206: sub      sp, #0x44
+  0x880b7208: mov      sl, r3
+  0x880b720a: movs     r4, r0
+  0x880b720c: mov      fp, r2
+  0x880b720e: mov      r8, r1
+  0x880b7210: ldrd     r6, r5, [sp, #0x6c]
+  0x880b7214: ldr.w    sb, [sp, #0x74]
+  0x880b7218: ldr      r7, [sp, #0x68]
+  0x880b721a: beq      #0x880b7284
+  0x880b721c: cmp.w    r8, #0
+  0x880b7220: beq      #0x880b7284
+  0x880b7222: cbz      r7, #0x880b7282
+  0x880b7224: cbz      r6, #0x880b7282
+  0x880b7226: cbz      r5, #0x880b7282
+  0x880b7228: movs     r1, #0x38
+  0x880b722a: add      r0, sp, #8
+  0x880b722c: blx      #0x880a1d84
+  0x880b7230: ldrh     r0, [r4, #0x1a]
+  0x880b7232: strh.w   r0, [sp, #0x10]
+  0x880b7236: ldrh     r0, [r4, #0x1c]
+  0x880b7238: strh.w   r0, [sp, #0x3c]
+  0x880b723c: movs     r0, #0xff
+  0x880b723e: strb.w   r0, [sp, #0xc]
+  0x880b7242: ldr      r0, [r4]
+  0x880b7244: bl       #0x88584078
+  0x880b7248: movs     r1, #4
+  0x880b724a: strh.w   r0, [sp, #0xe]
+  0x880b724e: mov      r0, sl
+  0x880b7250: bl       #0x880b71de
+  0x880b7254: cbz      r0, #0x880b7262
+  0x880b7256: ldrh     r2, [r4, #0x12]
+  0x880b7258: add      r3, sp, #8
+  0x880b725a: ldrh     r1, [r4, #4]
+  0x880b725c: ldrh     r0, [r4, #0x10]
+=== SFS_SetFilePointer prologue (0x885d4f3a..0x885d4f90) ===
+  0x885d4f3a: push.w   {r2, r3, r4, r5, r6, r7, r8, lr}
+  0x885d4f3e: mov      r7, r0
+  0x885d4f40: ldr      r0, [pc, #0x254]  ; [0x885d5198] = 0x88403059
+  0x885d4f42: movs     r1, #0
+  0x885d4f44: mov      r5, r2
+  0x885d4f46: ldr      r6, [sp, #0x20]
+  0x885d4f48: adds     r0, #0x63
+  0x885d4f4a: mov      r4, r3
+  0x885d4f4c: bl       #0x885d3d54
+  0x885d4f50: adr      r0, #0x30c
+  0x885d4f52: mov      r2, r4
+  0x885d4f54: mov      r3, r5
+  0x885d4f56: mov      r1, r7
+  0x885d4f58: str      r6, [sp]
+  0x885d4f5a: blx      #0x880a18dc
+  0x885d4f5e: movs     r1, #0
+  0x885d4f60: mov      r2, r5
+  0x885d4f62: uxtb     r0, r6
+  0x885d4f64: mov      r3, r4
+  0x885d4f66: strd     r0, r1, [sp]
+  0x885d4f6a: mov      r0, r7
+  0x885d4f6c: bl       #0x8856de38
+  0x885d4f70: mov      r4, r0
+  0x885d4f72: mov      r1, r0
+  0x885d4f74: subw     r0, pc, #0xc9c
+  0x885d4f78: blx      #0x880a18dc
+  0x885d4f7c: mov      r0, r4
+  0x885d4f7e: pop.w    {r2, r3, r4, r5, r6, r7, r8, pc}
+  0x885d4f82: push     {r3, lr}
+  0x885d4f84: ldr      r1, [sp, #8]
+  0x885d4f86: str      r1, [sp]
+  0x885d4f88: bl       #0x8802f554
+  0x885d4f8c: pop      {r3, pc}
+  0x885d4f8e: push     {r2, r3, r4, r5, r6, lr}
+=== GUISTR_DrawTextInRect prologue (0x880b6e96..0x880b6ef0) ===
+  0x880b6e96: b.w      #0x88e59960
+  0x880b6e9a: sub      sp, #0x48
+  0x880b6e9c: mov      r6, r0
+  0x880b6e9e: movs     r0, #0
+  0x880b6ea0: mov      r4, r3
+  0x880b6ea2: mov      sl, r2
+  0x880b6ea4: mov      r7, r1
+  0x880b6ea6: b.w      #0x88e30e00
+  0x880b6eaa: ldr.w    r8, [sp, #0x70]
+  0x880b6eae: movs     r1, #0x14
+  0x880b6eb0: str      r0, [sp, #0x38]
+  0x880b6eb2: str      r0, [sp, #0x3c]
+  0x880b6eb4: str      r0, [sp, #0x30]
+  0x880b6eb6: str      r0, [sp, #0x34]
+  0x880b6eb8: str      r0, [sp, #0x10]
+  0x880b6eba: str      r0, [sp, #0x14]
+  0x880b6ebc: str      r0, [sp, #0x18]
+  0x880b6ebe: add      r0, sp, #0x1c
+  0x880b6ec0: blx      #0x880a1d84
+  0x880b6ec4: cmp      r4, #0
+  0x880b6ec6: beq      #0x880b6f48
+  0x880b6ec8: cmp      r5, #0
+  0x880b6eca: beq      #0x880b6f48
+  0x880b6ecc: ldr      r0, [r4]
+  0x880b6ece: cmp      r0, #0
+  0x880b6ed0: beq      #0x880b6f48
+  0x880b6ed2: ldrh     r0, [r4, #4]
+  0x880b6ed4: cmp      r0, #0
+  0x880b6ed6: beq      #0x880b6f48
+  0x880b6ed8: cmp      r6, #0
+  0x880b6eda: beq      #0x880b6f48
+  0x880b6edc: add      r1, sp, #0x1c
+  0x880b6ede: mov      r0, r6
+  0x880b6ee0: bl       #0x88b4bc9a
+  0x880b6ee4: cmp      r0, #0
+  0x880b6ee6: beq      #0x880b6f48
+  0x880b6ee8: ldr      r0, [sp, #0x28]
+  0x880b6eea: str      r0, [sp, #0x10]
+  0x880b6eec: ldr      r0, [sp, #0x1c]

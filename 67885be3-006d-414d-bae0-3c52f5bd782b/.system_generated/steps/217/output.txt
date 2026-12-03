@@ -1,0 +1,58 @@
+Created At: 2026-12-01T09:19:04+02:00
+Completed At: 2026-12-01T09:19:06+02:00
+Command exited with code 0.
+
+Command output:
+=== After 0x8833c680 at 0x883394bc ===
+  0x883394c0: add      r0, sp, #0x1e0
+  0x883394c2: strh.w   r5, [sp, #0x1dc]
+  0x883394c6: str      r4, [sp, #0x1d8]
+  0x883394c8: bl       #0x880b2c9e
+  0x883394cc: ldr      r0, [sp, #0x1e0]
+  0x883394ce: cmp      r0, #4
+  0x883394d0: beq      #0x883394de
+  0x883394d2: cmp      r0, #0x10
+  0x883394d4: beq      #0x883394de
+  0x883394d6: cmp      r0, #0x12
+  0x883394d8: beq      #0x883394de
+  0x883394da: cmp      r0, #0x16
+  0x883394dc: bne      #0x883394e8
+  0x883394de: mov.w    sl, #1
+  0x883394e2: movw     r0, #0x2019
+  0x883394e6: str      r0, [sp, #8]
+  0x883394e8: add      r3, sp, #0x19c
+  0x883394ea: ldr      r2, [sp, #8]
+=== After 0x8833c680 at 0x8833968c ===
+  0x88339690: add      r3, sp, #0xc
+  0x88339692: mov.w    r1, #-1
+  0x88339696: strd     r3, fp, [sp]
+  0x8833969a: add      r2, sp, #0x38
+  0x8833969c: ldr      r0, [pc, #0x3d8]
+  0x8833969e: add      r3, sp, #0x40
+  0x883396a0: str      r1, [sp, #8]
+  0x883396a2: mov      r1, r2
+  0x883396a4: bl       #0x880b6e96
+  0x883396a8: adds     r4, r4, #1
+  0x883396aa: cmp      r4, #7
+  0x883396ac: blo      #0x883395fe
+  0x883396ae: add      sp, #0x4c
+  0x883396b0: b        #0x88339502
+  0x883396b2: b        #0x883396b4
+  0x883396b4: movs     r2, #0
+  0x883396b6: mov      r3, r4
+  0x883396b8: mov      r1, r6
+  0x883396ba: mov      r0, sp
+=== After 0x8833c680 at 0x88339cb8 ===
+  0x88339cbc: add.w    sp, sp, #0x3b4
+  0x88339cc0: b        #0x88339502
+  0x88339cc2: add.w    r0, r5, r4, lsl #1
+  0x88339cc6: add      r1, sp, #0xc
+  0x88339cc8: ldrh     r0, [r0, #2]
+  0x88339cca: bl       #0x88b5fdec
+  0x88339cce: ldrb.w   r0, [sp, #0x1e]
+  0x88339cd2: ldr      r1, [sp, #0x398]
+  0x88339cd4: bfi      r6, r0, #0x10, #8
+  0x88339cd8: ldrb.w   r0, [sp, #0x1f]
+  0x88339cdc: bfi      r6, r0, #8, #8
+  0x88339ce0: ldrb.w   r0, [sp, #0x398]
+  0x88339ce4: bfi      r6, r0, #0, #8

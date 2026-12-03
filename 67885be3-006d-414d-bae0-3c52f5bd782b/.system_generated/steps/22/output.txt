@@ -1,0 +1,55 @@
+Created At: 2026-12-01T09:01:48+02:00
+Completed At: 2026-12-01T09:01:50+02:00
+Command exited with code 1.
+
+Command output:
+At line:8 char:53
++ for m in re.finditer(rb'(?:[A-Za-z0-9_ .:/,!?\-\'\"()\[\]%\\]|[\xd6-\ ...
++                                                     ~
+An expression was expected after '('.
+At line:8 char:64
++ ... r m in re.finditer(rb'(?:[A-Za-z0-9_ .:/,!?\-\'\"()\[\]%\\]|[\xd6-\xd ...
++                                                                  ~
+Missing type name after '['.
+At line:8 char:87
++ ... ?:[A-Za-z0-9_ .:/,!?\-\'\"()\[\]%\\]|[\xd6-\xd7][\x80-\xbf]|[\xe2][\x ...
++                                                                  ~
+Missing type name after '['.
+At line:8 char:106
++ ... \-\'\"()\[\]%\\]|[\xd6-\xd7][\x80-\xbf]|[\xe2][\x80-\xbf]{2}){4,}', c ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+At line:8 char:110
++ ... '\"()\[\]%\\]|[\xd6-\xd7][\x80-\xbf]|[\xe2][\x80-\xbf]{2}){4,}', chun ...
++                                                                  ~
+Missing expression after ','.
+At line:8 char:111
++ ... ()\[\]%\\]|[\xd6-\xd7][\x80-\xbf]|[\xe2][\x80-\xbf]{2}){4,}', chunk):
++                                                                ~~~~~~~~~~
+Unexpected token '', chunk):
+    s = m.group().decode('' in expression or statement.
+At line:9 char:27
++     s = m.group().decode('utf-8', errors='ignore')
++                           ~~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token 'utf-8', errors='ignore')
+    if any('\u0590' <= c <= '\u05ff' for c in s) or any(w in s.lower() for w in ['book', 'sfk', 'font', 'size', 
+'back', 'menu', 'set', 'open', 'file', 'next', 'prev', 'page', 'color', 'night', 'day', 'search', 'mark', 'theme', 
+'scroll', 'line', 'align', 'margin', 'save', 'load', 'dir', 'path', 'card', 'mem', 'zoom', 'nikud', 'holy', 'error', 
+'option', 'help', 'key', 'auto']):
+        print(f'' in expression or statement.
+At line:11 char:27
++         print(f'{16200000+m.start():#x}: {s}')
++                           ~
+You must provide a value expression following the '+' operator.
+At line:11 char:27
++         print(f'{16200000+m.start():#x}: {s}')
++                           ~~~~~~~
+Unexpected token 'm.start' in expression or statement.
+At line:11 char:35
++         print(f'{16200000+m.start():#x}: {s}')
++                                   ~
+An expression was expected after '('.
+Not all parse errors were reported.  Correct the reported errors and try again.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ExpectedExpression
+ 

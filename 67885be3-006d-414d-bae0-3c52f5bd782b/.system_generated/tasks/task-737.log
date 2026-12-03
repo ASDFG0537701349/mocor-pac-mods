@@ -1,0 +1,54 @@
+Compiled size: 17916
+LabelHook(0x4000F001) -> rc=1, label='קורא EPUB'
+MenuHook(0x000b0b00) -> rc=1, created windows=[28673]
+MSG_OPEN_WINDOW -> rc=1
+MSG_FULL_PAINT -> rc=1, flushes=1, lines_drawn=11
+  [  6, 20] f=13 col=0xce79 al=6: '2/2 0%'
+  [ 84, 20] f=16 col=0xffff al=7: 'פרק ב - שמות'
+  [  8, 52] f=19 col=0x2b9 al=7: 'פרק שני — English & Hebrew'
+  [  8, 74] f=17 col=0x3122 al=6: 'This is chapter two with '
+  [  8, 96] f=17 col=0x3122 al=6: 'mixed English text and '
+  [  8,118] f=17 col=0x3122 al=7: 'Hebrew: שלום עליכם ובהצלחה '
+  [  8,140] f=17 col=0x3122 al=7: 'בקריאת ספרים בפורמט EPUB '
+  [  8,162] f=17 col=0x3122 al=7: 'במכשיר הכשר.'
+  [  6,294] f=15 col=0x18c3 al=6: 'תפריט'
+  [ 82,294] f=13 col=0x18c3 al=8: '# תצוגה'
+  [158,294] f=15 col=0x18c3 al=7: 'חזור'
+
+=== Settings Screen ===
+  [  8, 20] 'הגדרות'
+  [  8, 49] 'בינוני'
+  [ 96, 49] 'גודל כתב'
+  [  8, 73] 'רגיל'
+  [ 96, 73] 'מרווח שורות'
+  [  8, 97] 'ספיה'
+  [ 96, 97] 'מצב תצוגה'
+  [  8,121] 'כחול'
+  [ 96,121] 'צבע כותרות'
+  [  8,145] 'הצג'
+  [ 96,145] 'הצגת ניקוד'
+  [  8,169] 'כבוי'
+  [ 96,169] 'מסך תמיד דלוק'
+  [  6,294] 'שנה'
+  [158,294] 'חזרה'
+
+=== Reader Screen (Night Mode, Nikud Hidden) ===
+  [  8, 22] col=0x2b9 al=7: 'פרק שני — English & Hebrew'
+  [  8, 44] col=0x18c3 al=6: 'This is chapter two with '
+  [  8, 66] col=0x18c3 al=6: 'mixed English text and '
+  [  8, 88] col=0x18c3 al=7: 'Hebrew: שלום עליכם ובהצלחה '
+  [  8,110] col=0x18c3 al=7: 'בקריאת ספרים בפורמט EPUB '
+  [  8,132] col=0x18c3 al=7: 'במכשיר הכשר.'
+  [  8,305] col=0x6b4d al=8: '2/2 0%'
+
+=== Chapter 2 Screen ===
+  [  8, 22] col=0x2b9 al=7: 'פרק שני — English & Hebrew'
+  [  8, 44] col=0x18c3 al=6: 'This is chapter two with '
+  [  8, 66] col=0x18c3 al=6: 'mixed English text and '
+  [  8, 88] col=0x18c3 al=7: 'Hebrew: שלום עליכם ובהצלחה '
+  [  8,110] col=0x18c3 al=7: 'בקריאת ספרים בפורמט EPUB '
+  [  8,132] col=0x18c3 al=7: 'במכשיר הכשר.'
+  [  8,305] col=0x6b4d al=8: '2/2 0%'
+
+After MSG_CLOSE_WINDOW: remaining allocations=0
+Saved files in sim_sd: ['EPUB', 'epub_cfg.dat', 'epub_p_430389620.dat']

@@ -1,0 +1,11 @@
+Created At: 2026-12-01T09:02:51+02:00
+Completed At: 2026-12-01T09:02:53+02:00
+Command exited with code 0.
+
+Command output:
+b'SFK1' -> TEST_6: 16266848 מלאה_92: -1
+b'sfk_sid.cfg' -> TEST_6: 16433065 מלאה_92: -1
+b'totp.txt' -> TEST_6: 16428533 מלאה_92: -1
+b'\xd7\xaa\xd7\xa4\xd7\x99\xd7\x9c\xd7\x95\xd7\x9f' -> TEST_6: 14980144 מלאה_92: 14980144
+b'\xd7\xa1\xd7\xa4\xd7\xa8\xd7\x99 \xd7\xa7\xd7\x95\xd7\x93\xd7\xa9' -> TEST_6: 16214765 מלאה_92: -1
+b'\xe1\x05\xe4\x05\xe8\x05\xd9\x05 \x00\xe7\x05\xd5\x05\xd3\x05\xe9\x05' -> TEST_6: 20257868 מלאה_92: -1

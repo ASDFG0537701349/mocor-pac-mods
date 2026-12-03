@@ -1,0 +1,150 @@
+Created At: 2026-12-01T10:01:10+02:00
+Completed At: 2026-12-01T10:01:17+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x885F5000..0x885F5300 (Wait: search where "s_backlight_ctrol" 0x88544582 is referenced!) ===
+Ref to backlight str at 0x885f4678 -> 0x88544570
+=== 0x885F4080..0x885F4140 ===
+0x885F4080: strh     r1, [r6, #0x32]
+0x885F4082: strh     r2, [r4, #6]
+=== 0x885F4240..0x885F4360 ===
+0x885F4240: lsrs     r2, r4, #0x10
+0x885F4242: movs     r7, #0
+0x885F4244: mov      r3, r1
+0x885F4246: mov      r6, r0
+0x885F4248: sub.w    r0, r1, ip
+0x885F424C: ldr      r4, [pc, #0x3f4]
+0x885F424E: cmp      r1, ip
+0x885F4250: beq      #0x885f428e
+0x885F4252: bgt      #0x885f4268
+0x885F4254: sub.w    r1, r3, #0xe000
+0x885F4258: subs     r1, #2
+0x885F425A: beq      #0x885f429c
+0x885F425C: addw     r1, r1, #0xfe1
+0x885F4260: cmp.w    r1, #0x2000
+0x885F4264: bne      #0x885f4274
+0x885F4266: b        #0x885f4284
+0x885F4268: sub.w    r0, r0, #0x900
+0x885F426C: subs     r0, #0xf5
+0x885F426E: beq      #0x885f429c
+0x885F4270: cmp      r0, #1
+0x885F4272: beq      #0x885f429c
+0x885F4274: mov      r1, r3
+0x885F4276: mov      r0, r6
+0x885F4278: bl       #0x88b479da
+0x885F427C: mov      r5, r0
+0x885F427E: mov      r0, r5
+0x885F4280: pop.w    {r4, r5, r6, r7, r8, pc}
+0x885F4284: ldr      r0, [pc, #0x3c0]
+0x885F4286: strb     r7, [r0]
+0x885F4288: bl       #0x885f41ec
+0x885F428C: b        #0x885f427e
+0x885F428E: ldrb     r0, [r4, #2]
+0x885F4290: cbz      r0, #0x885f4296
+0x885F4292: bl       #0x880810c2
+0x885F4296: movs     r0, #1
+0x885F4298: strb     r0, [r4, #2]
+0x885F429A: b        #0x885f427e
+0x885F429C: strb     r7, [r4, #2]
+0x885F429E: strb     r7, [r4, #3]
+0x885F42A0: bl       #0x885f13e6
+0x885F42A4: bl       #0x8807ee12
+0x885F42A8: mov      r0, r6
+0x885F42AA: bl       #0x8836674e
+0x885F42AE: b        #0x885f427e
+0x885F42B0: push     {r4, r5, r6, lr}
+0x885F42B2: movw     r5, #0xf022
+0x885F42B6: movs     r4, #1
+0x885F42B8: subs     r3, r1, r5
+0x885F42BA: cmp      r1, r5
+0x885F42BC: beq      #0x885f42f4
+0x885F42BE: bgt      #0x885f42d4
+0x885F42C0: mvn      r3, #0xe000
+0x885F42C4: adds     r3, r1, r3
+0x885F42C6: beq      #0x885f42fe
+0x885F42C8: cmp      r3, #1
+0x885F42CA: beq      #0x885f4308
+0x885F42CC: cmp.w    r3, #0x1020
+0x885F42D0: bne      #0x885f42e4
+0x885F42D2: b        #0x885f42ee
+0x885F42D4: sub.w    r3, r3, #0x900
+0x885F42D8: subs     r3, #0xf4
+0x885F42DA: beq      #0x885f42fe
+0x885F42DC: cmp      r3, #1
+0x885F42DE: beq      #0x885f4308
+0x885F42E0: cmp      r3, #5
+0x885F42E2: beq      #0x885f42fe
+0x885F42E4: bl       #0x88b47ea8
+0x885F42E8: mov      r4, r0
+0x885F42EA: mov      r0, r4
+0x885F42EC: pop      {r4, r5, r6, pc}
+0x885F42EE: bl       #0x885f41ec
+0x885F42F2: b        #0x885f42ea
+0x885F42F4: bl       #0x885f13e6
+0x885F42F8: bl       #0x8807ee12
+0x885F42FC: b        #0x885f42ea
+0x885F42FE: bl       #0x8836674e
+0x885F4302: bl       #0x8807ee2e
+0x885F4306: b        #0x885f42ea
+0x885F4308: bl       #0x8836674e
+0x885F430C: b        #0x885f42ea
+0x885F430E: push     {r4, r5, r6, lr}
+0x885F4310: movw     r5, #0xfa16
+0x885F4314: movs     r4, #1
+0x885F4316: subs     r3, r1, r5
+0x885F4318: cmp      r1, r5
+0x885F431A: beq      #0x885f433e
+0x885F431C: bgt      #0x885f432c
+0x885F431E: mvn      r3, #0xe000
+0x885F4322: adds     r3, r1, r3
+0x885F4324: beq      #0x885f433e
+0x885F4326: cmp      r3, #1
+0x885F4328: bne      #0x885f4334
+0x885F432A: b        #0x885f4348
+0x885F432C: cmp      r3, #1
+0x885F432E: beq      #0x885f4348
+0x885F4330: cmp      r3, #5
+0x885F4332: beq      #0x885f433e
+0x885F4334: bl       #0x88b47ea8
+0x885F4338: mov      r4, r0
+0x885F433A: mov      r0, r4
+0x885F433C: pop      {r4, r5, r6, pc}
+0x885F433E: bl       #0x8836674e
+0x885F4342: bl       #0x8807f466
+0x885F4346: b        #0x885f433a
+0x885F4348: bl       #0x8836674e
+0x885F434C: b        #0x885f433a
+0x885F434E: ldr      r0, [pc, #0x2f4]
+0x885F4350: ldr      r0, [r0, #0x1c]
+0x885F4352: cbz      r0, #0x885f435c
+0x885F4354: cmp      r0, #1
+0x885F4356: beq      #0x885f435c
+0x885F4358: movs     r0, #0
+0x885F435A: bx       lr
+0x885F435C: movs     r0, #1
+0x885F435E: bx       lr
+
+=== MMIRes mod[4] at 0x8C0554 ===
+  0x8C0554: 0x00200443
+  0x8C0558: 0x04420441
+  0x8C055C: 0x0440043E
+  0x8C0560: 0x043D0456
+  0x8C0564: 0x0443043A
+  0x8C0568: 0x00400080
+  0x8C056C: 0x043E041A
+  0x8C0570: 0x04380440
+  0x8C0574: 0x04420441
+  0x8C0578: 0x04320443
+  0x8C057C: 0x04460430
+  0x8C0580: 0x043A044C
+  0x8C0584: 0x00200430
+  0x8C0588: 0x043E043F
+  0x8C058C: 0x04300447
+  0x8C0590: 0x043A0442
+mmisms_set.c at 0x8807656c -> refs: []
+mmisms_editsmswin.c at 0x880c55f0 -> refs: []
+mmisms_editsmswin.c at 0x880c6100 -> refs: []
+mmisms_editsmswin.c at 0x8861e6b0 -> refs: []
+mmisms_send.c at 0x880a28ac -> refs: ['0x880a3dec', '0x880a4258', '0x880a4b74']
+mmisms_edit.c at 0x8838d10c -> refs: []

@@ -1,0 +1,131 @@
+Created At: 2026-12-01T09:57:00+02:00
+Completed At: 2026-12-01T09:57:01+02:00
+Command exited with code 0.
+
+Command output:
+=== Literal [0x88EA5244] & [0x88E99898] ===
+0x88EA5244: 0x13f00ef
+0x88EA5248: 0x88f0e68c
+0x88EA524C: 0x882ec081
+
+=== 0x88E997F0..0x88E99850 (how HolyBooks handles 16bpp vs 32bpp!) ===
+0x88E997F0: ldr      r5, [sp, #0x14]
+0x88E997F2: cmp      r5, #0
+0x88E997F4: bne      #0x88e99882
+0x88E997F6: ldr      r2, [pc, #0x9c]
+0x88E997F8: movs     r1, #0
+0x88E997FA: ldr      r0, [pc, #0x90]
+0x88E997FC: ldr      r3, [pc, #0x98]
+0x88E997FE: add      sp, #0x1c
+0x88E99800: pop.w    {r4, r5, r6, r7, lr}
+0x88E99804: bx       r3
+0x88E99806: add.w    r1, r5, r2, lsl #2
+0x88E9980A: mov.w    ip, #0
+0x88E9980E: ldr      r2, [sp, #0xc]
+0x88E99810: cmp      r2, ip
+0x88E99812: bls      #0x88e9984a
+0x88E99814: ldrh.w   r7, [r0, ip, lsl #1]
+0x88E99818: add.w    ip, ip, #1
+0x88E9981C: cmp.w    ip, #0xf0
+0x88E99820: lsl.w    r2, r7, #8
+0x88E99824: lsl.w    lr, r7, #3
+0x88E99828: and      r2, r2, #0xf80000
+0x88E9982C: lsl.w    r7, r7, #5
+0x88E99830: uxtb.w   lr, lr
+0x88E99834: orr.w    r2, r2, lr
+0x88E99838: and      r7, r7, #0xfc00
+0x88E9983C: orr.w    r2, r2, r7
+0x88E99840: orr      r2, r2, #0xff000000
+0x88E99844: str      r2, [r1], #4
+0x88E99848: bne      #0x88e9980e
+0x88E9984A: adds     r3, #1
+0x88E9984C: cmp.w    r3, #0x140
+
+=== 0x88EA51A8..0x88EA5244 calls (GUISTR & InvalidateRect in HolyBooks) ===
+0x88EA519C: 0x81704000
+0x88EA51A0: 0x8833C681
+0x88EA51A4: 0x88F0E68C
+0x88EA51A8: 0x880B6E97
+
+=== Check 0x88E966C0..0x88E96760 (how HolyBooks calls SFS_FindFirstFile) ===
+0x88E966C0: strh     r2, [r1], #2
+0x88E966C4: mov      r5, r3
+0x88E966C6: b        #0x88e965cc
+0x88E966C8: adds     r1, #1
+0x88E966CA: b        #0x88e96622
+0x88E966CC: ldrb     lr, [r0], #1
+0x88E966D0: strh     lr, [r2, #2]!
+0x88E966D4: b        #0x88e9665e
+0x88E966D6: ldrh     lr, [r0, #2]!
+0x88E966DA: strh     lr, [r2, #2]!
+0x88E966DE: b        #0x88e96678
+0x88E966E0: ldrh     ip, [fp, #2]!
+0x88E966E4: adds     r2, #1
+0x88E966E6: sub.w    lr, ip, #0x20
+0x88E966EA: cmp.w    lr, #0x5e
+0x88E966EE: it       hi
+0x88E966F0: movhi.w  ip, #0x3f
+0x88E966F4: strb     ip, [r0, #1]!
+0x88E966F8: b        #0x88e96696
+0x88E966FA: nop      
+0x88E966FC: str      r1, [r0, r1]
+0x88E966FE: ldrh     r5, [r3, #2]
+0x88E96700: strh     r1, [r0, r5]
+0x88E96702: ldrh     r5, [r3, #2]
+0x88E96704: strh     r7, [r7, r5]
+0x88E96706: ldrh     r5, [r3, #2]
+0x88E96708: push.w   {r4, r5, r6, r7, r8, sl, fp, lr}
+0x88E9670C: add.w    r6, r0, #0x1000
+0x88E96710: movs     r1, #0
+0x88E96712: sub      sp, #0x98
+0x88E96714: str.w    r1, [r6, #0x724]
+0x88E96718: mov      fp, r0
+0x88E9671A: str.w    r1, [r6, #0x728]
+0x88E9671E: add.w    r0, r0, #0x1700
+0x88E96722: str.w    r1, [r6, #0x72c]
+0x88E96726: movs     r2, #4
+0x88E96728: adds     r0, #0x1e
+0x88E9672A: add      r4, sp, #8
+0x88E9672C: addw     r5, fp, #0xf9c
+0x88E96730: bl       #0x88ebfeae
+0x88E96734: mov      r0, r4
+0x88E96736: ldrh     r2, [r5, #2]!
+0x88E9673A: adds     r3, r1, #1
+0x88E9673C: cmp      r2, #0
+0x88E9673E: bne      #0x88e967b0
+0x88E96740: add      r4, sp, #0x98
+0x88E96742: addw     r7, fp, #0xa5c
+0x88E96746: add.w    r5, r4, r1, lsl #1
+0x88E9674A: movs     r4, #0x2a
+0x88E9674C: strh     r4, [r5, #-0x90]
+0x88E96750: add      r5, sp, #0x98
+0x88E96752: add.w    r3, r5, r3, lsl #1
+0x88E96756: movs     r5, #0x2e
+0x88E96758: strh     r5, [r3, #-0x90]
+0x88E9675C: add      r3, sp, #0x98
+
+=== Check HolyBooks path builders (e.g. 0x88EBF328) ===
+0x88EBF328: ldr      r2, [pc, #0x1c]
+0x88EBF32A: movs     r3, #0x45
+0x88EBF32C: strh     r3, [r0]
+0x88EBF32E: movs     r3, #0x3a
+0x88EBF330: strh     r3, [r0, #2]
+0x88EBF332: movs     r3, #0x5c
+0x88EBF334: strh     r3, [r0, #4]
+0x88EBF336: adds     r0, #6
+0x88EBF338: ldrb     r3, [r2], #1
+0x88EBF33C: cbnz     r3, #0x88ebf342
+0x88EBF33E: strh     r3, [r0]
+0x88EBF340: bx       lr
+0x88EBF342: strh     r3, [r0], #2
+0x88EBF346: b        #0x88ebf338
+
+=== Check SMS signature strings in UserImg & MMIRes ===
+UserImg b'Signature': 9 hits -> [('0x8811d9e2', b'ion error in getSignature\n\x00\x00\x00\x00other\x00\x00\x00email\x00\x00\x00DNS\x00x400Ad'), ('0x88a9ee30', b'ii.c\x00\x00\x00\x00Digital Signature\x00\x00\x00digitalSignature\x00\x00\x00\x00Non Repu'), ('0x88a9ee43', b'nature\x00\x00\x00digitalSignature\x00\x00\x00\x00Non Repudiation\x00nonRepudiat'), ('0x88bfbe0b', b'ive)\x00%02x%c\x00\x00%8sSignature Algorithm: %s\n\x00        Issuer:'), ('0x88bfc19f', b'l\x00\x00\x00\x00%16s\x00\x00\x00\x00%4sSignature Algorithm: %s\x00\x00\n        \x00\x00\x00:\x00\x00')]
+UserImg b'signature': 5 hits -> [('0x8812c5d4', b'rypt/rsa_sign.c\x00signature has problems, re-make with pos'), ('0x883dcdf3', b'pack the server signature\x00\x00\x00\x00ssl: unpack the serverkeyex'), ('0x883dce3b', b'ServerKeyEx:get signature fail\x00\x00\x005\xd0@x)F\xb8`@F\x96\xf2\x96\xfa\xa1iH``\xb3@\xf2\xb3'), ('0x88d44c7b', b'ningTime\x00countersignature\x00\x00\x00\x00challengePassword\x00\x00\x00unstruc'), ('0x88d46058', b'\x00\x00\x00\x00id-smime-aa-signatureType\x00\x00\x00id-smime-aa-dvcs-dvc\x00\x00\x00\x00')]
+UserImg b'SIGNATURE': 2 hits -> [('0x88a9c326', b'r_SPSECDATAWRITESIGNATURE\x00+SPC2KPSCOPS\x00\x00\x00\x00+SPBTTEST\x00\x00\x00+W'), ('0x88c21579', b'\x00\x00\x00MMISMS_INPUT_SIGNATURE_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMI')]
+UserImg b'SMS_SIG': 2 hits -> [('0x8829b77f', b'NAL_END\x00\x00APP_MN_SMS_SIGNAL_START\x00APP_MN_SMS_READY_IND\x00\x00\x00'), ('0x8829b9b7', b'ADDR_CNF\x00APP_MN_SMS_SIGNAL_END\x00\x00\x00APP_MN_SMSCB_SIGNAL_STA')]
+UserImg b'sig_': 48 hits -> [('0x880e28a9', b'mi_filetask.c\x00\x00(sig_ptr) != SCI_NULL\x00\x00\x00\x00\x00\x00\x00\xc4\x000\x0bd\x00\x00\x00\\\x00\x00\x00d'), ('0x880ec6df', b'TRM_OneselfInit sig_ptr alloc fail!\x00\x00#STRM STRM_OneselfI'), ('0x880f9da8', b'.c\x00\x00SCI_NULL != sig_ptr\x00d\x00\x00\x00#\x04\xd0\x02_mrecorder_getevent,stat'), ('0x8810fba9', b' \xa5\xe7z\xe0\x00\x00\xf0\xd0\x10\x88(key_sig_ptr) != SCI_NULL\x00\x00\x00\xf0\xc3\x93\x81EMPTY\x00\x00\x00%s\x00\x00\xcc'), ('0x8811ccc9', b't.c\x00\x00\x00\x00PNULL != sig_ptr\x00\x00\x00\x00%04x\x00\x00\x00\x00%d\x01%s\x00\x00\x00\xb8\x8eq\x81PNULL != ')]
+MMIRes "חתימ": 2 hits
+  0x26e6e4: '\x80\nחתימה\x00\x80\x14הגדרות ט' (dd05000080000a00d705ea05d905de05d405000080001400d405d205d305e805d505ea052000d805)
+  0x8d33e8: '\x80\x1cחתימה אוטומטית\x80\x14' (e205df0580001c00d705ea05d905de05d4052000d005d505d805d505de05d805d905ea0580001400)

@@ -1,0 +1,12 @@
+Created At: 2026-12-01T09:55:17+02:00
+Completed At: 2026-12-01T09:55:19+02:00
+Command exited with code 1.
+
+Command output:
+At line:26 char:49
++     print(f'0x{va:08X}: 0x{struct.unpack_from(\"<I\", u, va-BASE)[0]: ...
++                                                 ~
+The '<' operator is reserved for future use.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : RedirectionNotSupported
+ 

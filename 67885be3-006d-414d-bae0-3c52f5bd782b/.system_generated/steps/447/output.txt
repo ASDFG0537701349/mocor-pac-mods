@@ -1,0 +1,117 @@
+Created At: 2026-12-01T09:57:16+02:00
+Completed At: 2026-12-01T09:57:19+02:00
+Command exited with code 0.
+
+Command output:
+=== GUILCD_GetPixelFormat 0x88090C18 ===
+0x88090C18: push     {r4, r5, r6, lr}
+0x88090C1A: movs     r5, #3
+0x88090C1C: mov      r6, r0
+0x88090C1E: bl       #0x88092806
+0x88090C22: mov      r4, r0
+0x88090C24: mov      r0, r6
+0x88090C26: bl       #0x880927e2
+0x88090C2A: cbz      r0, #0x88090c36
+0x88090C2C: cbz      r4, #0x88090c36
+0x88090C2E: ldrb.w   r0, [r4, #0x2e]
+0x88090C32: cbz      r0, #0x88090c36
+0x88090C34: ldr      r5, [r4, #0x28]
+0x88090C36: mov      r0, r5
+0x88090C38: pop      {r4, r5, r6, pc}
+0x88090C3A: push     {r4, r5, r6, lr}
+0x88090C3C: movs     r5, #0
+0x88090C3E: mov      r4, r0
+0x88090C40: bl       #0x880927e2
+0x88090C44: cmp      r0, #0
+0x88090C46: beq      #0x88090c5a
+0x88090C48: movs     r1, #1
+0x88090C4A: mov      r0, r4
+0x88090C4C: bl       #0x880905cc
+0x88090C50: cbz      r0, #0x88090c5c
+0x88090C52: ldr      r4, [r0, #0x18]
+0x88090C54: cbz      r4, #0x88090c58
+0x88090C56: mov      r5, r4
+0x88090C58: mov      r0, r5
+0x88090C5A: pop      {r4, r5, r6, pc}
+0x88090C5C: ldr      r1, [pc, #0x17c]
+0x88090C5E: movs     r0, #0x10
+=== MMIDEFAULT 0x88B4A600..0x88B4A640 ===
+0x88B4A600: ldm      r3, {r1, r3, r5, r7}
+0x88B4A602: mov      r1, sp
+0x88B4A604: mov      r0, r5
+0x88B4A606: bl       #0x88b684e8
+0x88B4A60A: b        #0x88b4a5e6
+0x88B4A60C: b.w      #0x88b6c1cc
+0x88B4A610: b.w      #0x88b6c1fe
+0x88B4A614: b.w      #0x88b6c1e2
+0x88B4A618: push     {r3, r4, r5, lr}
+0x88B4A61A: ldr      r4, [sp, #0x10]
+0x88B4A61C: str      r4, [sp]
+0x88B4A61E: bl       #0x88b6c220
+0x88B4A622: pop      {r3, r4, r5, pc}
+0x88B4A624: b.w      #0x88b6c240
+0x88B4A628: push     {r4, lr}
+0x88B4A62A: movs     r4, #0
+0x88B4A62C: bl       #0x88365208
+0x88B4A630: bl       #0x88365e6c
+0x88B4A634: cbz      r0, #0x88b4a648
+0x88B4A636: bl       #0x885f434e
+0x88B4A63A: cbz      r0, #0x88b4a648
+0x88B4A63C: bl       #0x88365208
+=== HolyBooks SFS_FindFirstFile caller 0x88E967D0..0x88E96850 ===
+0x88E967D0: bhi      #0x88e96798
+0x88E967D2: mul      r0, sl, r1
+0x88E967D6: add.w    ip, r8, r4, lsl #1
+0x88E967DA: addw     r0, r0, #0x5a6
+0x88E967DE: cmp      r8, ip
+0x88E967E0: bne      #0x88e9683e
+0x88E967E2: movs     r2, #0x1c
+0x88E967E4: mla      r4, r2, r1, r4
+0x88E967E8: movs     r2, #0
+0x88E967EA: addw     r4, r4, #0x80c
+0x88E967EE: add.w    r4, fp, r4, lsl #1
+0x88E967F2: strh     r2, [r4, #6]
+0x88E967F4: cbz      r3, #0x88e9680c
+0x88E967F6: add.w    r2, fp, r1, lsr #3
+0x88E967FA: movw     r0, #0x171e
+0x88E967FE: and      r4, r1, #7
+0x88E96802: movs     r3, #1
+0x88E96804: lsls     r3, r4
+0x88E96806: ldrb     r4, [r2, r0]
+0x88E96808: orrs     r3, r4
+0x88E9680A: strb     r3, [r2, r0]
+0x88E9680C: adds     r1, #1
+0x88E9680E: str.w    r1, [r6, #0x724]
+0x88E96812: b        #0x88e96798
+0x88E96814: cmp      r4, #2
+0x88E96816: bne      #0x88e96838
+0x88E96818: ldrh.w   r1, [fp, #0xa78]
+0x88E9681C: cmp      r1, #0x2e
+0x88E9681E: bne      #0x88e967ca
+0x88E96820: ldrh.w   r1, [fp, #0xa7a]
+0x88E96824: b        #0x88e967c6
+0x88E96826: str      r3, [sp, #4]
+0x88E96828: mov      r1, r4
+0x88E9682A: addw     r0, fp, #0xa78
+0x88E9682E: bl       #0x88ea131a
+0x88E96832: ldr      r3, [sp, #4]
+0x88E96834: cmp      r0, #0
+0x88E96836: beq      #0x88e96798
+0x88E96838: cmp      r4, #0x1a
+0x88E9683A: ble      #0x88e967ca
+0x88E9683C: b        #0x88e96798
+0x88E9683E: ldrh     lr, [r8, #2]!
+0x88E96842: strh.w   lr, [r8, r0]
+0x88E96846: b        #0x88e967de
+0x88E96848: str      r1, [r0, r1]
+0x88E9684A: ldrh     r5, [r3, #2]
+0x88E9684C: strh     r1, [r0, r5]
+0x88E9684E: ldrh     r5, [r3, #2]
+
+=== MMISMS signature strings in UserImg ===
+  0x8829B76C: b'PS_QOS_CNF\x00\x00APP_MN_GPRS_SIGNAL_END\x00\x00APP_MN_SMS_SIGNAL_START\x00APP_'
+  0x8829B783: b'_SIGNAL_END\x00\x00APP_MN_SMS_SIGNAL_START\x00APP_MN_SMS_READY_IND\x00\x00\x00\x00APP'
+  0x8829B9BB: b'VMW_ADDR_CNF\x00APP_MN_SMS_SIGNAL_END\x00\x00\x00APP_MN_SMSCB_SIGNAL_START\x00\x00'
+  0x8829B9D5: b'GNAL_END\x00\x00\x00APP_MN_SMSCB_SIGNAL_START\x00\x00\x00APP_MN_SMSCB_MSG_IND\x00\x00\x00\x00A'
+  0x8829BA3D: b'REJ_IND\x00\x00\x00\x00APP_MN_SMSCB_SIGNAL_END\x00APP_MN_SS_SIGNAL_START\x00\x00APP_M'
+  0x88C21579: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_INPUT_SIGNATURE_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMI'

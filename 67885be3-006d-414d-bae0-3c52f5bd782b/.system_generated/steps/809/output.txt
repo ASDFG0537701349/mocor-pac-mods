@@ -1,0 +1,19 @@
+Created At: 2026-12-01T10:56:18+02:00
+Completed At: 2026-12-01T10:56:21+02:00
+Command exited with code 0.
+
+Command output:
+EXEC_KERNEL_IMAGE.bin 12603296
+EXEC_USER_IMAGE.bin 16773120
+NEMOL_CAT1_EVS_DM_DSP.bin 2654208
+PM_nemol_cm4.bin 462896
+PM_nemol_cm4_AB.bin 463468
+T117_CAT1_LTEA_DSP.bin 3145728
+UMS9117.xml 16086
+boot0.bin 29984
+boot1.bin 58224
+fdl1.bin 22880
+fdl2.bin 66368
+mmi_res_240X320.bin 15491312
+ums9117_240X320BAR_48MB_CAT1_rel_deltanv.bin 56
+ums9117_240X320BAR_48MB_CAT1_rel_nvitem.bin 717632

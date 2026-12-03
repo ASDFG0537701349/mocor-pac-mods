@@ -1,0 +1,100 @@
+Created At: 2026-12-01T10:17:58+02:00
+Completed At: 2026-12-01T10:18:00+02:00
+Command exited with code 0.
+
+Command output:
+res[0x140..0x240] dwords: ['0x73657274', '0x31303030', '0x10', '0x0', '0xb23ea4', '0x318', '0x34ec54', '0x88a9d8', '0x8a9d00', '0x8a9d60', '0x8ab340', '0x8c0554', '0x8dbfa4', '0x912470', '0x9274f8', '0x93236c', '0x94f564', '0x95053c', '0x99466c', '0x9a0c1c']
+  0x885da7fa: push     {r4, r5, r6, lr}
+  0x885da7fc: movs     r4, r0
+  0x885da7fe: mov      r5, r1
+  0x885da800: bne      #0x885da810
+  0x885da802: movw     r2, #0x533
+  0x885da806: subw     r1, pc, #0x85c
+  0x885da80a: adr      r0, #0x398
+  0x885da80c: blx      #0x880a1ce4
+  0x885da810: ldr      r0, [r4, #4]
+  0x885da812: cmp      r0, #2
+  0x885da814: beq      #0x885da826
+  0x885da816: ldr      r0, [r4, #0x1c]
+  0x885da818: movs     r1, #0x14
+  0x885da81a: add.w    r1, r1, r5, lsl #2
+  0x885da81e: ldr      r0, [r0, r1]
+  0x885da820: ldr      r1, [r4, #0x10]
+  0x885da822: add      r0, r1
+  0x885da824: pop      {r4, r5, r6, pc}
+  0x885da826: ldr      r1, [pc, #0x38c]
+  0x885da828: ldr      r0, [r4, #0x10]
+  0x885da82a: ldr      r1, [r1, #8]
+  0x885da82c: add      r1, r0
+  0x885da82e: add.w    r1, r1, r5, lsl #2
+  0x885da832: ldr      r1, [r1, #0x14]
+  0x885da834: add      r0, r1
+  0x885da836: pop      {r4, r5, r6, pc}
+  0x885da838: push.w   {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
+  0x885da83c: mov      r8, r1
+  0x885da83e: mov      sl, r3
+=== SMS Settings alert 0x8839c550 (0x8839c550..0x8839c5b0) ===
+  0x8839c550: movs     r6, r4
+  0x8839c552: ands     r6, r0
+  0x8839c554: lsls     r4, r6, #1
+  0x8839c556: movs     r7, r0
+  0x8839c558: stm      r0!, {r3, r5, r7}
+  0x8839c55a: ldrh     r3, [r5, #2]
+  0x8839c55c: ldr      r2, [pc, #0x384]
+  0x8839c55e: mov      r3, r8
+  0x8839c560: ldr      r1, [pc, #0x384]
+  0x8839c562: str      r5, [sp]
+  0x8839c564: str      r5, [sp, #4]
+  0x8839c566: str      r5, [sp, #8]
+  0x8839c568: str      r5, [sp, #0xc]
+  0x8839c56a: movs     r0, #0
+  0x8839c56c: bl       #0x88b47c2e
+  0x8839c570: b        #0x8839c3c6
+  0x8839c572: mov      r0, sl
+  0x8839c574: bl       #0x88364cd4
+  0x8839c578: cmp      r0, #0
+  0x8839c57a: mov      r0, sl
+  0x8839c57c: beq      #0x8839c588
+  0x8839c57e: bl       #0x883652ba
+  0x8839c582: bl       #0x8836411c
+  0x8839c586: b        #0x8839c3c6
+  0x8839c588: bl       #0x8836674e
+  0x8839c58c: b        #0x8839c3c6
+  0x8839c58e: push     {r3, r4, r5, r6, r7, lr}
+  0x8839c590: movw     r2, #0xf021
+  0x8839c594: ldr      r3, [pc, #0x354]
+  0x8839c596: movs     r5, #1
+  0x8839c598: mov      r6, r0
+  0x8839c59a: movs     r4, #0
+  0x8839c59c: subs     r0, r1, r2
+  0x8839c59e: cmp      r1, r2
+  0x8839c5a0: beq      #0x8839c5cc
+  0x8839c5a2: bgt      #0x8839c5b6
+  0x8839c5a4: mvn      r0, #0xe000
+  0x8839c5a8: adds     r0, r1, r0
+  0x8839c5aa: beq      #0x8839c5e8
+  0x8839c5ac: cmp      r0, #1
+  0x8839c5ae: beq      #0x8839c5f8
+=== EditSMSWin 0x880c5e0c..e46 (0x880c5e0c..0x880c5e46) ===
+  0x880c5e0c: movs     r0, #0
+  0x880c5e0e: bl       #0x88b480ae
+  0x880c5e12: b        #0x880c5e04
+  0x880c5e14: movs     r0, #0
+  0x880c5e16: bl       #0x88b480ae
+  0x880c5e1a: b        #0x880c5e5a
+  0x880c5e1c: str      r5, [sp, #0x30]
+  0x880c5e1e: add      r1, sp, #0x2c
+  0x880c5e20: ldr      r0, [sp, #0x44]
+  0x880c5e22: str      r5, [sp, #0x2c]
+  0x880c5e24: bl       #0x885d1e32
+  0x880c5e28: movw     r0, #0x1778
+  0x880c5e2c: movs     r2, #0
+  0x880c5e2e: ldr      r1, [r0, r4]
+  0x880c5e30: add.w    r0, r4, #0x740
+  0x880c5e34: bl       #0x880c5326
+  0x880c5e38: cbnz     r0, #0x880c5e40
+  0x880c5e3a: ldrh.w   r0, [sp, #0x30]
+  0x880c5e3e: cbz      r0, #0x880c5e46
+  0x880c5e40: mov      r0, r4
+  0x880c5e42: bl       #0x880c5436
+=== Searching for 0xbc8 writes ===

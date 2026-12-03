@@ -1,0 +1,23 @@
+Created At: 2026-12-01T10:23:45+02:00
+Completed At: 2026-12-01T10:23:48+02:00
+Command exited with code 0.
+
+Command output:
+NV cand sz=0x28 @ 0x88141774: ['0x1', '0x1', '0x1', '0x1', '0x4', '0x4', '0x4', '0x348', '0xc8', '0x1', '0x4', '0x1', '0x2', '0x1104', '0x2e', '0x1', '0x4', '0x320', '0x9', '0x4', '0x200', '0x1', '0x28', '0x16', '0x1']
+Str b'MMISMS_NV': 0x8808693a: b'MMISMS_NV_ReadSmsCBItem FAIL!!'
+Str b'MMISMS_NV': 0x881417aa: b'MMISMS_NV_DelAllSmsItem'
+Str b'MMISMS_NV': 0x882db8c6: b'MMISMS_NV_ReadSmsCBItem'
+Str b'MMISMS_NV': 0x882db94e: b'MMISMS_NV_DelSmsCBItem'
+Str b'MMISMS_NV': 0x882db98a: b'MMISMS_NV_DelAllSmsCBItem'
+Str b'MMISMS_NV': 0x885c7846: b'MMISMS_NV_ReadSmsCBItem FAIL!!'
+Str b'MMISMS_NV': 0x88a9b14e: b'MMISMS_NV_LoadSmsCBMessageListNum, return_message_num = %d'
+Str b'SIGNATURE': 0x88a9c326: b'SIGNATURE'
+Str b'SIGNATURE': 0x88c21579: b'SIGNATURE_WIN_ID'
+Str b'signature': 0x8812c5d4: b'signature has problems, re-make with post SSLeay045\n'
+Str b'signature': 0x883dcdf3: b'signature'
+Str b'signature': 0x883dce3b: b'signature fail'
+Str b'signature': 0x88d44c7b: b'signature'
+Str b'signature': 0x88d46058: b'signatureType'
+Veneer 0x880a1d7c -> 0x810db805
+Veneer 0x880a1d84 -> 0x810e83f1
+Veneer 0x880a1d8c -> 0x810e71dc

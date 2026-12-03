@@ -1,0 +1,119 @@
+Created At: 2026-12-01T09:48:15+02:00
+Completed At: 2026-12-01T09:48:21+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88F2F000 [0..12] in מלאה_92 ===
+  [ 0] id=0x0000006b sub=0x00000000 ic=0x40000c8d/0x40000001/0x40000012 txt=0x40000c08
+  [ 1] id=0x00000060 sub=0x00000000 ic=0x40000011/0x40000001/0x40000012 txt=0x40000d53
+  [ 2] id=0x00000023 sub=0x00000000 ic=0x40000c8d/0x40000001/0x40000012 txt=0x40000deb
+  [ 3] id=0x00000062 sub=0x00000000 ic=0x40000c8d/0x40000001/0x40000012 txt=0x40000b4f
+  [ 4] id=0x0000006c sub=0x00000000 ic=0x40000c8d/0x40000001/0x40000012 txt=0x40000c03
+  [ 5] id=0x000b0002 sub=0x00000000 ic=0x40000011/0x40000001/0x40000012 txt=0x400002d7
+  [ 6] id=0x000b0004 sub=0x00000000 ic=0x40000011/0x40000001/0x40000012 txt=0x400002db
+  [ 7] id=0x00000030 sub=0x00000000 ic=0x40000011/0x00000001/0x40000012 txt=0x400002a7
+  [ 8] id=0x000b0200 sub=0x00000000 ic=0x40000011/0x40000001/0x40000012 txt=0x40000314
+  [ 9] id=0x000b0100 sub=0x00000000 ic=0x40000011/0x40000001/0x40000012 txt=0x40000444
+  [10] id=0x000b0400 sub=0x00000000 ic=0x40000011/0x40000001/0x40000012 txt=0x40000c33
+  [11] id=0x000b0500 sub=0x00000000 ic=0x40000011/0x40000001/0x40000012 txt=0x40000c4a
+  [12] id=0x000b0600 sub=0x00000000 ic=0x40000011/0x40000001/0x40000012 txt=0x40000c37
+
+=== 0x88E64718..0x88E64800 ===
+0x88E64718: push.w   {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+0x88E6471C: sub      sp, #0x3c
+0x88E6471E: mov      fp, r3
+0x88E64720: mov      r6, r0
+0x88E64722: ldr      r4, [sp, #0x64]
+0x88E64724: mov.w    r8, #0
+0x88E64728: str      r2, [sp, #0x34]
+0x88E6472A: str      r1, [sp, #0x30]
+0x88E6472C: cmp      r4, #0
+0x88E6472E: mov      r3, r4
+0x88E64730: it       lt
+0x88E64732: addlt    r3, r4, #7
+0x88E64734: asrs     r2, r3, #3
+0x88E64736: sub.w    r3, fp, r3, asr #3
+0x88E6473A: str      r2, [sp, #0xc]
+0x88E6473C: subs     r3, #1
+0x88E6473E: str      r3, [sp, #0x10]
+0x88E64740: rsb      r3, r4, fp, lsl #3
+0x88E64744: str      r3, [sp, #0x14]
+0x88E64746: ldr      r3, [sp, #0x60]
+0x88E64748: rsb      r3, r4, r3, lsl #3
+0x88E6474C: str      r3, [sp, #0x18]
+0x88E6474E: mul      r3, r4, r4
+0x88E64752: str      r3, [sp, #0x20]
+0x88E64754: ldr      r3, [sp, #0x60]
+0x88E64756: cmp      r8, r3
+0x88E64758: bge      #0x88e64812
+0x88E6475A: ldrd     r5, r3, [sp, #0x68]
+0x88E6475E: movs     r7, #0
+0x88E64760: cmp.w    r8, #0
+0x88E64764: it       eq
+0x88E64766: moveq    r5, r3
+0x88E64768: lsl.w    r3, r8, #3
+0x88E6476C: adds     r2, r3, #1
+0x88E6476E: adds     r3, #9
+0x88E64770: str      r2, [sp, #0x2c]
+0x88E64772: str      r3, [sp, #0x28]
+0x88E64774: b        #0x88e64804
+0x88E64776: ldr      r3, [sp, #0x30]
+0x88E64778: adds     r1, r3, r7
+0x88E6477A: ldr      r3, [sp, #0x34]
+0x88E6477C: add.w    r2, r3, r8
+0x88E64780: ldr      r3, [sp, #0xc]
+0x88E64782: cmp      r3, r7
+0x88E64784: bge      #0x88e6478c
+0x88E64786: ldr      r3, [sp, #0x10]
+0x88E64788: cmp      r3, r7
+0x88E6478A: bgt      #0x88e647f6
+0x88E6478C: lsl.w    sl, r7, #3
+0x88E64790: movs     r0, #0
+0x88E64792: ldr.w    sb, [sp, #0x2c]
+0x88E64796: add.w    r3, sl, #1
+0x88E6479A: str      r3, [sp, #0x24]
+0x88E6479C: add.w    sl, sl, #9
+0x88E647A0: ldr      r3, [sp, #0x18]
+0x88E647A2: ldr.w    lr, [sp, #0x24]
+0x88E647A6: cmp      r3, sb
+0x88E647A8: it       ge
+0x88E647AA: movge    r3, sb
+0x88E647AC: cmp      r4, sb
+0x88E647AE: it       gt
+0x88E647B0: movgt    r3, r4
+0x88E647B2: sub.w    r3, sb, r3
+0x88E647B6: muls     r3, r3, r3
+0x88E647B8: str      r3, [sp, #0x1c]
+0x88E647BA: cmp      r4, lr
+0x88E647BC: bgt      #0x88e6480e
+0x88E647BE: ldr.w    ip, [sp, #0x14]
+0x88E647C2: cmp      ip, lr
+0x88E647C4: it       ge
+0x88E647C6: movge    ip, lr
+0x88E647C8: ldr      r3, [sp, #0x1c]
+0x88E647CA: sub.w    ip, lr, ip
+0x88E647CE: add.w    lr, lr, #2
+0x88E647D2: mla      ip, ip, ip, r3
+0x88E647D6: ldr      r3, [sp, #0x20]
+0x88E647D8: cmp      ip, r3
+0x88E647DA: it       le
+0x88E647DC: addle    r0, #1
+0x88E647DE: cmp      lr, sl
+0x88E647E0: bne      #0x88e647ba
+0x88E647E2: ldr      r3, [sp, #0x28]
+0x88E647E4: add.w    sb, sb, #2
+0x88E647E8: cmp      sb, r3
+0x88E647EA: bne      #0x88e647a0
+0x88E647EC: ldr      r3, [sp, #0x70]
+0x88E647EE: muls     r0, r3, r0
+0x88E647F0: lsrs     r0, r0, #4
+0x88E647F2: str      r0, [sp]
+0x88E647F4: b        #0x88e647fa
+0x88E647F6: ldr      r3, [sp, #0x70]
+0x88E647F8: str      r3, [sp]
+0x88E647FA: mov      r3, r5
+0x88E647FC: mov      r0, r6
+0x88E647FE: adds     r7, #1
+Refs 0x88140478: T6=[] | 92=[]
+Refs 0x88140494: T6=['0x88d9cb7c', '0x88d9cbe8', '0x88d9cc34', '0x88e525b0', '0x88e525d8', '0x88fed500'] | 92=[]
+Refs 0x881404b0: T6=['0x88e525e4', '0x88fed50c'] | 92=[]

@@ -1,0 +1,55 @@
+Created At: 2026-12-01T10:02:06+02:00
+Completed At: 2026-12-01T10:02:15+02:00
+Command exited with code 0.
+
+Command output:
+=== WIN_ID names 0x70..0x88 ===
+  0x0070: MMISMS_MARK_WIN_ID
+  0x0071: MMISMS_MTBOX_CHILD_WIN_ID
+  0x0072: MMISMS_SENDSUCCBOX_CHILD_WIN_ID
+  0x0073: MMISMS_SENDFAILBOX_CHILD_WIN_ID
+  0x0074: MMISMS_NOSENDBOX_CHILD_WIN_ID
+  0x0075: MMISMS_INPUTSC_WIN_ID
+  0x0076: MMISMS_INPUT_SIGNATURE_WIN_ID
+  0x0077: MMISMS_SELECTVP_WIN_ID
+  0x0078: MMISMS_SELECTSR_WIN_ID
+  0x0079: MMISMS_SELECTSAVEPOS_WIN_ID
+  0x007A: MMISMS_PREFERRED_CONNECTION_WIN_ID
+  0x007B: MMISMS_SEND_PROMPT_OPT_WIN_ID
+  0x007C: MMISMS_NUMOPT_WIN_ID
+  0x007D: MMISMS_WORDOPT_WIN_ID
+  0x007E: MMISMS_SENDSUCCBOX_WIN_ID
+  0x007F: MMISMS_MOBOX_WIN_ID
+  0x0080: MMISMS_INPUTVM_WIN_ID
+  0x0081: MMISMS_SEND_ANIM_WIN_ID
+  0x0082: MMISMS_DELETE_ANIM_WIN_ID
+  0x0083: MMISMS_UPDATE_LIST_ANIM_WIN_ID
+  0x0084: MMISMS_INPUTWORD_WIN_ID
+  0x0085: MMISMS_SAVEMSG_ANIM_WIN_ID
+  0x0086: MMISMS_SELECTWORD_WIN_ID
+  0x0087: MMISMS_SHOWCLASS0_WIN_ID
+
+=== MMISMS win_tabs 0x88C10040..0x88C102C0 ===
+  win_id=0x00120074 proc=0x88add39f tab=0x88c10050
+  win_id=0x00120075 proc=0x88add481 tab=0x88c10088
+  win_id=0x00120076 proc=0x88add543 tab=0x88c100c0
+  win_id=0x00120078 proc=0x88add603 tab=0x88c100f8
+  win_id=0x00120079 proc=0x88add6e3 tab=0x88c10130
+  win_id=0x0012007a proc=0x88add749 tab=0x88c10168
+  win_id=0x0012007b proc=0x88add807 tab=0x88c101a0
+  win_id=0x0012007c proc=0x88add869 tab=0x88c101d8
+  win_id=0x0012006b proc=0x88adc113 tab=0x88c10210
+  win_id=0x0012007d proc=0x88adc22f tab=0x88c10248
+  win_id=0x0012007e proc=0x88add91b tab=0x88c10280
+
+=== Data/Literals 0x88C11AC0..0x88C11B80 ===
+b'\xc9\x00\x12@\xca\x00\x12@\xcb\x00\x12@\xcc\x00\x12@\xcd\x00\x12@\xce\x00\x12@\xcf\x00\x12@\xd0\x00\x12@\xd1\x00\x12@\xc9\x00\x12@\xca\x00\x12@\xcb\x00\x12@\xcc\x00\x12@\xcd\x00\x12@\xce\x00\x12@\xcf\x00\x12@\xd0\x00\x12@\xd1\x00\x12@\xd2\x00\x12@\xd3\x00\x12@\xd4\x00\x12@\xd5\x00\x12@\xd6\x00\x12@\xd7\x00\x12@\xd8\x00\x12@\xd9\x00\x12@\xd2\x00\x12@\xd3\x00\x12@\xd4\x00\x12@\xd5\x00\x12@\xd6\x00\x12@\xd7\x00\x12@\xd8\x00\x12@\xd9\x00\x12@\xdc\x00\x12@\xdd\x00\x12@\xde\x00\x12@\xdf\x00\x12@\xe3\x00\x12@\xe7\x00\x12@\xe8\x00\x12@\xe9\x00\x12@\xe4\x00\x12@\xe5\x00\x12@\xe6\x00\x12@\xe4\x00\x12@\xe5\x00\x12@\xe6\x00\x12@'
+Refs to 0x00120076: ['0x88699da0', '0x88c100cc']
+Refs to 0x00120079: ['0x88699e18', '0x88c1013c']
+Refs to 0x0012007a: ['0x88699e40', '0x88c10174']
+Refs to 0x0012005c: ['0x88699aa8', '0x88ad66c4', '0x88ad6be8', '0x88c0e928']
+Refs to tab 0x88c10088: []
+Refs to tab 0x88c100c0: []
+Refs to tab 0x88c100f8: ['0x88adcf40']
+Refs to tab 0x88c10130: []
+Refs to tab 0x88c10168: []

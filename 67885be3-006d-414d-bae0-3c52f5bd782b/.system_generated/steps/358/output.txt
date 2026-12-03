@@ -1,0 +1,30 @@
+Created At: 2026-12-01T09:45:39+02:00
+Completed At: 2026-12-01T09:45:40+02:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "<string>", line 98, in <module>
+    run_filter(None, 0xFFFFFFFF)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<string>", line 89, in run_filter
+    mu.emu_start(0x88E51B28 | 1, 0x8F1FFF00, count=200000)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\משתמש\AppData\Local\Programs\Python\Python313\Lib\site-packages\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Invalid memory read (UC_ERR_READ_UNMAPPED)
+0x40000DDB (group 0x88140478): 
+0x40000DE2 (group 0x88140494): (adj=-4) יצוא
+0x40000B69 (group 0x881404B0): Tm Touch
+0x88D87BF0[0] id=0x000b0004 tid=0x400002db: m
+0x88D87BF0[1] id=0x00000060 tid=0x40000d53: (adj=+4) הזן סיסמה
+0x88D87BF0[2] id=0x00000023 tid=0x40000deb: (adj=-4) זמן התגובה פג
+0x88D87BF0[3] id=0x000b0002 tid=0x400002d7: ink
+0x88D87BF0[4] id=0x000b0200 tid=0x40000314: o2 - de
+0x88D87BF0[5] id=0x000b0100 tid=0x40000444: i
+0x88D87BF0[6] id=0x000b0400 tid=0x40000c33: (adj=+0) לחץ על המקש הימני לפתיחה
+0x88D87BF0[7] id=0x000b0402 tid=0x400002fd: ge MD
+0x88D87BF0[8] id=0x000b0a00 tid=0x4000030a: (adj=+0) ספרי קודש
+0x88D87BF0[9] id=0x000b0900 tid=0x40000c59: 
+Vaada global base: 0x817da000 (wait check exact addr!)
+Real glob_base at 0x88e516d0: 0x817da000

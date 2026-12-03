@@ -1,0 +1,17 @@
+Created At: 2026-12-01T09:37:17+02:00
+Completed At: 2026-12-01T09:37:19+02:00
+Command exited with code 0.
+
+Command output:
+
+FullName                                     
+--------                                     
+C:\Users\משתמש\.gemini\config\node_modules   
+C:\Users\משתמש\.gemini\config\plugins        
+C:\Users\משתמש\.gemini\config\projects       
+C:\Users\משתמש\.gemini\config\sidecars       
+C:\Users\משתמש\.gemini\config\.migrated      
+C:\Users\משתמש\.gemini\config\config.json    
+C:\Users\משתמש\.gemini\config\mcp_config.json
+
+

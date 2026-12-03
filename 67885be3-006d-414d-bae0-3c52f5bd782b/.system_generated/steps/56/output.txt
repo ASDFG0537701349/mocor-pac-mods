@@ -1,0 +1,20 @@
+Created At: 2026-12-01T09:03:51+02:00
+Completed At: 2026-12-01T09:03:53+02:00
+Command exited with code 0.
+
+Command output:
+0xf76842: 'No book files found'
+0xf76879: 'Copy an .sfk file to'
+0xf768b2: 'the card or choose one'
+0xf768ee: 'Options'
+0xf76924: 'No folders or .sfk files'
+0xf76963: 'Settings'
+0xf7699e: 'Section too large'
+0xf769d1: 'Compression unsupported'
+0xf76a08: 'Not enough memory'
+0xf76a31: 'Bad file'
+0xf76a53: 'Font size: '
+0xf76a94: 'Choose file'
+0xf76ab0: 'Next section'
+0xf76ad1: 'Previous section'
+0xf76ae2: 'Holy books'

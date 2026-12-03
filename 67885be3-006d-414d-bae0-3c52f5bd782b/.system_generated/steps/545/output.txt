@@ -1,0 +1,54 @@
+Command exited with code 0.
+
+Command output:
+GetAutoSigFlag (0x885ee7d4) callers: ['0x880c5bb4', '0x880c5c5c', '0x8839c2e2', '0x8839c340', '0x8839c4c8', '0x8839c4f2', '0x885ee7f8']
+GetAutoSigStatus (0x885ee7f6) callers: ['0x880c5520']
+GetAutoSignature (0x885ee814) callers: ['0x880c5544', '0x880c5c6c', '0x8839c31c', '0x8839c510']
+SetAutoSignature (0x885ee83e) callers: ['0x8839bad6', '0x885ee866']
+EditSMSWin_SaveSMSContent (0x880c54f4) callers: ['0x880c5d04', '0x880c5f08']
+EditSMSWin_Helper53F2 (0x880c53f2) callers: ['0x880c543a', '0x880c5f9c']
+EditSMSWin_Helper5436 (0x880c5436) callers: ['0x880c5e42', '0x880c5f5a']
+Func_885ee57e (0x885ee57e) callers: []
+=== MMINV_READ_stub ===
+  0x88b50d98: push.w   {r4, r5, r6, r7, r8, sb, sl, lr}
+  0x88b50d9c: mov      sb, r1
+  0x88b50d9e: mov      r4, r0
+  0x88b50da0: bl       #0x885a785a
+  0x88b50da4: mov      r6, r0
+  0x88b50da6: ldr      r0, [pc, #0x2b0]
+  0x88b50da8: mov.w    r8, #0
+  0x88b50dac: ldrb     r0, [r0]
+  0x88b50dae: cbnz     r0, #0x88b50dbc
+  0x88b50db0: adr      r1, #0x134
+  0x88b50db2: movw     r2, #0x28e
+  0x88b50db6: adr      r0, #0x2d8
+=== MMINV_WRITE_stub ===
+  0x88b50e7c: push.w   {r4, r5, r6, r7, r8, lr}
+  0x88b50e80: mov      r8, r1
+  0x88b50e82: mov      r4, r0
+  0x88b50e84: bl       #0x885a785a
+  0x88b50e88: mov      r6, r0
+  0x88b50e8a: ldr      r0, [pc, #0x1cc]
+  0x88b50e8c: ldrb     r0, [r0]
+  0x88b50e8e: cbnz     r0, #0x88b50e9c
+  0x88b50e90: adr      r1, #0x54
+  0x88b50e92: movw     r2, #0x2ce
+  0x88b50e96: adr      r0, #0x1f8
+  0x88b50e98: blx      #0x880a1ce4
+=== Func_5ee57e ===
+  0x885ee57e: pop      {r3, pc}
+  0x885ee580: ldm      r5!, {r2, r6}
+  0x885ee582: strh     r4, [r5, #0xc]
+  0x885ee584: lsls     r7, r3, #8
+  0x885ee586: lsrs     r0, r4, #0x17
+  0x885ee588: str      r4, [r4, #0x44]
+  0x885ee58a: movs     r0, r0
+  0x885ee58c: ldrsh    r7, [r7, r7]
+  0x885ee58e: strh     r1, [r6, #0xa]
+  0x885ee590: pop      {r2, r6, pc}
+  0x885ee592: strh     r4, [r5, #0xc]
+  0x885ee594: strb     r3, [r2, #0x11]
+  0x885ee596: strb     r1, [r4, #9]
+  0x885ee598: adcs     r4, r6
+  0x885ee59a: strb     r0, [r6, #1]
+  0x885ee59c: ldr      r1, [r1, #0x64]

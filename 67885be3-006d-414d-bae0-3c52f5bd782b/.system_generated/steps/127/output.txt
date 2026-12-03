@@ -1,0 +1,86 @@
+Created At: 2026-12-01T09:11:00+02:00
+Completed At: 2026-12-01T09:11:02+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x880d8320..0x880d83d0 ===
+  0x880d8320: adds     r0, #0x32
+  0x880d8322: b        #0x880d8312
+  0x880d8324: ldr      r0, [pc, #0xf4]
+  0x880d8326: movs     r1, #0
+  0x880d8328: adds     r0, #0xa8
+  0x880d832a: bl       #0x88364010
+  0x880d832e: b        #0x880d8344
+  0x880d8330: ldr      r0, [pc, #0xe8]
+  0x880d8332: movs     r1, #0
+  0x880d8334: adds     r0, #0xe0
+  0x880d8336: b        #0x880d832a
+  0x880d8338: ldr      r1, [pc, #0x78]
+  0x880d833a: movs     r0, #0x10
+  0x880d833c: adr      r2, #0xd4
+  0x880d833e: adds     r1, r1, #2
+  0x880d8340: blx      #0x880a1d44
+  0x880d8344: mov      r0, sl
+  0x880d8346: bl       #0x8836674e
+  0x880d834a: b        #0x880d81f8
+  0x880d834c: push.w   {r4, r5, r6, r7, r8, sb, sl, lr}
+  0x880d8350: sub      sp, #0xa8
+  0x880d8352: ldr      r1, [pc, #0xd4]
+  0x880d8354: movs     r4, #0
+  0x880d8356: movs     r2, #0x20
+  0x880d8358: add      r0, sp, #0x70
+  0x880d835a: blx      #0x880a1d54
+  0x880d835e: ldr      r1, [pc, #0xc8]
+  0x880d8360: movs     r2, #0x18
+  0x880d8362: add      r0, sp, #0x90
+  0x880d8364: adds     r1, #0x20
+  0x880d8366: blx      #0x880a1d54
+  0x880d836a: ldr      r5, [pc, #0x4c]
+  0x880d836c: movs     r1, #0x40
+  0x880d836e: mov      r0, sp
+  0x880d8370: adds     r5, #0x1c
+  0x880d8372: adds     r6, r5, #1
+  0x880d8374: adds     r7, r5, #3
+  0x880d8376: add.w    sb, r5, #2
+  0x880d837a: add.w    r8, r5, #4
+  0x880d837e: add.w    sl, r5, #5
+  0x880d8382: blx      #0x880a1d84
+  0x880d8386: movs     r1, #0x30
+  0x880d8388: add      r0, sp, #0x40
+  0x880d838a: blx      #0x880a1d84
+  0x880d838e: movs     r1, #1
+  0x880d8390: mov      r0, r5
+  0x880d8392: bl       #0x885f06b6
+  0x880d8396: movs     r1, #1
+  0x880d8398: mov      r0, r7
+  0x880d839a: bl       #0x885f06b6
+  0x880d839e: ldr      r1, [pc, #0x84]
+  0x880d83a0: movs     r2, #0
+  0x880d83a2: mov      r0, r6
+  0x880d83a4: adds     r1, #0xbd
+  0x880d83a6: bl       #0x88367af4
+  0x880d83aa: b        #0x880d842c
+  0x880d83ac: lsrs     r4, r7, #0x19
+  0x880d83ae: ldrh     r7, [r7, #2]
+  0x880d83b0: movs     r0, r0
+  0x880d83b2: movs     r0, r0
+  0x880d83b4: lsls     r1, r2, #1
+  0x880d83b6: lsrs     r0, r6, #0x14
+  0x880d83b8: movs     r6, r0
+  0x880d83ba: movs     r0, r4
+  0x880d83bc: strb     r3, [r3, #1]
+  0x880d83be: str      r1, [r5, #0x34]
+  0x880d83c0: strb     r7, [r3, #0x19]
+  0x880d83c2: str      r1, [r5, #0x54]
+  0x880d83c4: ldrb     r7, [r6, r5]
+  0x880d83c6: str      r4, [r0, #0x54]
+  0x880d83c8: str      r4, [r5, #0x54]
+  0x880d83ca: str      r4, [r6, #0x54]
+  0x880d83cc: str      r3, [r2, #0x54]
+  0x880d83ce: str      r4, [r5, #0x54]
+
+=== 0x88d5ecb0..0x88d5ed40 ===
+b' \xd7\x99\xd7\xa9\xd7\xa8\xd7\x90\xd7\x9c\x00\xd7\x97\xd7\xa6\xd7\x95\xd7\xa8 \xd7\x94\xd7\x92\xd7\x9c\xd7\x99\xd7\x9c\xd7\x99\xd7\xaa, \xd7\x99\xd7\xa9\xd7\xa8\xd7\x90\xd7\x9c\x00\xd7\x97\xd7\xa9\xd7\x9e\xd7\x95\xd7\xa0\xd7\x90\xd7\x99\xd7\x9d, \xd7\x99\xd7\xa9\xd7\xa8\xd7\x90\xd7\x9c\x00\xd7\x98\xd7\x91\xd7\xa8\xd7\x99\xd7\x94, \xd7\x99\xd7\xa9\xd7\xa8\xd7\x90\xd7\x9c\x00\xd7\x98\xd7\x9c\xd7\x9e\xd7\x95\xd7\x9f, \xd7\x99\xd7\xa9\xd7\xa8\xd7\x90\xd7\x9c\x00\xd7\x99\xd7\x91\xd7\xa0\xd7\x94, \xd7\x99\xd7\xa9\xd7\xa8\xd7\x90\xd7\x9c\x00'
+
+=== 0x88d5f600..0x88d5f660 ===
+b'\xa4\xd7\xaa\x00\xd7\xa4\xd7\xa8\xd7\x99\xd7\x96, \xd7\xa6\xd7\xa8\xd7\xa4\xd7\xaa\x00\xd7\x98\xd7\x95\xd7\xa8\xd7\x95\xd7\xa0\xd7\x98\xd7\x95, \xd7\xa7\xd7\xa0\xd7\x93\xd7\x94\x00\xd7\x9e\xd7\x95\xd7\xa0\xd7\x98\xd7\xa8\xd7\x99\xd7\x90\xd7\x95\xd7\x9c, \xd7\xa7\xd7\xa0\xd7\x93\xd7\x94\x00\xd7\x93\xd7\x95\xd7\x91\xd7\xa8\xd7\x95\xd7\x91\xd7\xa0\xd7\x99\xd7\xa7,'

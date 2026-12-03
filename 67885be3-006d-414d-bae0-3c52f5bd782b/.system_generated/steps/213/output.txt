@@ -1,0 +1,83 @@
+Created At: 2026-12-01T09:18:42+02:00
+Completed At: 2026-12-01T09:18:46+02:00
+Command exited with code 0.
+
+Command output:
+BL to 0x8833c680: 14 hits
+--- Caller at 0x883394bc ---
+  0x883394a4: beq      #0x883394b0
+  0x883394a6: b        #0x883394b4
+  0x883394a8: b        #0x883394aa
+  0x883394aa: strd     r7, r8, [sp, #0x1d0]
+  0x883394ae: b        #0x883393b0
+  0x883394b0: movs     r0, #0
+  0x883394b2: str      r0, [sp, #0x1e4]
+  0x883394b4: ldr      r3, [sp, #0x1ec]
+  0x883394b6: movs     r2, #0x16
+  0x883394b8: ldr      r1, [sp, #0x1e4]
+  0x883394ba: add      r0, sp, #0x19c
+  0x883394bc: bl       #0x8833c680
+  0x883394c0: add      r0, sp, #0x1e0
+--- Caller at 0x8833968c ---
+  0x88339674: strh.w   r0, [sp, #0x3c]
+  0x88339678: ldr      r0, [pc, #0x3f8]
+  0x8833967a: add      r1, sp, #0x40
+  0x8833967c: ldr.w    r0, [r0, r5, lsl #2]
+  0x88339680: bl       #0x88b50ce8
+  0x88339684: movs     r2, #0x10
+  0x88339686: mov      r3, r7
+  0x88339688: movs     r1, #8
+  0x8833968a: add      r0, sp, #0xc
+  0x8833968c: bl       #0x8833c680
+  0x88339690: add      r3, sp, #0xc
+--- Caller at 0x883397ec ---
+  0x883397d4: lsls     r6, r1, #4
+  0x883397d6: strd     r6, r5, [sp]
+  0x883397da: ldr      r3, [r4, #0x20]
+  0x883397dc: movs     r0, #0
+  0x883397de: ldr      r1, [sp, #0x84]
+  0x883397e0: bl       #0x880b7e4c
+  0x883397e4: movs     r2, #0x10
+  0x883397e6: mov      r3, r7
+  0x883397e8: movs     r1, #8
+  0x883397ea: add      r0, sp, #0xc
+  0x883397ec: bl       #0x8833c680
+  0x883397f0: mov.w    r1, #-1
+--- Caller at 0x883398fa ---
+  0x883398e2: movs     r2, r7
+  0x883398e4: ldrh     r0, [r4, #6]
+  0x883398e6: subs     r0, r0, #1
+  0x883398e8: strh.w   r0, [sp, #0x3e]
+  0x883398ec: mov      r0, r8
+  0x883398ee: bl       #0x8833986c
+  0x883398f2: movs     r2, #0x10
+  0x883398f4: mov      r3, r6
+  0x883398f6: movs     r1, #8
+  0x883398f8: add      r0, sp, #0xc
+  0x883398fa: bl       #0x8833c680
+  0x883398fe: add      r1, sp, #0xc
+--- Caller at 0x88339cb8 ---
+  0x88339ca0: mov      r5, r0
+  0x88339ca2: b        #0x88339cfe
+  0x88339ca4: ldr      r0, [pc, #0x3c8]
+  0x88339ca6: add      r1, sp, #0x390
+  0x88339ca8: strh.w   r6, [r8, #0x24]
+  0x88339cac: bl       #0x88b50ce8
+  0x88339cb0: movs     r3, #0
+  0x88339cb2: movs     r2, #0x11
+  0x88339cb4: movs     r1, #6
+  0x88339cb6: add      r0, sp, #0x358
+  0x88339cb8: bl       #0x8833c680
+  0x88339cbc: add.w    sp, sp, #0x3b4
+--- Caller at 0x88339db0 ---
+  0x88339d98: bl       #0x8860f1f4
+  0x88339d9c: add      r0, sp, #0x2ec
+  0x88339d9e: str      r4, [sp, #0x390]
+  0x88339da0: bl       #0x8860f582
+  0x88339da4: movs     r3, #0
+  0x88339da6: strh.w   r0, [sp, #0x394]
+  0x88339daa: movs     r2, #0x11
+  0x88339dac: movs     r1, #6
+  0x88339dae: add      r0, sp, #0x358
+  0x88339db0: bl       #0x8833c680
+  0x88339db4: mov.w    r2, #-1

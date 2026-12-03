@@ -1,0 +1,52 @@
+Created At: 2026-12-01T09:48:42+02:00
+Completed At: 2026-12-01T09:48:45+02:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "<string>", line 100, in <module>
+    mu.emu_start(0x88E51B28 | 1, 0x8F3FFF00, count=200000)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\משתמש\AppData\Local\Programs\Python\Python313\Lib\site-packages\unicorn\unicorn_py3\unicorn.py", line 766, in emu_start
+    raise UcError(status)
+unicorn.unicorn_py3.unicorn.UcError: Invalid instruction (UC_ERR_INSN_INVALID)
+0x000B0900 fn 0x88EBEEE8: Hebrew strings near fn: ['בגדהזטיךכלמנספצקת']
+0x000B0A00 fn 0x88F75CB4: Hebrew strings near fn: []
+
+Direct pointers into 0x8814045C..0x88140560: 25
+  0x883170AC -> 0x88140520
+  0x88D9CB7C -> 0x88140494
+  0x88D9CBE8 -> 0x88140494
+  0x88D9CC34 -> 0x88140494
+  0x88E525B0 -> 0x88140494
+  0x88E525D8 -> 0x88140494
+  0x88E525E4 -> 0x881404B0
+  0x88E525F0 -> 0x881404CC
+  0x88E525FC -> 0x8814053C
+  0x88E52608 -> 0x8814053C
+  0x88E52614 -> 0x8814053C
+  0x88E52620 -> 0x8814053C
+  0x88E5262C -> 0x8814053C
+  0x88E52638 -> 0x8814053C
+  0x88FED500 -> 0x88140494
+  0x88FED50C -> 0x881404B0
+  0x88FED518 -> 0x881404CC
+  0x88FED524 -> 0x8814053C
+  0x88FED530 -> 0x8814053C
+  0x88FED53C -> 0x8814053C
+  0x88FED548 -> 0x8814053C
+  0x88FED554 -> 0x8814053C
+  0x88FED560 -> 0x8814053C
+  0x88FED878 -> 0x8814053C
+  0x88FED884 -> 0x8814053C
+
+Menu groups 0x881403D0..0x88140494:
+  0x881403D0: ptr=0x00000000 style=0 title=0x00000000 cnt=1073745037
+  0x881403EC: ptr=0x40000001 style=1073741842 title=0x40000c0b cnt=18
+  0x88140408: ptr=0x00000000 style=0 title=0x00000000 cnt=0
+  0x88140424: ptr=0x00000000 style=0 title=0x00000000 cnt=0
+  0x88140440: ptr=0x886949c8 style=1 title=0x40000dc3 cnt=3
+  0x8814045C: ptr=0x88811900 style=1 title=0x40000ddb cnt=4
+  0x88140478: ptr=0x88f0c700 style=1 title=0x40000ddb cnt=11
+  0x88140494: ptr=0x88d87bf0 style=1 title=0x40000de2 cnt=10
+  0x881404B0: ptr=0x881402c8 style=1 title=0x40000b69 cnt=4

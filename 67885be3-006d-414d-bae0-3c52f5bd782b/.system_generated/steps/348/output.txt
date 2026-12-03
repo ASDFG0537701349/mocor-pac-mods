@@ -1,0 +1,45 @@
+Created At: 2026-12-01T09:44:35+02:00
+Completed At: 2026-12-01T09:44:36+02:00
+Command exited with code 0.
+
+Command output:
+=== Group titles ===
+  0x88140478 (0x40000ddb): <t=0x5d9 len=1488>
+  0x88140494 (0x40000de2): <t=0x5d9 len=1510>
+  0x881404B0 (0x40000b69): <t=0x6d54 len=21536>
+  0x88E525B0[0].txt (0x40000c52): 
+
+=== Items in 0x88140494 (0x88D87BF0 [0..9]) ===
+  [0] id=0x000b0004 txt=0x400002db: <t=0x6d len=0>
+  [1] id=0x00000060 txt=0x40000d53: <t=0x5d9 len=1501>
+  [2] id=0x00000023 txt=0x40000deb: <t=0x5d6 len=1502>
+  [3] id=0x000b0002 txt=0x400002d7: <t=0x6e69 len=107>
+  [4] id=0x000b0200 txt=0x40000314: <t=0x326f len=11552>
+  [5] id=0x000b0100 txt=0x40000444: <t=0x69 len=0>
+  [6] id=0x000b0400 txt=0x40000c33: לחץ על המקש הימני לפתיחה
+  [7] id=0x000b0402 txt=0x400002fd: <t=0x6567 len=19744>
+  [8] id=0x000b0a00 txt=0x4000030a: ספרי קודש
+  [9] id=0x000b0900 txt=0x40000c59: 
+
+=== Items in 0x88140478 (0x88F0C700 [0..10]) ===
+  [0] id=0x0000001b txt=0x40000dea: <t=0x20 len=1492>
+  [1] id=0x0000001a txt=0x400005aa: <t=0x664d len=28271>
+  [2] id=0x0000006b txt=0x40000c08: <t=0x5dc len=1491>
+  [3] id=0x0000001d txt=0x40000b4e: <t=0x4554 len=76>
+  [4] id=0x0000001e txt=0x40000df4: <t=0x41 len=78>
+  [5] id=0x00000020 txt=0x40000d6e: 
+  [6] id=0x00000021 txt=0x40000e52: שעון מעורר
+  [7] id=0x000b0500 txt=0x40000c4a: <t=0x4d len=32>
+  [8] id=0x000c0043 txt=0x40000d82: <t=0x20 len=1492>
+  [9] id=0x000b0880 txt=0x40000d41: <t=0x5d5 len=0>
+  [10] id=0x000b0f00 txt=0x40000beb: 
+
+=== Search for group 0x000B0004 or main menu groups 0x88140300..0x88140560 ===
+  0x88140448: 0x40000dc3 -> <t=0x20 len=1500>
+  0x88140464: 0x40000ddb -> <t=0x5d9 len=1488>
+  0x88140480: 0x40000ddb -> <t=0x5d9 len=1488>
+  0x8814049C: 0x40000de2 -> <t=0x5d9 len=1510>
+  0x881404B8: 0x40000b69 -> <t=0x6d54 len=21536>
+  0x881404F0: 0x40000b29 -> <t=0x6f66 len=25966>
+  0x8814050C: 0x40000b29 -> <t=0x6f66 len=25966>
+  0x88140528: 0x40000dc3 -> <t=0x20 len=1500>

@@ -1,0 +1,19 @@
+Created At: 2026-12-01T10:36:04+02:00
+Completed At: 2026-12-01T10:36:07+02:00
+Command exited with code 0.
+
+Command output:
+Extracted fdl1.bin (22,880 bytes)
+Extracted fdl2.bin (66,368 bytes)
+Extracted ums9117_240X320BAR_48MB_CAT1_rel_nvitem.bin (717,632 bytes)
+Extracted boot0.bin (29,984 bytes)
+Extracted boot1.bin (58,224 bytes)
+Extracted EXEC_USER_IMAGE.bin (16,773,120 bytes)
+Extracted mmi_res_240X320.bin (15,491,312 bytes)
+Extracted NEMOL_CAT1_EVS_DM_DSP.bin (2,654,208 bytes)
+Extracted T117_CAT1_LTEA_DSP.bin (3,145,728 bytes)
+Extracted EXEC_KERNEL_IMAGE.bin (12,603,296 bytes)
+Extracted PM_nemol_cm4.bin (462,896 bytes)
+Extracted PM_nemol_cm4_AB.bin (463,468 bytes)
+Extracted ums9117_240X320BAR_48MB_CAT1_rel_deltanv.bin (56 bytes)
+Extracted UMS9117.xml (16,086 bytes)

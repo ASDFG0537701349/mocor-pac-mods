@@ -1,0 +1,8 @@
+Created At: 2026-12-01T10:57:54+02:00
+Completed At: 2026-12-01T10:57:56+02:00
+Command exited with code 0.
+
+Command output:
+  ALLOC(0x27ac) -> 0x82000000 lr=0x88ec3de3
+EMU EXC: Invalid instruction (UC_ERR_INSN_INVALID) PC= 0x88ec3de6 LR= 0x88ec3de3
+Final R0: 0x82000000 PC: 0x88ec3de6

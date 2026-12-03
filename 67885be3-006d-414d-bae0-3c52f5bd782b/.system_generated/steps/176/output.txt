@@ -1,0 +1,15 @@
+Created At: 2026-12-01T09:14:41+02:00
+Completed At: 2026-12-01T09:14:45+02:00
+Command exited with code 0.
+
+Command output:
+=== Pointers into 0x88d87b00..0x88d87d80 ===
+  at 0x88140494 -> 0x88d87bf0
+=== Pointers to 0x88f0d601 ===
+  at 0x88ebec64 -> 0x88f0d601
+
+=== 0x88f75428..0x88f75438 words ===
+  0x88f75428: 0xbd102001
+  0x88f7542c: 0x88ef4081
+  0x88f75430: 0x000b0880
+  0x88f75434: 0x00004770

@@ -1,0 +1,227 @@
+Created At: 2026-12-01T10:05:39+02:00
+Completed At: 2026-12-01T10:05:45+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x885EE7B0..0x885EE8B0 (AutoSignature NV getters/setters) ===
+0x885EE7B0: movs     r0, r0
+0x885EE7B2: movs     r0, r0
+0x885EE7B4: movs     r7, r4
+0x885EE7B6: movs     r7, r0
+0x885EE7B8: push     {r0, r1, r2, r4, lr}
+0x885EE7BA: ldrh     r5, [r5]
+0x885EE7BC: push     {r0, r4, r6, lr}
+0x885EE7BE: ldrh     r5, [r5]
+0x885EE7C0: push     {r0, r1, r4, r5, r6, lr}
+0x885EE7C2: ldrh     r5, [r5]
+0x885EE7C4: push     {r0, r3, r7, lr}
+0x885EE7C6: ldrh     r5, [r5]
+0x885EE7C8: b        #0x885eed0a
+0x885EE7CA: ldrh     r6, [r3, #2]
+0x885EE7CC: ldr      r0, [pc, #0x3ec]
+0x885EE7CE: ldr.w    r0, [r0, #0xbc8]
+0x885EE7D2: bx       lr
+0x885EE7D4: push     {r3, lr}
+0x885EE7D6: movs     r0, #0
+0x885EE7D8: mov      r1, sp
+0x885EE7DA: strb.w   r0, [sp]
+0x885EE7DE: ldr      r0, [pc, #0x3e0]
+0x885EE7E0: bl       #0x88b50d98
+0x885EE7E4: cbz      r0, #0x885ee7f0
+0x885EE7E6: ldr      r0, [pc, #0x3d4]
+0x885EE7E8: ldrb.w   r0, [r0, #0xf68]
+0x885EE7EC: strb.w   r0, [sp]
+0x885EE7F0: ldrb.w   r0, [sp]
+0x885EE7F4: b        #0x885ee57e
+0x885EE7F6: push     {r4, lr}
+0x885EE7F8: bl       #0x885ee7d4
+0x885EE7FC: cbz      r0, #0x885ee810
+0x885EE7FE: ldr      r0, [pc, #0x3bc]
+0x885EE800: ldr.w    r0, [r0, #0xbc8]
+0x885EE804: cmp      r0, #2
+0x885EE806: beq      #0x885ee810
+0x885EE808: cmp      r0, #3
+0x885EE80A: beq      #0x885ee810
+0x885EE80C: movs     r0, #1
+0x885EE80E: pop      {r4, pc}
+0x885EE810: movs     r0, #0
+0x885EE812: pop      {r4, pc}
+0x885EE814: push     {r4, r5, r6, lr}
+0x885EE816: ldr      r5, [pc, #0x3a8]
+0x885EE818: movs     r4, #0
+0x885EE81A: mov      r6, r0
+0x885EE81C: mov      r1, r0
+0x885EE81E: adds     r5, r5, #1
+0x885EE820: mov      r0, r5
+0x885EE822: bl       #0x88b50d98
+0x885EE826: cbz      r0, #0x885ee832
+0x885EE828: mov      r1, r6
+0x885EE82A: mov      r0, r5
+0x885EE82C: bl       #0x88b50e7c
+0x885EE830: b        #0x885ee83a
+0x885EE832: mov      r0, r6
+0x885EE834: bl       #0x8860f582
+0x885EE838: uxth     r4, r0
+0x885EE83A: mov      r0, r4
+0x885EE83C: pop      {r4, r5, r6, pc}
+0x885EE83E: mov      r1, r0
+0x885EE840: ldr      r0, [pc, #0x37c]
+0x885EE842: adds     r0, r0, #1
+0x885EE844: b.w      #0x88b50e7c
+0x885EE848: push     {lr}
+0x885EE84A: sub      sp, #0x2c
+0x885EE84C: movs     r1, #0x2c
+0x885EE84E: mov      r0, sp
+0x885EE850: blx      #0x880a1d84
+0x885EE854: movs     r1, #0x16
+0x885EE856: mov      r0, sp
+0x885EE858: blx      #0x880a1d84
+0x885EE85C: mov      r0, sp
+0x885EE85E: bl       #0x8860f582
+0x885EE862: uxtb     r1, r0
+0x885EE864: mov      r0, sp
+0x885EE866: bl       #0x885ee83e
+0x885EE86A: add      sp, #0x2c
+0x885EE86C: pop      {pc}
+0x885EE86E: push     {r3, lr}
+0x885EE870: movs     r0, #0
+0x885EE872: mov      r1, sp
+0x885EE874: strb.w   r0, [sp]
+0x885EE878: ldr      r0, [pc, #0x344]
+0x885EE87A: subs     r0, #0x13
+0x885EE87C: bl       #0x88b50d98
+0x885EE880: cbz      r0, #0x885ee88c
+0x885EE882: ldr      r0, [pc, #0x338]
+0x885EE884: ldrb.w   r0, [r0, #0xc37]
+0x885EE888: strb.w   r0, [sp]
+0x885EE88C: ldrb.w   r0, [sp]
+0x885EE890: b        #0x885ee57e
+0x885EE892: push     {r0, lr}
+0x885EE894: ldr      r0, [pc, #0x328]
+0x885EE896: mov      r1, sp
+0x885EE898: subs     r0, #0x13
+0x885EE89A: bl       #0x88b50e7c
+0x885EE89E: ldr      r0, [pc, #0x31c]
+0x885EE8A0: ldrb.w   r1, [sp]
+0x885EE8A4: strb.w   r1, [r0, #0xc37]
+0x885EE8A8: b        #0x885ee57e
+0x885EE8AA: push     {r4, r5, r6, lr}
+0x885EE8AC: ldr      r4, [pc, #0x30c]
+0x885EE8AE: movs     r5, #0
+=== 0x8860F846..0x8860F8F0 (CatWstr?) ===
+0x8860F846: push     {r3, r4, r5, r6, r7, lr}
+0x8860F848: mov      r5, r3
+0x8860F84A: mov      r4, r2
+0x8860F84C: mov      r6, r1
+0x8860F84E: cbz      r0, #0x8860f85a
+0x8860F850: cbz      r6, #0x8860f85a
+0x8860F852: cbz      r4, #0x8860f85a
+0x8860F854: ldr      r1, [r0]
+0x8860F856: cbz      r1, #0x8860f868
+0x8860F858: b        #0x8860f86c
+0x8860F85A: ldr      r1, [pc, #0x50]
+0x8860F85C: movs     r0, #0x10
+0x8860F85E: adr      r2, #0x5c
+0x8860F860: subs     r1, r1, #6
+0x8860F862: blx      #0x880a1d44
+0x8860F866: b        #0x8860f8c2
+0x8860F868: ldr      r1, [r6]
+0x8860F86A: cbz      r1, #0x8860f8c0
+0x8860F86C: ldr.w    ip, [r4]
+0x8860F870: cmp.w    ip, #0
+0x8860F874: beq      #0x8860f8c2
+0x8860F876: cbz      r5, #0x8860f8c0
+0x8860F878: movs     r1, #0
+0x8860F87A: strh     r1, [r4, #4]
+0x8860F87C: ldr      r2, [r0]
+0x8860F87E: cbz      r2, #0x8860f89a
+0x8860F880: ldrh     r0, [r0, #4]
+0x8860F882: cmp      r0, r5
+0x8860F884: bhi      #0x8860f888
+0x8860F886: mov      r3, r0
+0x8860F888: movs     r7, r3
+0x8860F88A: beq      #0x8860f89a
+0x8860F88C: mov      r3, r0
+0x8860F88E: mov      r1, r5
+0x8860F890: mov      r0, ip
+0x8860F892: str      r7, [sp]
+0x8860F894: bl       #0x8860f222
+0x8860F898: strh     r7, [r4, #4]
+0x8860F89A: ldr      r2, [r6]
+0x8860F89C: cbz      r2, #0x8860f8e0
+0x8860F89E: ldrh     r7, [r4, #4]
+0x8860F8A0: ldrh     r3, [r6, #4]
+0x8860F8A2: subs     r1, r5, r7
+0x8860F8A4: cmp      r1, r3
+0x8860F8A6: bge      #0x8860f8c6
+0x8860F8A8: mov      r0, r1
+0x8860F8AA: b        #0x8860f8c8
+0x8860F8AC: lsls     r4, r4, #1
+0x8860F8AE: lsrs     r0, r0, #4
+0x8860F8B0: ldr      r5, [r5, #0x54]
+0x8860F8B2: ldrsh    r1, [r5, r5]
+0x8860F8B4: strb     r3, [r6, #0x11]
+0x8860F8B6: ldr      r2, [r6, #0x14]
+0x8860F8B8: str      r6, [r5, #0x74]
+0x8860F8BA: str      r6, [r5, #0x30]
+0x8860F8BC: movs     r0, r0
+0x8860F8BE: movs     r0, r0
+0x8860F8C0: b        #0x8860f8c2
+0x8860F8C2: movs     r0, #0
+0x8860F8C4: pop      {r3, r4, r5, r6, r7, pc}
+0x8860F8C6: mov      r0, r3
+0x8860F8C8: lsls     r5, r0, #0x10
+0x8860F8CA: lsrs     r5, r5, #0x10
+0x8860F8CC: beq      #0x8860f8e0
+0x8860F8CE: str      r5, [sp]
+0x8860F8D0: ldr      r0, [r4]
+0x8860F8D2: add.w    r0, r0, r7, lsl #1
+0x8860F8D6: bl       #0x8860f222
+0x8860F8DA: ldrh     r0, [r4, #4]
+0x8860F8DC: add      r0, r5
+0x8860F8DE: strh     r0, [r4, #4]
+0x8860F8E0: movs     r0, #1
+0x8860F8E2: pop      {r3, r4, r5, r6, r7, pc}
+0x8860F8E4: push     {r3, r4, r5, r6, r7, lr}
+0x8860F8E6: movs     r4, r0
+0x8860F8E8: mov      r5, r2
+0x8860F8EA: mov      r6, r1
+0x8860F8EC: beq      #0x8860f8f8
+0x8860F8EE: cbz      r6, #0x8860f8f8
+
+=== Searching BL callers of 0x885EE7D4..0x885EE8A0 ===
+  0x880A20FC -> 0x885EE86E
+  0x880A21DC -> 0x885EE8AA
+  0x880C5468 -> 0x885EE7CC
+  0x880C5520 -> 0x885EE7F6
+  0x880C5544 -> 0x885EE814
+  0x880C5BB4 -> 0x885EE7D4
+  0x880C5C5C -> 0x885EE7D4
+  0x880C5C6C -> 0x885EE814
+  0x880C5C74 -> 0x885EE7CC
+  0x880C5C7C -> 0x885EE7CC
+  0x8839BAD6 -> 0x885EE83E
+  0x8839C1E4 -> 0x885EE86E
+  0x8839C2E2 -> 0x885EE7D4
+  0x8839C31C -> 0x885EE814
+  0x8839C340 -> 0x885EE7D4
+  0x8839C480 -> 0x885EE86E
+  0x8839C488 -> 0x885EE892
+  0x8839C4C8 -> 0x885EE7D4
+  0x8839C4F2 -> 0x885EE7D4
+  0x8839C510 -> 0x885EE814
+  0x8839D6F4 -> 0x885EE7CC
+  0x885B1400 -> 0x885EE892
+  0x885CE64A -> 0x885EE86E
+  0x885CEABA -> 0x885EE7CC
+  0x885CEAC4 -> 0x885EE7CC
+  0x885CEB88 -> 0x885EE7CC
+  0x885CEFCA -> 0x885EE7CC
+  0x885CF0AC -> 0x885EE7CC
+  0x885EE7F8 -> 0x885EE7D4
+  0x885EE866 -> 0x885EE83E
+  0x8883047C -> 0x885EE896
+  0x88A6D17C -> 0x885EE87C
+  0x88B86FB2 -> 0x885EE7CC
+  0x88B87062 -> 0x885EE7CC
+  0x88B919C2 -> 0x885EE7CC

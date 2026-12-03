@@ -1,0 +1,28 @@
+Created At: 2026-12-01T10:20:06+02:00
+Completed At: 2026-12-01T10:20:07+02:00
+Command exited with code 0.
+
+Command output:
+0x40000be0: 'oob mod=0 idx=3040 tbl_off=0x88288 off=0xffffffff'
+0x40000d35: 'oob mod=0 idx=3381 tbl_off=0x88288 off=0xffffffff'
+0x40000dc5: 'oob mod=0 idx=3525 tbl_off=0x88288 off=0x5f5b6461'
+0x4000000d: '��"'
+0x40000c8d: 'IN&Phone'
+0x4000009f: 'Dzwonek linii2'
+0x400000a0: 'Radio FM działa w tle, najpierw wyjdź z radia FM'
+0x40000c97: 'Idea'
+0x40000117: 'oob mod=0 idx=279 tbl_off=0x88288 off=0xff0e1c7f'
+0x40000b44: 'oob mod=0 idx=2884 tbl_off=0x88288 off=0x1ac80506'
+0x40000d98: 'oob mod=0 idx=3480 tbl_off=0x88288 off=0x51525354'
+0x40000dc5: 'oob mod=0 idx=3525 tbl_off=0x88288 off=0x5f5b6461'
+0x40000b85: 'oob mod=0 idx=2949 tbl_off=0x88288 off=0xc4cabcbd'
+0x40070031: 'On/Off'
+0x40070034: 'Insert template'
+0x40070038: 'Message center'
+0x4007006f: 'Add phiz'
+0x40070071: 'Add contact info'
+0x40070042: 'Maximum'
+0x40070043: 'Status report'
+0x400700bc: 'Reply path'
+0x40070073: 'Prompt user'
+0x40060026: 'Auto signature'

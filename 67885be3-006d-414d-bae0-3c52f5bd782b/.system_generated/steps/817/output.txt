@@ -1,0 +1,121 @@
+Created At: 2026-12-01T10:57:16+02:00
+Completed At: 2026-12-01T10:57:18+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88b4bcc0..0x88b4bd2c (firmware) ===
+  0x88b4bcc0: mov r0, r7
+  0x88b4bcc2: bl #0x88090598
+  0x88b4bcc6: cmp r0, #1
+  0x88b4bcc8: beq #0x88b4bcce
+  0x88b4bcca: cmp r0, #2
+  0x88b4bccc: beq #0x88b4bd16
+  0x88b4bcce: add r1, sp, #8
+  0x88b4bcd0: mov r0, r7
+  0x88b4bcd2: bl #0x88090c6c
+  0x88b4bcd6: mov r0, r7
+  0x88b4bcd8: bl #0x88090c3a
+  0x88b4bcdc: ldrh.w r1, [sp, #8]
+  0x88b4bce0: strh.w r1, [sp]
+  0x88b4bce4: ldrh.w r6, [sp, #0xc]
+  0x88b4bce8: ldrh.w r1, [sp, #0xa]
+  0x88b4bcec: ldr r5, [sp, #0x10]
+  0x88b4bcee: strh.w r1, [sp, #4]
+  0x88b4bcf2: str r6, [r4]
+  0x88b4bcf4: ldrh.w r1, [sp]
+  0x88b4bcf8: str r1, [r4, #4]
+  0x88b4bcfa: ldrh.w r1, [sp, #4]
+  0x88b4bcfe: str r5, [r4, #0x10]
+  0x88b4bd00: strd r1, r0, [r4, #8]
+  0x88b4bd04: cbz r0, #0x88b4bd0a
+  0x88b4bd06: mov.w r8, #1
+  0x88b4bd0a: mov r0, r8
+  0x88b4bd0c: add sp, #0x18
+  0x88b4bd0e: pop.w {r4, r5, r6, r7, r8, pc}
+  0x88b4bd12: movs r0, #0
+  0x88b4bd14: b #0x88b4bd0c
+  0x88b4bd16: ldr r0, [r7]
+  0x88b4bd18: add r2, sp, #4
+  0x88b4bd1a: mov r1, sp
+  0x88b4bd1c: bl #0x88578b16
+  0x88b4bd20: ldrh.w r6, [sp]
+  0x88b4bd24: mov r0, r7
+  0x88b4bd26: bl #0x8839b686
+  0x88b4bd2a: b #0x88b4bcf2
+=== 0x88ec2f00..0x88ec2fb0 (epub_reader) ===
+  0x88ec2f00: adds r3, #7
+  0x88ec2f02: ldr r0, [pc, #0x298]
+  0x88ec2f04: add r3, sp, #0x1c
+  0x88ec2f06: str r6, [sp]
+  0x88ec2f08: add r2, sp, #0x18
+  0x88ec2f0a: add r1, sp, #0x14
+  0x88ec2f0c: blx r5
+  0x88ec2f0e: cmp r0, #0
+  0x88ec2f10: beq.w #0x88ec32c0
+  0x88ec2f14: ldr r3, [sp, #0x20]
+  0x88ec2f16: cmp r3, #0
+  0x88ec2f18: beq.w #0x88ec32c0
+  0x88ec2f1c: ldr r3, [sp, #0x18]
+  0x88ec2f1e: cmp r3, #0xef
+  0x88ec2f20: bls.w #0x88ec32c0
+  0x88ec2f24: ldr r3, [sp, #0x1c]
+  0x88ec2f26: cmp.w r3, #0x140
+  0x88ec2f2a: blo.w #0x88ec32c0
+  0x88ec2f2e: ldr r3, [pc, #0x270]
+  0x88ec2f30: ldr r0, [pc, #0x268]
+  0x88ec2f32: blx r3
+  0x88ec2f34: ldr r3, [sp, #0x20]
+  0x88ec2f36: str r3, [r4, #0xc]
+  0x88ec2f38: ldr r3, [sp, #0x14]
+  0x88ec2f3a: str r3, [r4, #0x10]
+  0x88ec2f3c: ldr r3, [sp, #0x18]
+  0x88ec2f3e: str r3, [r4, #0x14]
+  0x88ec2f40: ldr r3, [sp, #0x1c]
+  0x88ec2f42: str r3, [r4, #0x18]
+  0x88ec2f44: cbz r0, #0x88ec2f70
+  0x88ec2f46: sub.w r8, r0, #9
+  0x88ec2f4a: rsbs.w r0, r8, #0
+  0x88ec2f4e: adc.w r0, r0, r8
+  0x88ec2f52: ldrb r3, [r4, #8]
+  0x88ec2f54: str r0, [r4, #0x1c]
+  0x88ec2f56: cmp r3, #7
+  0x88ec2f58: bhi.w #0x88ec309e
+  0x88ec2f5c: tbh [pc, r3, lsl #1]
+  0x88ec2f60: movs r2, r1
+  0x88ec2f62: lsls r5, r3, #1
+  0x88ec2f64: lsls r4, r3, #2
+  0x88ec2f66: lsls r4, r5, #2
+  0x88ec2f68: lsls r0, r0, #3
+  0x88ec2f6a: lsls r6, r1, #3
+  0x88ec2f6c: lsls r3, r1, #4
+  0x88ec2f6e: lsls r4, r6, #5
+  0x88ec2f70: movs r0, #1
+  0x88ec2f72: b #0x88ec2f52
+  0x88ec2f74: ldrb.w r0, [r4, #0x26]
+  0x88ec2f78: movs r1, #0
+  0x88ec2f7a: movs r5, #8
+  0x88ec2f7c: bl #0x88ec2c0e
+  0x88ec2f80: str r0, [sp, #4]
+  0x88ec2f82: mov.w r3, #0x12e
+  0x88ec2f86: str r3, [sp]
+  0x88ec2f88: movs r2, #0x12
+  0x88ec2f8a: movs r3, #0xf0
+  0x88ec2f8c: mov r0, r4
+  0x88ec2f8e: mov.w r8, #0xf
+  0x88ec2f92: bl #0x88ec1fec
+  0x88ec2f96: ldr r2, [pc, #0x20c]
+  0x88ec2f98: movs r3, #0
+  0x88ec2f9a: ldr r1, [pc, #0x20c]
+  0x88ec2f9c: mov r0, r4
+  0x88ec2f9e: bl #0x88ec29d4
+  0x88ec2fa2: ldrb.w r0, [r4, #0x26]
+  0x88ec2fa6: bl #0x88ec2a7e
+  0x88ec2faa: ldr r1, [r4, #4]
+  0x88ec2fac: mov r7, r0
+  0x88ec2fae: ldr r2, [pc, #0x1fc]
+=== literal 0x88b4bd2d refs in 0x88e60000..0x88ec0000 ===
+  found at 0x88e640ec
+  found at 0x88e99890
+  found at 0x88e9c70c
+  found at 0x88ea5cc0
+  found at 0x88eb28f8

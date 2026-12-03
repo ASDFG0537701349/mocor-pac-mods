@@ -1,0 +1,87 @@
+Command exited with code 0.
+
+Command output:
+Compiled epub_reader.bin: 18124 bytes, EpubMenuHook=0x88ec0101, EpubLabelHook=0x88ec0121
+Wrote c:\Users\משתמש\Downloads\TEST_6_holybooks_plus_epub.pac (52,577,042 bytes)
+Verified PAC CRCs: CRC1=0xac00, CRC2=0x79c2
+File: c:\Users\משתמש\Downloads\TEST_6_holybooks_plus_epub.pac (52,577,042 bytes, header dwSize=52,577,042)
+Product: UMS9117 | MOCOR_MOCOR_20A_MP_W20.46.4 | Magic=0xfffafffa
+CRC1: stored=0xac00 calc=0xac00 (OK)
+CRC2: stored=0x79c2 calc=0x79c2 (OK)
+
+Partitions:
+  [ 0] FDL             fdl1.bin                                      off=     71784 size=     22880
+  [ 1] FDL2            fdl2.bin                                      off=     94664 size=     66368
+  [ 2] NV              ums9117_240X320BAR_48MB_CAT1_rel_nvitem.bin   off=    161032 size=    717632
+  [ 3] BOOT0           boot0.bin                                     off=    878664 size=     29984
+  [ 4] BOOT1           boot1.bin                                     off=    908648 size=     58224
+  [ 5] UserImg         EXEC_USER_IMAGE.bin                           off=    966872 size=  16773120
+  [ 6] MMIRes          mmi_res_240X320.bin                           off=  17739992 size=  15491312
+  [ 7] GSMDSPCODE      NEMOL_CAT1_EVS_DM_DSP.bin                     off=  33231304 size=   2654208
+  [ 8] LTEDSPCODE      T117_CAT1_LTEA_DSP.bin                        off=  35885512 size=   3145728
+  [18] KernelImg       EXEC_KERNEL_IMAGE.bin                         off=  39031240 size=  12603296
+  [19] CM4CODE         PM_nemol_cm4.bin                              off=  51634536 size=    462896
+  [21] CM4CODE_AB      PM_nemol_cm4_AB.bin                           off=  52097432 size=    463468
+  [22] DeltaNV         ums9117_240X320BAR_48MB_CAT1_rel_deltanv.bin  off=  52560900 size=        56
+  [26]                 UMS9117.xml                                   off=  52560956 size=     16086
+LabelHook(0x4000F001) -> rc=1, label='קורא EPUB'
+MenuHook(0x000b0b00) -> rc=1, created windows=[28673]
+MSG_OPEN_WINDOW -> rc=1
+MSG_FULL_PAINT -> rc=1, flushes=1, lines_drawn=11
+  [  6, 20] f=13 col=0xce79 al=6: '2/2 0%'
+  [ 84, 20] f=16 col=0xffff al=7: 'פרק ב - שמות'
+  [  8, 52] f=19 col=0x7e3f al=7: 'פרק שני — English & Hebrew'
+  [  8, 74] f=17 col=0xdefb al=6: 'This is chapter two with '
+  [  8, 96] f=17 col=0xdefb al=6: 'mixed English text and '
+  [  8,118] f=17 col=0xdefb al=7: 'Hebrew: שלום עליכם ובהצלחה '
+  [  8,140] f=17 col=0xdefb al=7: 'בקריאת ספרים בפורמט EPUB '
+  [  8,162] f=17 col=0xdefb al=7: 'במכשיר הכשר.'
+  [  6,294] f=15 col=0xdefb al=6: 'תפריט'
+  [ 82,294] f=13 col=0xdefb al=8: '# תצוגה'
+  [158,294] f=15 col=0xdefb al=7: 'חזור'
+
+=== Settings Screen ===
+  [  8, 20] 'הגדרות'
+  [  8, 49] 'בינוני'
+  [ 96, 49] 'גודל כתב'
+  [  8, 73] 'רגיל'
+  [ 96, 73] 'מרווח שורות'
+  [  8, 97] 'מצב לילה'
+  [ 96, 97] 'מצב תצוגה'
+  [  8,121] 'כחול'
+  [ 96,121] 'צבע כותרות'
+  [  8,145] 'אל תציג'
+  [ 96,145] 'הצגת ניקוד'
+  [  8,169] 'כבוי'
+  [ 96,169] 'מסך תמיד דלוק'
+  [  6,294] 'שנה'
+  [158,294] 'חזרה'
+
+=== Reader Screen (Night Mode, Nikud Hidden) ===
+  [  6, 20] col=0xce79 al=6: '2/2 0%'
+  [ 84, 20] col=0xffff al=7: 'פרק ב - שמות'
+  [  8, 52] col=0x2b9 al=7: 'פרק שני — English & Hebrew'
+  [  8, 74] col=0x3122 al=6: 'This is chapter two with '
+  [  8, 96] col=0x3122 al=6: 'mixed English text and '
+  [  8,118] col=0x3122 al=7: 'Hebrew: שלום עליכם ובהצלחה '
+  [  8,140] col=0x3122 al=7: 'בקריאת ספרים בפורמט EPUB '
+  [  8,162] col=0x3122 al=7: 'במכשיר הכשר.'
+  [  6,294] col=0x18c3 al=6: 'תפריט'
+  [ 82,294] col=0x18c3 al=8: '# תצוגה'
+  [158,294] col=0x18c3 al=7: 'חזור'
+
+=== Chapter 2 Screen ===
+  [  6, 20] col=0xce79 al=6: '2/2 0%'
+  [ 84, 20] col=0xffff al=7: 'פרק ב - שמות'
+  [  8, 52] col=0x2b9 al=7: 'פרק שני — English & Hebrew'
+  [  8, 74] col=0x3122 al=6: 'This is chapter two with '
+  [  8, 96] col=0x3122 al=6: 'mixed English text and '
+  [  8,118] col=0x3122 al=7: 'Hebrew: שלום עליכם ובהצלחה '
+  [  8,140] col=0x3122 al=7: 'בקריאת ספרים בפורמט EPUB '
+  [  8,162] col=0x3122 al=7: 'במכשיר הכשר.'
+  [  6,294] col=0x18c3 al=6: 'תפריט'
+  [ 82,294] col=0x18c3 al=8: '# תצוגה'
+  [158,294] col=0x18c3 al=7: 'חזור'
+
+After MSG_CLOSE_WINDOW: remaining allocations=0
+Saved files in sim_sd: ['EPUB', 'epub_cfg.dat', 'epub_p_430389620.dat']

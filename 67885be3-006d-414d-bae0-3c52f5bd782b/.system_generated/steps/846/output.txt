@@ -1,0 +1,8 @@
+Created At: 2026-12-01T11:02:44+02:00
+Completed At: 2026-12-01T11:02:47+02:00
+Command exited with code 0.
+
+Command output:
+Root handle created: 0x00ff0000
+  TRACE(0x10, 0x10200003, "", r3=0x0) lr=0x8836640f
+End PC: 0x88000002 R0: 0x1

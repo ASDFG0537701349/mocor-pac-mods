@@ -1,0 +1,34 @@
+Created At: 2026-12-01T09:01:21+02:00
+Completed At: 2026-12-01T09:01:22+02:00
+Command exited with code 0.
+
+Command output:
+
+FullName                                                                                                               
+--------                                                                                                               
+C:\Users\משתמש\Downloads\m303pro כשר\MT6750_alps_Oilsky_M303-Pro_OSv9_T04_50_2_16_4inch_M404_ST7701S_sh1282G003_Oils...
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\APDB_MT6755_S01__W2104              
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\APDB_MT6755_S01__W2104_ENUM         
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\boot-verified.img                   
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\boot.img                            
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\bootdata.bin                        
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\cache.img                           
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\lk-verified.img                     
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\lk.img                              
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\logo-verified.bin                   
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\logo.bin                            
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\md1arm7-verified.img                
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\md1dsp-verified.img                 
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\md1img-verified.img                 
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\md3img-verified.img                 
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\MT6750_Android_scatter.txt          
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\odmdtbo-verified.img                
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\preloader_k50v1_64_bsp.bin          
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\recovery-verified.img               
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\secro.img                           
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\system.img                          
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\tee-verified.img                    
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\userdata.img                        
+C:\Users\משתמש\Downloads\T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331\vendor.img                          
+
+

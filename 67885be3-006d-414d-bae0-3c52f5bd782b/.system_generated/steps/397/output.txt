@@ -1,0 +1,3 @@
+Created At: 2026-12-01T09:50:21+02:00
+Completed At: 2026-12-01T09:50:22+02:00
+Made 1 replacement in C:\Users\משתמש\.gemini\config\skills\unisoc-mocor-modding\SKILL.md starting at line 48 (+1/-1 lines).

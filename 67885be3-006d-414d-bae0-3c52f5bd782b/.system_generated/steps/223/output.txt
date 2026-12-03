@@ -1,0 +1,18 @@
+Created At: 2026-12-01T09:19:38+02:00
+Completed At: 2026-12-01T09:19:40+02:00
+Command exited with code 0.
+
+Command output:
+Caller of 0x880b7202 at 0x880b5010:
+  0x880b4ff4: ldr      r0, [sp, #0x28]
+  0x880b4ff6: add      r2, sp, #0x24
+  0x880b4ff8: add      r3, sp, #0x10
+  0x880b4ffa: add.w    r1, fp, r4, lsl #1
+  0x880b4ffe: strd     r2, r0, [sp, #8]
+  0x880b5002: sub.w    r0, r8, r4
+  0x880b5006: uxth     r2, r0
+  0x880b5008: mov      r0, r7
+  0x880b500a: strd     sl, r3, [sp]
+  0x880b500e: ldr      r3, [sp, #0x14]
+  0x880b5010: bl       #0x880b7202
+  0x880b5014: cbz      r0, #0x880b5028

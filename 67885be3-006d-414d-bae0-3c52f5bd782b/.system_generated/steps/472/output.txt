@@ -1,0 +1,111 @@
+Created At: 2026-12-01T10:00:54+02:00
+Completed At: 2026-12-01T10:00:57+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88B4A66C..0x88B4A6A0 ===
+0x88B4A66C: mov      r0, r4
+0x88B4A66E: pop      {r4, pc}
+0x88B4A670: b.w      #0x88b6c25a
+0x88B4A674: push.w   {r2, r3, r4, r5, r6, r7, r8, lr}
+0x88B4A678: movs     r4, #0
+0x88B4A67A: mov      r5, r3
+0x88B4A67C: mov      r6, r2
+0x88B4A67E: mov      r7, r1
+0x88B4A680: bl       #0x883640b6
+0x88B4A684: movs     r1, #2
+0x88B4A686: mov      r8, r0
+0x88B4A688: bl       #0x88364a60
+0x88B4A68C: cbz      r0, #0x88b4a6a6
+0x88B4A68E: movs     r0, #0
+0x88B4A690: mov      r2, r5
+0x88B4A692: mov      r1, sp
+0x88B4A694: strd     r7, r0, [sp]
+0x88B4A698: mov      r0, r8
+0x88B4A69A: strh.w   r6, [sp, #4]
+=== 0x885F44E0..0x885F4580 ===
+0x885F44E0: ands     r0, r2
+0x885F44E2: b        #0x885f449c
+0x885F44E4: pop.w    {r4, lr}
+0x885F44E8: movs     r0, #0
+0x885F44EA: b.w      #0x885f309a
+0x885F44EE: push     {r4, lr}
+0x885F44F0: movs     r4, r0
+0x885F44F2: beq      #0x885f44fc
+0x885F44F4: movs     r0, #1
+0x885F44F6: bl       #0x88af7b34
+0x885F44FA: b        #0x885f4500
+0x885F44FC: bl       #0x880b3f74
+0x885F4500: ldr      r0, [pc, #0x140]
+0x885F4502: strb     r4, [r0, #4]
+0x885F4504: pop      {r4, pc}
+0x885F4506: push     {r4, lr}
+0x885F4508: mov      r4, r0
+0x885F450A: movs     r0, #0x23
+0x885F450C: bl       #0x88365236
+0x885F4510: cbz      r0, #0x885f4538
+0x885F4512: ldr      r1, [pc, #0x1a0]
+0x885F4514: movs     r0, #0x10
+0x885F4516: adr      r2, #0x194
+0x885F4518: adds     r1, r1, #2
+0x885F451A: blx      #0x880a1d44
+0x885F451E: cbz      r4, #0x885f4526
+0x885F4520: bl       #0x882eda68
+0x885F4524: b        #0x885f4538
+0x885F4526: movs     r3, #0
+0x885F4528: movw     r1, #0xf024
+0x885F452C: movs     r0, #0x23
+0x885F452E: mov      r2, r3
+0x885F4530: bl       #0x8835b4f0
+0x885F4534: bl       #0x882eda7c
+0x885F4538: mov      r1, r4
+0x885F453A: pop.w    {r4, lr}
+0x885F453E: movs     r0, #0
+0x885F4540: b.w      #0x885f31b4
+0x885F4544: push     {r0, r1, r2, r3, r4, r5, r6, lr}
+0x885F4546: blx      #0x88356868
+0x885F454A: movs     r4, #0
+0x885F454C: cmp      r0, #2
+0x885F454E: beq      #0x885f457a
+0x885F4550: cmp      r0, #3
+0x885F4552: beq      #0x885f457a
+0x885F4554: add      r0, sp, #8
+0x885F4556: str      r4, [sp, #8]
+0x885F4558: str      r4, [sp, #0xc]
+0x885F455A: bl       #0x88af9270
+0x885F455E: ldr      r0, [sp, #0xc]
+0x885F4560: cmp      r0, #0
+0x885F4562: bne      #0x885f4578
+0x885F4564: ldr      r5, [sp, #8]
+0x885F4566: bl       #0x883665be
+0x885F456A: movs     r3, #0
+0x885F456C: mov      r2, r5
+0x885F456E: str      r4, [sp]
+0x885F4570: str      r4, [sp, #4]
+0x885F4572: movs     r1, #4
+0x885F4574: bl       #0x88b4ab50
+0x885F4578: pop      {r0, r1, r2, r3, r4, r5, r6, pc}
+0x885F457A: bl       #0x883665be
+0x885F457E: movs     r3, #0
+MMIRes hdr 0x15C: 0x0088A9D8
+MMIRes hdr 0x160: 0x008A9D00
+MMIRes hdr 0x164: 0x008A9D60
+MMIRes hdr 0x168: 0x008AB340
+MMIRes hdr 0x16C: 0x008C0554
+MMIRes hdr 0x170: 0x008DBFA4
+Found 0x280A8 (base=0x8ab340) at MMIRes 0xABFC2C
+Found 0x280A0 (base=0x8ab340) at MMIRes 0x959858
+Found 0x12E90 (base=0x8c0554) at MMIRes 0x9AA7F4
+Found 0x12E94 (base=0x8c0554) at MMIRes 0x8E4DC4
+Found 0x12E8C (base=0x8c0554) at MMIRes 0x9E52DC
+Found 0x29684 (base=0x8a9d60) at MMIRes 0x9EB310
+Found 0x29680 (base=0x8a9d60) at MMIRes 0x9EB30C
+Found 0x48A08 (base=0x88a9d8) at MMIRes 0x9F3ADC
+
+First MMISMS_ in win_id table: 0x88c21058 idx=92 -> b'MMISMS_SETTING_MENU_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  [0] b'MMICC_STATUS_WIN_ID'
+  [1] b'MMICC_PROCESSING_WIN_ID'
+  [2] b'MMICC_DISCONNECT_WIN_ID'
+  [3] b'MMICC_MISSCALL_WIN_ID'
+  [4] b'MMICC_MENU_WIN_ID'
+  [12] b'MMICC_ANSWER_SMS_AFTER_REJECTING_WIN_ID'

@@ -1,0 +1,42 @@
+Created At: 2026-12-01T10:58:27+02:00
+Completed At: 2026-12-01T10:58:36+02:00
+Command exited with code 0.
+
+Command output:
+=== mocor_api.h ===
+define                              0x880a1d3d (bit0=1) | ARM: ldr pc, [pc, #-4]            | THUMB: ???
+define                              0x880a1d4d (bit0=1) | ARM: ldr pc, [pc, #-4]            | THUMB: ???
+define                              0x88364011 (bit0=1) | ARM: addlt fp, r7, r0, lsr r5     | THUMB: push {r4, r5, lr}
+define                              0x8836674f (bit0=1) | ARM: strhs fp, [r0], #-0x570      | THUMB: push {r4, r5, r6, lr}
+define                              0x883652d9 (bit0=1) | ARM: strhs fp, [r0], #-0x510      | THUMB: push {r4, lr}
+define                              0x88365ee9 (bit0=1) | ARM: mvnslo pc, r0, asr #4        | THUMB: movw r1, #0x3f7
+define                              0x885f449d (bit0=1) | ARM: strhs fp, [r0], #-0x51f      | THUMB: push {r0, r1, r2, r3, r4, lr}
+define                              0x885f44ef (bit0=1) | ARM: andeq fp, r4, r0, lsl r5     | THUMB: push {r4, lr}
+define                              0x88b50ce9 (bit0=1) | ARM: ldmiblt r6, {r0, r1, r5, r7, r8, sb, ip, sp, lr, pc} ^ | THUMB: b.w #0x88ef4098
+define                              0x88b4a60d (bit0=1) | ARM: ldcllt p0, c15, [lr, #0x84]  | THUMB: b.w #0x88b6c1cc
+define                              0x88b4a611 (bit0=1) | ARM: ldcllt p0, c15, [r5, #0x84]! | THUMB: b.w #0x88b6c1fe
+define                              0x88b4a671 (bit0=1) | ARM: ldcllt p0, c15, [r3, #0x84]! | THUMB: b.w #0x88b6c25a
+define                              0x88090c19 (bit0=1) | ARM: strhs fp, [r3, #-0x570]      | THUMB: push {r4, r5, r6, lr}
+define                              0x88b4bd2d (bit0=1) | ARM: mvnsmi lr, sp, lsr #18       | THUMB: push.w {r4, r5, r6, r7, r8, lr}
+define                              0x882ec081 (bit0=1) | ARM: mcrmi p5, #3, fp, c4, c7, #7 | THUMB: push {r0, r1, r2, r4, r5, r6, r7, lr}
+define                              0x8833c681 (bit0=1) | ARM: andle r2, r4, r0, lsl #16    | THUMB: cmp r0, #0
+define                              0x880b6e97 (bit0=1) | ARM: strbls pc, [r3, #-0x1a2]!    | THUMB: b.w #0x88e59960
+define                              0x880b7203 (bit0=1) | ARM: svcmi #0xf0e92d              | THUMB: push.w {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+define                              0x885d4403 (bit0=1) | ARM: blls #0x866d057e             | THUMB: b.w #0x88e31b0c
+define                              0x885d45b5 (bit0=1) | ARM: ???                          | THUMB: push {r2, r3, r4, r5, r6, lr}
+define                              0x885d4e1d (bit0=1) | ARM: ???                          | THUMB: push {r4, lr}
+define                              0x885d4e4f (bit0=1) | ARM: mvnsmi lr, sp, lsr #18       | THUMB: push.w {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+define                              0x885d4ea7 (bit0=1) | ARM: mvnsmi lr, sp, lsr #18       | THUMB: push.w {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+define                              0x885d4f3b (bit0=1) | ARM: mvnsmi lr, sp, lsr #18       | THUMB: push.w {r2, r3, r4, r5, r6, r7, r8, lr}
+define                              0x885d4697 (bit0=1) | ARM: blls #0x86e50812             | THUMB: b.w #0x88e31ddc
+define                              0x885d5041 (bit0=1) | ARM: ???                          | THUMB: push {r4, r5, r6, r7, lr}
+define                              0x885d5341 (bit0=1) | ARM: ???                          | THUMB: push {r4, r5, lr}
+define                              0x885d537f (bit0=1) | ARM: ???                          | THUMB: push {r4, lr}
+define                              0x88f0e68c (bit0=0) | ARM: andeq r0, r0, r0             | THUMB: movs r0, r0
+=== util.c ===
+Fix                                 0x885ee83e (bit0=0) | ARM: ldmmi pc, {r0, sb, sl, lr} ^ | THUMB: mov r1, r0
+return                              0x88b50e7d (bit0=1) | ARM: mvnsmi lr, sp, lsr #18       | THUMB: push.w {r4, r5, r6, r7, r8, lr}
+Fix                                 0x885ee7f6 (bit0=0) | ARM: ???                          | THUMB: push {r4, lr}
+if                                  0x885ee7d5 (bit0=1) | ARM: andhs fp, r0, r8, lsl #10    | THUMB: push {r3, lr}
+uint16_t                            0x885ee815 (bit0=1) | ARM: stclmi p5, c11, [sl, #0x1c0]! | THUMB: push {r4, r5, r6, lr}
+=== epub_ui.c ===

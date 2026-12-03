@@ -1,0 +1,73 @@
+Created At: 2026-12-01T09:19:26+02:00
+Completed At: 2026-12-01T09:19:28+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x880b71dc..0x880b7280 ===
+  0x880b71dc: bx       lr
+  0x880b71de: bics     r1, r0
+  0x880b71e0: beq      #0x880b71e6
+  0x880b71e2: movs     r0, #0
+  0x880b71e4: bx       lr
+  0x880b71e6: movs     r0, #1
+  0x880b71e8: bx       lr
+  0x880b71ea: sxth     r2, r1
+  0x880b71ec: sxth     r3, r0
+  0x880b71ee: cmp      r2, r3
+  0x880b71f0: blt      #0x880b71fe
+  0x880b71f2: asrs     r1, r1, #0x10
+  0x880b71f4: asrs     r0, r0, #0x10
+  0x880b71f6: cmp      r1, r0
+  0x880b71f8: blt      #0x880b71fe
+  0x880b71fa: movs     r0, #1
+  0x880b71fc: bx       lr
+  0x880b71fe: movs     r0, #0
+  0x880b7200: bx       lr
+  0x880b7202: push.w   {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+  0x880b7206: sub      sp, #0x44
+  0x880b7208: mov      sl, r3
+  0x880b720a: movs     r4, r0
+  0x880b720c: mov      fp, r2
+  0x880b720e: mov      r8, r1
+  0x880b7210: ldrd     r6, r5, [sp, #0x6c]
+  0x880b7214: ldr.w    sb, [sp, #0x74]
+  0x880b7218: ldr      r7, [sp, #0x68]
+  0x880b721a: beq      #0x880b7284
+  0x880b721c: cmp.w    r8, #0
+  0x880b7220: beq      #0x880b7284
+  0x880b7222: cbz      r7, #0x880b7282
+  0x880b7224: cbz      r6, #0x880b7282
+  0x880b7226: cbz      r5, #0x880b7282
+  0x880b7228: movs     r1, #0x38
+  0x880b722a: add      r0, sp, #8
+  0x880b722c: blx      #0x880a1d84
+  0x880b7230: ldrh     r0, [r4, #0x1a]
+  0x880b7232: strh.w   r0, [sp, #0x10]
+  0x880b7236: ldrh     r0, [r4, #0x1c]
+  0x880b7238: strh.w   r0, [sp, #0x3c]
+  0x880b723c: movs     r0, #0xff
+  0x880b723e: strb.w   r0, [sp, #0xc]
+  0x880b7242: ldr      r0, [r4]
+  0x880b7244: bl       #0x88584078
+  0x880b7248: movs     r1, #4
+  0x880b724a: strh.w   r0, [sp, #0xe]
+  0x880b724e: mov      r0, sl
+  0x880b7250: bl       #0x880b71de
+  0x880b7254: cbz      r0, #0x880b7262
+  0x880b7256: ldrh     r2, [r4, #0x12]
+  0x880b7258: add      r3, sp, #8
+  0x880b725a: ldrh     r1, [r4, #4]
+  0x880b725c: ldrh     r0, [r4, #0x10]
+  0x880b725e: bl       #0x880b71b0
+  0x880b7262: add      r1, sp, #8
+  0x880b7264: mov      r0, sl
+  0x880b7266: bl       #0x880b4c6c
+  0x880b726a: strd     r5, sb, [sp]
+  0x880b726e: add      r0, sp, #8
+  0x880b7270: mov      r3, r7
+  0x880b7272: mov      r2, fp
+  0x880b7274: mov      r1, r8
+  0x880b7276: bl       #0x8806839a
+  0x880b727a: strh     r0, [r6]
+  0x880b727c: movs     r0, #1
+  0x880b727e: add      sp, #0x44

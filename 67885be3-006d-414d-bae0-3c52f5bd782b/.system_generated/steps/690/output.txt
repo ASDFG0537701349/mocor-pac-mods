@@ -1,0 +1,165 @@
+Created At: 2026-12-01T10:37:15+02:00
+Completed At: 2026-12-01T10:37:17+02:00
+Command exited with code 0.
+
+Command output:
+=== HB SFS_FindFirstFile call (0x88e96570..0x88e96610) ===
+  0x88e96570: sub.w    r2, r2, r8
+  0x88e96574: add.w    r1, fp, #0xa0
+  0x88e96578: str      r3, [sp, #4]
+  0x88e9657a: movs     r3, #2
+  0x88e9657c: str      r3, [sp]
+  0x88e9657e: mov      r0, r5
+  0x88e96580: movs     r3, #3
+  0x88e96582: bl       #0x88ea1d5e
+  0x88e96586: adds     r6, #1
+  0x88e96588: cmp      r6, #7
+  0x88e9658a: bne      #0x88e9651e
+  0x88e9658c: ldr.w    r3, [r4, #0xe8]
+  0x88e96590: mov      r0, r5
+  0x88e96592: ldr      r2, [sp, #0x14]
+  0x88e96594: movs     r1, #6
+  0x88e96596: str      r3, [sp, #4]
+  0x88e96598: movs     r3, #2
+  0x88e9659a: str      r3, [sp]
+  0x88e9659c: movs     r3, #0xe4
+  0x88e9659e: bl       #0x88ea1d5e
+  0x88e965a2: ldr      r0, [sp, #0x18]
+  0x88e965a4: add      sp, #0x20
+  0x88e965a6: pop.w    {r4, r5, r6, r7, r8, sl, fp, pc}
+  0x88e965aa: and      r3, r6, #1
+  0x88e965ae: adds     r3, #0x3d
+  0x88e965b0: ldr.w    r3, [r4, r3, lsl #2]
+  0x88e965b4: b        #0x88e9654a
+  0x88e965b6: nop      
+  0x88e965b8: vmul.i16 q12, q10, d3[3]
+  0x88e965bc: push.w   {r4, r5, r6, r7, r8, sl, fp, lr}
+  0x88e965c0: sub      sp, #0x48
+  0x88e965c2: mov      r7, r1
+  0x88e965c4: add      r1, sp, #8
+  0x88e965c6: mov      r4, r0
+  0x88e965c8: movs     r5, #0
+  0x88e965ca: mov      r0, r1
+  0x88e965cc: ldrb     r2, [r7, r5]
+  0x88e965ce: adds     r3, r5, #1
+  0x88e965d0: cmp      r2, #0
+  0x88e965d2: bne      #0x88e966c0
+  0x88e965d4: add      r1, sp, #0x48
+  0x88e965d6: movs     r6, #0x2a
+  0x88e965d8: add.w    r1, r1, r5, lsl #1
+  0x88e965dc: addw     r8, r4, #0xa5c
+  0x88e965e0: strh     r6, [r1, #-0x40]
+  0x88e965e4: add      r1, sp, #0x48
+  0x88e965e6: add.w    r3, r1, r3, lsl #1
+  0x88e965ea: movs     r1, #0x2e
+  0x88e965ec: strh     r1, [r3, #-0x40]
+  0x88e965f0: add      r3, sp, #0x48
+  0x88e965f2: add.w    r3, r3, r5, lsl #1
+  0x88e965f6: mov      r1, r8
+  0x88e965f8: strh     r6, [r3, #-0x3c]
+  0x88e965fc: add      r3, sp, #0x48
+  0x88e965fe: add.w    r3, r3, r5, lsl #1
+  0x88e96602: strh     r2, [r3, #-0x3a]
+  0x88e96606: ldr      r3, [pc, #0xf4]
+  0x88e96608: blx      r3
+  0x88e9660a: mov      r6, r0
+  0x88e9660c: cmp      r0, #0
+  0x88e9660e: beq      #0x88e966ba
+=== Vaada GUISTR_DrawTextInRect hook (0x88e59960..0x88e599a0) ===
+  0x88e59960: push     {r0, r1, r2, r3, r4, r5, r6, lr}
+  0x88e59962: ldr      r2, [sp, #4]
+  0x88e59964: mov      r0, r3
+  0x88e59966: add      r1, sp, #0x20
+  0x88e59968: bl       #0x88e59afc
+  0x88e5996c: mov      r4, r0
+  0x88e5996e: mov      r5, r1
+  0x88e59970: ldr      r0, [sp, #0x20]
+  0x88e59972: ldr      r1, [sp, #0x24]
+  0x88e59974: ldr      r2, [sp, #0x28]
+  0x88e59976: push     {r0, r1, r2, r6}
+  0x88e59978: add      r6, sp, #0x10
+  0x88e5997a: ldm.w    r6, {r0, r1, r2, r3}
+  0x88e5997e: bl       #0x88e5998a
+  0x88e59982: add      sp, #0x10
+  0x88e59984: cbz      r4, #0x88e59988
+  0x88e59986: str      r5, [r4]
+  0x88e59988: pop      {r0, r1, r2, r3, r4, r5, r6, pc}
+  0x88e5998a: push.w   {r4, r5, r6, r7, r8, sb, sl, lr}
+  0x88e5998e: ldr.w    ip, [pc, #4]
+  0x88e59992: bx       ip
+  0x88e59994: ldr      r3, [r3, #0x68]
+  0x88e59996: ldrh     r3, [r1]
+  0x88e59998: ldr      r3, [pc, #0x54]
+  0x88e5999a: push     {r4, r5, r6, r7, lr}
+  0x88e5999c: cmp      r0, r3
+  0x88e5999e: blo      #0x88e599a8
+=== Vaada GUISTR_DrawTextInRect hook 2 (0x88e30e00..0x88e30e40) ===
+  0x88e30e00: ldrd     r5, sb, [sp, #0x68]
+  0x88e30e04: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e30e08: mov      r0, r5
+  0x88e30e0a: mov      r1, r7
+  0x88e30e0c: mov      r2, r4
+  0x88e30e0e: ldr      r3, [sp, #0xac]
+  0x88e30e10: bl       #0x88e30e1c
+  0x88e30e14: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e30e18: b.w      #0x880b6eaa
+  0x88e30e1c: push.w   {r4, r5, r6, r7, r8, sl, fp, lr}
+  0x88e30e20: mov      r6, r2
+  0x88e30e22: mov      r4, r0
+  0x88e30e24: cmp      r0, #0
+  0x88e30e26: beq      #0x88e30ea8
+  0x88e30e28: cmp      r1, #0
+  0x88e30e2a: beq      #0x88e30ea8
+  0x88e30e2c: cmp      r2, #0
+  0x88e30e2e: beq      #0x88e30ea8
+  0x88e30e30: cmp.w    r0, #-0x78000000
+  0x88e30e34: bhs      #0x88e30ea8
+  0x88e30e36: ldr      r2, [pc, #0x74]
+  0x88e30e38: add      r2, r3
+  0x88e30e3a: ldr      r3, [pc, #0x74]
+  0x88e30e3c: cmp      r2, r3
+  0x88e30e3e: bhs      #0x88e30ea8
+=== HB MMK_CreateWin call (0x88ea0008..0x88ea0058) ===
+  0x88ea0008: push     {r4, lr}
+  0x88ea000a: movw     r2, #0x32b
+  0x88ea000e: ldr      r1, [pc, #0x34]
+  0x88ea0010: movw     r0, #0x48f0
+  0x88ea0014: ldr      r3, [pc, #0x30]
+  0x88ea0016: blx      r3
+  0x88ea0018: mov      r4, r0
+  0x88ea001a: cbz      r0, #0x88ea0040
+  0x88ea001c: movs     r1, #0
+  0x88ea001e: movw     r2, #0x48f0
+  0x88ea0022: bl       #0x88ebfeae
+  0x88ea0026: ldr      r0, [pc, #0x24]
+  0x88ea0028: mov      r1, r4
+  0x88ea002a: ldr      r3, [pc, #0x24]
+  0x88ea002c: blx      r3
+  0x88ea002e: cbnz     r0, #0x88ea0040
+  0x88ea0030: ldr      r1, [pc, #0x10]
+  0x88ea0032: mov      r0, r4
+  0x88ea0034: ldr      r3, [pc, #0x1c]
+  0x88ea0036: movw     r2, #0x32e
+  0x88ea003a: pop.w    {r4, lr}
+  0x88ea003e: bx       r3
+  0x88ea0040: pop      {r4, pc}
+  0x88ea0042: nop      
+  0x88ea0044: cmp      r4, #0x80
+  0x88ea0046: ldrh     r2, [r5, #6]
+  0x88ea0048: adds     r4, r7, #4
+  0x88ea004a: ldrh     r2, [r1]
+  0x88ea004c: cdp2     p8, #4, c8, c0, c11, #7
+  0x88ea0050: ands     r1, r2
+  0x88ea0052: ldrh     r6, [r6]
+  0x88ea0054: adds     r4, r1, #5
+  0x88ea0056: ldrh     r2, [r1]
+  lit 0x88ea0044 = 0x88ea2c80
+   -> data: ['0x6673', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+  lit 0x88ea0048 = 0x880a1d3c
+   -> data: ['0xe51ff004', '0x810e35a9', '0xe51ff004', '0x810e7a89', '0xe51ff004', '0x810e3707', '0xe51ff004', '0x810de4bc']
+  lit 0x88ea004c = 0x88ebfe40
+   -> data: ['0xf001', '0x88e6b0a9', '0xf002', '0x330001', '0xf030', '0x1020305', '0x1010101', '0x403ff03']
+  lit 0x88ea0050 = 0x88364011
+   -> data: ['0xdb087b5', '0x4211846', '0x3d466846', '0x2eeb2f5', '0xfacdf0', '0x4200090', '0x1e9cd95', '0x2466804']
+  lit 0x88ea0044 = 0x88ea2c80
+   -> data: ['0x6673', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0']

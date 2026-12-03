@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+MIDlet-Name: מפות ישראל
+MIDlet-Vendor: JewishContent.org
+MIDlet-Version: 2.1.0
+MIDlet-1: מפות ישראל,/icon.png,mp.Maps
+MicroEdition-Configuration: CLDC-1.1
+MicroEdition-Profile: MIDP-2.0
+MIDlet-Permissions: javax.microedition.io.Connector.file.read
+MIDlet-Permissions-Opt: javax.microedition.location.Location
+MIDlet-Description: Offline maps of Israel: search, buildings, navigation (data file israel.map)
+

@@ -1,0 +1,9 @@
+Created At: 2026-12-01T09:16:44+02:00
+Completed At: 2026-12-01T09:16:45+02:00
+Command exited with code 1.
+
+Command output:
+  File "<stdin>", line 11
+    print('0x88ea519c (font?):', [hex(x) for x in struct.unpack_from('<4I', ui, 0x1704000?0:0)]) # 0x81704000 is RAM!
+                                                                                         ^
+SyntaxError: invalid syntax

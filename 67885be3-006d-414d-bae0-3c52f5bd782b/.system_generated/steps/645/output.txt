@@ -1,0 +1,10 @@
+Created At: 2026-12-01T10:20:34+02:00
+Completed At: 2026-12-01T10:20:36+02:00
+Command exited with code 0.
+
+Command output:
+kimg len: 0xc04fa0
+kimg start: 4448544201000000000000000000000000000000000000000000000000000000
+UserImg literal 0x70015: ['0x885eebc0', '0x88a98ab0', '0x88c2a65a', '0x88cb082c', '0x88cb3228', '0x88d35144']
+UserImg literal 0x70016: ['0x88145494', '0x882937e8', '0x8838a8dc', '0x8841671c', '0x88905672', '0x88a98aa0', '0x88fa6074']
+=== MMISMS_INPUT_SIGNATURE_WIN rest (0x8839bae0..0x8839bbb0? wait check callers/end) ===

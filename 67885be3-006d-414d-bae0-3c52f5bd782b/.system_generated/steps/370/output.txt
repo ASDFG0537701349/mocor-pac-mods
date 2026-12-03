@@ -1,0 +1,102 @@
+Created At: 2026-12-01T09:47:06+02:00
+Completed At: 2026-12-01T09:47:07+02:00
+Command exited with code 0.
+
+Command output:
+Tools (0x1b89a4) at tbl 0x1451b8 (off from 0x141334 = 0x3e84)
+Settings (0x1b8958) at tbl 0x14518c (off from 0x141334 = 0x3e58)
+Calendar (0x1b88e0) at tbl 0x145160 (off from 0x141334 = 0x3e2c)
+0x1451b8 - 0xDE2*4 = 0x141a30
+0x1451b8 - 0xDDB*4 = 0x141a4c
+0x1451b8 - 0xE5F*4 = 0x14183c
+
+=== 0x88E650C0..0x88E65140 ===
+0x88E650C0: b        #0x88e64bfa
+0x88E650C2: subs     r4, #1
+0x88E650C4: b        #0x88e64c04
+0x88E650C6: ldr      r4, [pc, #0x268]
+0x88E650C8: movs     r3, #0
+0x88E650CA: str      r3, [sp, #0x28]
+0x88E650CC: ldrb.w   r3, [r4, #0x24]
+0x88E650D0: str      r3, [sp, #0x40]
+0x88E650D2: subs     r3, #0x2c
+0x88E650D4: str      r3, [sp, #0x54]
+0x88E650D6: ldr      r3, [sp, #0x24]
+0x88E650D8: cmp      r3, #0
+0x88E650DA: beq.w    #0x88e65246
+0x88E650DE: ldrh     r3, [r4, #0x12]
+0x88E650E0: ldrh.w   sb, [r4, #0x10]
+0x88E650E4: str      r3, [sp, #0x48]
+0x88E650E6: ldrb.w   r3, [r4, #0x29]
+0x88E650EA: movs     r0, #2
+0x88E650EC: ldr      r2, [sp, #0x40]
+0x88E650EE: ldr      r1, [sp, #0x28]
+0x88E650F0: bl       #0x88d9cbb4
+0x88E650F4: ldrb.w   r3, [r4, #0x25]
+0x88E650F8: movs     r2, #0xff
+0x88E650FA: mov      r1, r0
+0x88E650FC: mov      r8, r0
+0x88E650FE: str      r3, [sp, #0x3c]
+0x88E65100: ldrb.w   r3, [r4, #0x2e]
+0x88E65104: ldr      r0, [sp, #0x1c]
+0x88E65106: lsls     r3, r3, #8
+0x88E65108: udiv     r3, r3, r2
+0x88E6510C: str      r3, [sp, #0x10]
+0x88E6510E: ldrh     r3, [r4, #0xa]
+0x88E65110: ldr      r2, [sp, #0x30]
+0x88E65112: str      r3, [sp, #0xc]
+0x88E65114: ldrh     r3, [r4, #8]
+0x88E65116: str      r3, [sp, #8]
+0x88E65118: ldrb.w   r3, [r4, #0x25]
+0x88E6511C: lsls     r3, r3, #2
+0x88E6511E: str      r3, [sp, #4]
+0x88E65120: ldr      r3, [sp, #0x3c]
+0x88E65122: str      r3, [sp]
+0x88E65124: ldr      r3, [sp, #0x40]
+0x88E65126: bl       #0x88e64718
+0x88E6512A: ldr      r3, [sp, #0x28]
+0x88E6512C: cmp      r3, #0
+0x88E6512E: beq.w    #0x88e65250
+0x88E65132: add.w    r3, r8, #0xe
+0x88E65136: add.w    sl, r8, #0xe
+0x88E6513A: str      r3, [sp, #0x4c]
+0x88E6513C: add.w    r7, r8, #0x1c
+
+=== 0x88E65240..0x88E652A0 ===
+0x88E65240: ldr      r3, [sp, #0x38]
+0x88E65242: str      r3, [sp, #0x24]
+0x88E65244: b        #0x88e650d6
+0x88E65246: ldrh.w   sb, [r4, #6]
+0x88E6524A: str.w    sb, [sp, #0x48]
+0x88E6524E: b        #0x88e650e6
+0x88E65250: ldr      r3, [sp, #0x3c]
+0x88E65252: mov.w    sl, #0x800
+0x88E65256: ldr      r6, [sp, #0x28]
+0x88E65258: sub.w    r5, r3, #0xc
+0x88E6525C: ldr      r3, [sp, #0x30]
+0x88E6525E: add.w    r5, r5, r5, lsr #31
+0x88E65262: add.w    r5, r3, r5, asr #1
+0x88E65266: add.w    r3, r8, #0xf
+0x88E6526A: str      r3, [sp, #0x50]
+0x88E6526C: ldr      r3, [pc, #0xc4]
+0x88E6526E: movs     r7, #0
+0x88E65270: ldrh.w   r3, [r3, r6, lsl #1]
+0x88E65274: str      r3, [sp, #0x4c]
+0x88E65276: ldr      r2, [sp, #0x4c]
+0x88E65278: asr.w    r3, sl, r7
+0x88E6527C: tst      r2, r3
+0x88E6527E: beq      #0x88e65294
+0x88E65280: ldr      r1, [sp, #0x50]
+0x88E65282: mov.w    r3, #0x100
+0x88E65286: str      r3, [sp]
+0x88E65288: mov      r3, sb
+0x88E6528A: adds     r2, r5, r6
+0x88E6528C: add      r1, r7
+0x88E6528E: ldr      r0, [sp, #0x1c]
+0x88E65290: bl       #0x88e64604
+0x88E65294: adds     r7, #1
+0x88E65296: cmp      r7, #0xc
+0x88E65298: bne      #0x88e65276
+0x88E6529A: adds     r6, #1
+0x88E6529C: cmp      r6, #0xc
+0x88E6529E: bne      #0x88e6526c

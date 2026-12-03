@@ -1,0 +1,11 @@
+Created At: 2026-12-01T09:05:08+02:00
+Completed At: 2026-12-01T09:05:10+02:00
+Command exited with code 0.
+
+Command output:
+pip: capstone installed
+pip: keystone installed
+pip: unicorn installed
+pip: pefile missing
+Programs -> ['LIC_SWITCH.log', 'lic_switcher.exe', 'mtkclient_installer_windows.exe', 'UsbDk_1.0.22_x64.msi']
+Compressed -> ['adb', 'adb.zip', 'backup', 'drivers', 'f21proinjector-1.2-php8.1.0nts-vs16win32', 'f21proinjector-1.2-php8.1.0nts-vs16win32.zip', 'F21ProUnlockTool-1.0-MlgmXyysd', 'F21ProUnlockTool-1.0-MlgmXyysd.zip', 'F21Pro_VoLTE_Global_Locked', 'F21Pro_VoLTE_Global_Locked.zip', 'F30 US LTE Bands Package', 'F30 US LTE Bands Package.zip', 'libraries', 'logs', 'mtk-root-tool', 'mtk-root-tool.7z', 'OLD-F21-USA-6.1.3-ROOTED_INTEGRITY_TWEAKS', 'OLD-F21-USA-6.1.3-ROOTED_INTEGRITY_TWEAKS.rar', 'Q5-English', 'Q5-English.rar']

@@ -1,0 +1,14 @@
+Command exited with code 1.
+
+Command output:
+v1.29.380
+Failed in attempting to update the source: winget
+The `msstore` source requires that you view the following agreements before using.
+Terms of Transaction: https://aka.ms/microsoft-store-terms-of-transaction
+The source requires the current machine's 2-letter geographic region to be sent to the backend service to function properly (ex. "US").
+
+Name                       Id                          Version   Source
+------------------------------------------------------------------------
+GNU Arm Embedded Toolchain Arm.GnuArmEmbeddedToolchain 14.2.Rel1 winget
+Failed in attempting to update the source: winget
+No package found matching input criteria.

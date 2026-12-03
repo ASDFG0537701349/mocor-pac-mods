@@ -1,0 +1,11 @@
+Created At: 2026-12-01T10:37:51+02:00
+Completed At: 2026-12-01T10:37:53+02:00
+Command exited with code 0.
+
+Command output:
+norm_zip_path.constprop.0   : stack=352 bytes
+get_pos_path                : stack=312 bytes
+draw_utf8_rect.constprop.0  : stack=348 bytes
+paint_list_rows             : stack=180 bytes
+paint_all                   : stack=128 bytes
+open_epub_and_resume        : stack=184 bytes

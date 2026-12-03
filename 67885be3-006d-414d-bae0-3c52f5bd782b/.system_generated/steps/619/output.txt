@@ -1,0 +1,40 @@
+Created At: 2026-12-01T10:17:35+02:00
+Completed At: 2026-12-01T10:17:37+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x885dc710 (MMIRes module header lookup) ===
+  0x885dc710: push     {r4, lr}
+  0x885dc712: bl       #0x885da7fa
+  0x885dc716: ldr      r1, [pc, #0x184]
+  0x885dc718: ldr      r1, [r1, #8]
+  0x885dc71a: add      r0, r1
+  0x885dc71c: pop      {r4, pc}
+  0x885dc71e: ldr      r0, [r0, #0x1c]
+  0x885dc720: movs     r2, #0x14
+  0x885dc722: add.w    r1, r2, r1, lsl #2
+  0x885dc726: ldr      r0, [r0, r1]
+  0x885dc728: cbz      r0, #0x885dc72e
+  0x885dc72a: movs     r0, #0
+  0x885dc72c: b        #0x885dc346
+  0x885dc72e: movs     r0, #1
+  0x885dc730: b        #0x885dc346
+  0x885dc732: push.w   {r4, r5, r6, r7, r8, lr}
+  0x885dc736: mov      r6, r0
+  0x885dc738: mov      r8, r2
+  0x885dc73a: mvn      r0, #0x4000
+  0x885dc73e: movs     r5, #0
+  0x885dc740: and.w    r7, r0, r1, lsr #16
+  0x885dc744: uxth     r4, r1
+  0x885dc746: cmp      r7, #0x40
+  0x885dc748: blo      #0x885dc758
+  0x885dc74a: ldr      r1, [pc, #0xd4]
+  0x885dc74c: adr      r0, #0x150
+  0x885dc74e: movw     r2, #0x5f6
+  0x885dc752: adds     r1, #0x18
+  0x885dc754: blx      #0x880a1ce4
+  0x885dc758: cbnz     r4, #0x885dc768
+  0x885dc75a: ldr      r1, [pc, #0xc4]
+  0x885dc75c: adr      r0, #0x160
+NV table candidates for item 0x16 = 0x28:
+  ('0x88141774', ['0x1', '0x1', '0x1', '0x1', '0x4', '0x4', '0x4', '0x348', '0xc8', '0x1', '0x4', '0x1', '0x2', '0x1104', '0x2e', '0x1', '0x4', '0x320', '0x9', '0x4', '0x200', '0x1', '0x28', '0x16', '0x1', '0x1'])

@@ -1,0 +1,12 @@
+Created At: 2026-12-01T10:16:22+02:00
+Completed At: 2026-12-01T10:16:24+02:00
+Command exited with code 0.
+
+Command output:
+Ref to 0x817dacf0: ['0x88b513d8', '0x88f53d8c', '0x88f55458']
+Ref to 0x817daaac: ['0x88b50ee4', '0x88b51440']
+Ref to 0x817dace0: ['0x88b50f5c']
+Ref to 0x817daabc: []
+=== 0x885f3380..0x885f3420 ===
+  0x885f3380: lsrs     r3, r3
+  0x885f3382: strh     r6, [r3, #6]

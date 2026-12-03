@@ -1,0 +1,132 @@
+Created At: 2026-12-01T09:00:48+02:00
+Completed At: 2026-12-01T09:00:50+02:00
+Command exited with code 0.
+
+Command output:
+
+Name                                                                                                                   
+----                                                                                                                   
+abby.finereader.pdf.16.0.14.6564-patch                                                                                 
+ABBYY FineReader 12.0.101.264 Professional Edition Portable_@TAD                                                       
+Compressed                                                                                                             
+Documents                                                                                                              
+drive-download-20261020T001510Z-1-001                                                                                  
+drive-download-20261020T003352Z-1-001                                                                                  
+driver_auto_installer_exe_v5.1632.00                                                                                   
+gemini-browser-bridge                                                                                                  
+idm.6.43.10_with_patch                                                                                                 
+m303pro כשר                                                                                                            
+mediatek_driver_auto_installer_v1.1352                                                                                 
+ModemMETA_v10.1952.0.03                                                                                                
+Music                                                                                                                  
+Programs                                                                                                               
+rom2_F21 pro  4-64                                                                                                     
+SP_Flash_Tool_v5.1924_Win                                                                                              
+T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331                                                              
+Telegram Desktop                                                                                                       
+telegram-wordpress-bot                                                                                                 
+Video                                                                                                                  
+דרייברים mtk התקנה ידנית                                                                                               
+דרייברים-mtk-התקנה-ידנית (1)                                                                                           
+פתיחת בוטלואדר במכשיר מדיاتك באמצעות MTKClient - Google Gemini_files                                                   
+1000925056.jpeg                                                                                                        
+1000925065.jpeg                                                                                                        
+16.0.14.7295.rar                                                                                                       
+17533.mp4                                                                                                              
+345_DG-DDF.rar                                                                                                         
+A Bloq installer.exe                                                                                                   
+abby.finereader.pdf.16.0.14.6564-patch (1).rar                                                                         
+abby.finereader.pdf.16.0.14.6564-patch.rar                                                                             
+ABBYY FineReader 12.0.101.264 Professional Edition Portable_@TAD.zip                                                   
+ABBYY FineReader PDF 16.0.14.7295 בעברית.rar                                                                           
+Antigravity-x64 (1).exe                                                                                                
+Antigravity-x64.exe                                                                                                    
+AuroraStore-4.8.4.apk                                                                                                  
+BlueStacks10Installer_10.42.260.1003_native_7966fbd0236be73ec65cb8b2b5bcf43f_MzsxNSwwOzU=_Q2FsbCBvZiBEdXR5wq46IE1vYm...
+com.google.android.webview_74.0.3729.157-372915700_minAPI21(armeabi-v7a)(nodpi)_apkmirror.com.apk                      
+com.topjohnwu.magisk_26.0-26000_minAPI23(x86_64,arm64-v8a,armeabi-v7a,x86)(nodpi)_apkmirror.com.apk                    
+drive-download-20261020T001510Z-1-001.zip                                                                              
+drive-download-20261020T002145Z-1-001.zip                                                                              
+drive-download-20261020T003352Z-1-001.zip                                                                              
+driver_auto_installer_exe_v5.1632.00.zip                                                                               
+ES_סייר_קבצים_V3_4.2.0.3.4[1].apk                                                                                      
+EtrogCrtNew.exe                                                                                                        
+f9e377b6-42d9-4ee1-a6f9-8cc6b6526518.jpg                                                                               
+file-manager-_3.6.3.apk                                                                                                
+FileConverter-1.2.3-x64-setup.msi                                                                                      
+Files by Google.apk                                                                                                    
+gemini-browser-bridge.zip                                                                                              
+GLP_installer_900223150_market.exe                                                                                     
+hageula_breaking_news_tmp.html                                                                                         
+idm.6.43.10_with_patch.rar                                                                                             
+igros 43.apk                                                                                                           
+Image_20260829_232427_926.jpeg                                                                                         
+in.krosbits.musicolet_6.14.1_build540-54000_1arch_2dpi_18lang_33d5496b2668aee21493a67e63d11f09_apkmirror.com.apkm      
+m303pro כשר.rar                                                                                                        
+mark.via.gp_4.0.9-20201129_minAPI9(nodpi)_apkmirror.com.apk                                                            
+mediatek_driver_auto_installer_v1.1352.zip                                                                             
+ModemMETA_v10.1952.0.03.zip                                                                                            
+moon-reader-pro-8.3-com.flyersoft.moonreaderp.apK                                                                      
+mt-מתורגם.apk                                                                                                          
+network-blocker-2.0.zip                                                                                                
+org.videolan.vlc_13070108.apk                                                                                          
+python-manager-26.3.msix                                                                                               
+rom2_F21 pro  4-64.7z                                                                                                  
+scatter-preloader-for-64g.rar                                                                                          
+Setup_GeminiControl.exe                                                                                                
+SKAZI.Bundle.pkg                                                                                                       
+SKAZI.Bundle.Setup.exe                                                                                                 
+SmartGallery.apk                                                                                                       
+soundcore_signed.apk                                                                                                   
+SP_Flash_Tool_v5.1924_Win.rar                                                                                          
+Switch-0.8.13-release.apk                                                                                              
+Switch-0.8.9-release.apk                                                                                               
+Switch-Installer (1).cmd                                                                                               
+Switch-Installer.cmd                                                                                                   
+T04_50_2_16_4inch_M404_ST7701S_sh1282G003_MECHEN_20260331.zip                                                          
+td-setup-win-x64-7.4.6.exe                                                                                             
+TEST_6_public_vaada_plus_holybooks_final.pac                                                                           
+tsetup-x64.7.0.9 (1).exe                                                                                               
+tsetup-x64.7.0.9.exe                                                                                                   
+unnamed.jpg                                                                                                            
+v3.14.1-arm64-v8a-standalone.apk                                                                                       
+v3.14.1-universal-standalone.apk                                                                                       
+v3.14.1-x86-standalone.apk                                                                                             
+vc_redist.x64.exe                                                                                                      
+vector-v2.2-3080-release.zi                                                                                            
+VidBlocker.apk                                                                                                         
+vlc-3-5-4.ap.ap                                                                                                        
+Xerox_WorkCentre_3025_Windows_Print_Drivers_Utilities_V1.10.exe                                                        
+Y17B_C1_UWL-inst-L1.exe                                                                                                
+______מיכאל בז'מין ביקור שלישי של ישראל פרקש.pdf                                                                       
+____מיכאל בז'מין ביקור שני של ישראל פרקש.pdf                                                                           
+___שאלון-רפואי_צו-ראשון-סופי-1122025 (1).pdf                                                                           
+___שאלון-רפואי_צו-ראשון-סופי-1122025.pdf                                                                               
+__מיכאל בז'מין ביקור ראשון של ישראל פרקש.pdf                                                                           
+אגרות+קודש+של+הרבי+מליובאוויטש_1.0.8_APKPure.apk                                                                       
+דרייברים-mtk-התקנה-ידנית (1).zip                                                                                       
+דרייברים-mtk-התקנה-ידנית.zip                                                                                           
+הורדה.pdf                                                                                                              
+חלק א'.pdf                                                                                                             
+יחי.mp4                                                                                                                
+יחי.pdf                                                                                                                
+כרטיס טיסה לרבי שליטא מלך המשיח - מייל.pdf                                                                             
+כרטיס טיסה לרבי שליטא מלך המשיח.pdf                                                                                    
+לה_ק - א.pdf                                                                                                           
+מכתב מהישיבה על ישראל פרקש.pdf                                                                                         
+מלאה_92.pac                                                                                                            
+מנהל-קבצים-פלוס-_sign.apk.zip                                                                                          
+ניפוק לבית מרקחת כללית - ישראל פרקש.pdf                                                                                
+סייר קבצים.apk                                                                                                         
+סייר-קבצים-es-pro.zip                                                                                                  
+סייר-קבצים-file-manager-v3.6.5.zip                                                                                     
+ספרי_קודש_כל_הספרים.sfk                                                                                                
+פארשטיי (1).apk                                                                                                        
+פארשטיי.apk                                                                                                            
+פסחים א.pdf                                                                                                            
+פתיחת בוטלואדר במכשיר מדיاتك באמצעות MTKClient - Google Gemini.html                                                    
+שאלון רפואי לצבא.jpeg                                                                                                  
+שאלון רפואי לצבא.pdf                                                                                                   
+שאלון רפואי לצבא.png                                                                                                   
+
+

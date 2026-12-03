@@ -1,0 +1,81 @@
+Created At: 2026-12-01T09:16:56+02:00
+Completed At: 2026-12-01T09:16:58+02:00
+Command exited with code 0.
+
+Command output:
+0x88f0e68c: ['0x0', '0x0', '0x0', '0x0']
+
+=== 0x88e6b1c0..0x88e6b290 (HolyBooks_WinProc) ===
+  0x88e6b1c0: sub.w    r3, r5, #0xf000
+  0x88e6b1c4: subs     r3, #0x24
+  0x88e6b1c6: cmp      r3, #1
+  0x88e6b1c8: bhi      #0x88e6b1da
+  0x88e6b1ca: bl       #0x88e9c68c
+  0x88e6b1ce: movw     r0, #0xf025
+  0x88e6b1d2: subs     r1, r5, r0
+  0x88e6b1d4: rsbs     r0, r1, #0
+  0x88e6b1d6: adcs     r0, r1
+  0x88e6b1d8: b        #0x88e6b0c6
+  0x88e6b1da: movw     r3, #0xf022
+  0x88e6b1de: cmp      r5, r3
+  0x88e6b1e0: bne      #0x88e6b25c
+  0x88e6b1e2: add.w    r5, r4, #0x4000
+  0x88e6b1e6: bl       #0x88e9eba0
+  0x88e6b1ea: mov      r0, r4
+  0x88e6b1ec: bl       #0x88e9ad3c
+  0x88e6b1f0: mov      r0, r4
+  0x88e6b1f2: bl       #0x88e9cb0c
+  0x88e6b1f6: mov      r0, r4
+  0x88e6b1f8: bl       #0x88e9c3a0
+  0x88e6b1fc: mov      r0, r4
+  0x88e6b1fe: bl       #0x88e9fe78
+  0x88e6b202: mov      r0, r4
+  0x88e6b204: bl       #0x88e9c094
+  0x88e6b208: mov      r0, r4
+  0x88e6b20a: bl       #0x88e9ced4
+  0x88e6b20e: mov      r0, r4
+  0x88e6b210: bl       #0x88e9beb4
+  0x88e6b214: mov      r0, r4
+  0x88e6b216: bl       #0x88ebfc74
+  0x88e6b21a: mov      r0, r4
+  0x88e6b21c: bl       #0x88e9bf54
+  0x88e6b220: mov      r0, r4
+  0x88e6b222: bl       #0x88e9c130
+  0x88e6b226: ldr.w    r0, [r5, #0x7d8]
+  0x88e6b22a: cbz      r0, #0x88e6b236
+  0x88e6b22c: bl       #0x88e9b99c
+  0x88e6b230: movs     r3, #0
+  0x88e6b232: str.w    r3, [r5, #0x7d8]
+  0x88e6b236: ldr      r5, [pc, #0x1a0]
+  0x88e6b238: mov      r0, r4
+  0x88e6b23a: bl       #0x88e9ff68
+  0x88e6b23e: ldr      r0, [r4, #0x20]
+  0x88e6b240: cbz      r0, #0x88e6b24e
+  0x88e6b242: ldr      r1, [pc, #0x198]
+  0x88e6b244: movw     r2, #0x303
+  0x88e6b248: blx      r5
+  0x88e6b24a: movs     r3, #0
+  0x88e6b24c: str      r3, [r4, #0x20]
+  0x88e6b24e: ldr      r1, [pc, #0x18c]
+  0x88e6b250: movw     r2, #0x31b
+  0x88e6b254: mov      r0, r4
+  0x88e6b256: blx      r5
+  0x88e6b258: movs     r0, #1
+  0x88e6b25a: b        #0x88e6b0c6
+  0x88e6b25c: cmp.w    r7, #0xfa00
+  0x88e6b260: beq      #0x88e6b2c2
+  0x88e6b262: cmp.w    r7, #0xfe00
+  0x88e6b266: bne.w    #0x88e6c1aa
+  0x88e6b26a: subs     r3, r6, #1
+  0x88e6b26c: cmp      r3, #3
+  0x88e6b26e: bhi      #0x88e6b258
+  0x88e6b270: ldr      r3, [r0, #4]
+  0x88e6b272: cmp      r3, #5
+  0x88e6b274: bls.w    #0x88e6bb76
+  0x88e6b278: cmp      r3, #6
+  0x88e6b27a: bne.w    #0x88e6ba92
+  0x88e6b27e: add.w    r3, r0, #0x4000
+  0x88e6b282: ldr.w    r5, [r3, #0x7ac]
+  0x88e6b286: ldr.w    r3, [r5, #0x748]
+  0x88e6b28a: cmp      r3, #0
+  0x88e6b28c: bne      #0x88e6b35a

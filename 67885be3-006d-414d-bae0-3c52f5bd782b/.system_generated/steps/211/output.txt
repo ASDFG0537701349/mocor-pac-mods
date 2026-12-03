@@ -1,0 +1,53 @@
+Created At: 2026-12-01T09:18:31+02:00
+Completed At: 2026-12-01T09:18:33+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x885d4e1c ===
+  0x885d4e1c: push     {r4, lr}
+  0x885d4e1e: mov      r4, r0
+  0x885d4e20: ldr      r0, [pc, #0x374]
+  0x885d4e22: movs     r1, #0
+  0x885d4e24: adds     r0, #0xc
+  0x885d4e26: bl       #0x885d3d54
+  0x885d4e2a: adr      r0, #0x370
+  0x885d4e2c: mov      r1, r4
+=== 0x885d4e4e ===
+  0x885d4e4e: push.w   {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+  0x885d4e52: mov      r4, r0
+  0x885d4e54: ldr      r0, [pc, #0x340]
+  0x885d4e56: mov      r5, r3
+  0x885d4e58: mov      r6, r2
+  0x885d4e5a: ldr      r7, [sp, #0x28]
+  0x885d4e5c: adds     r0, #0x22
+  0x885d4e5e: mov      r8, r1
+  0x885d4e60: movs     r1, #0
+=== 0x885d4ea6 ===
+  0x885d4ea6: push.w   {r0, r1, r2, r3, r4, r5, r6, r7, r8, lr}
+  0x885d4eaa: mov      r4, r0
+  0x885d4eac: ldr      r0, [pc, #0x2e8]
+  0x885d4eae: mov      r5, r3
+  0x885d4eb0: mov      r6, r2
+  0x885d4eb2: ldr      r7, [sp, #0x28]
+  0x885d4eb4: adds     r0, #0x37
+  0x885d4eb6: mov      r8, r1
+  0x885d4eb8: movs     r1, #0
+=== 0x885d4f3a ===
+  0x885d4f3a: push.w   {r2, r3, r4, r5, r6, r7, r8, lr}
+  0x885d4f3e: mov      r7, r0
+  0x885d4f40: ldr      r0, [pc, #0x254]
+  0x885d4f42: movs     r1, #0
+  0x885d4f44: mov      r5, r2
+  0x885d4f46: ldr      r6, [sp, #0x20]
+  0x885d4f48: adds     r0, #0x63
+  0x885d4f4a: mov      r4, r3
+=== 0x885d5006 ===
+  0x885d5006: push     {r4, r5, r6, lr}
+  0x885d5008: mov      r5, r0
+  0x885d500a: ldr      r0, [pc, #0x18c]
+  0x885d500c: mov      r4, r1
+  0x885d500e: movs     r1, #0
+  0x885d5010: adds     r0, #0xb1
+  0x885d5012: bl       #0x885d3d54
+  0x885d5016: adr      r0, #0x184
+  0x885d5018: mov      r1, r5

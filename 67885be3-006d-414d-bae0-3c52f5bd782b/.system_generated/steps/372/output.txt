@@ -1,0 +1,55 @@
+Created At: 2026-12-01T09:47:20+02:00
+Completed At: 2026-12-01T09:47:22+02:00
+Command exited with code 0.
+
+Command output:
+English strings around 0x1451b8 (Tools = index 0xDE2?):
+  delta=-12 (if DE2, idx=0x0dd6): p=0x1b8950 bytes=61706572 b''
+  delta=-11 (if DE2, idx=0x0dd7): p=0x1b8958 bytes=53657474 b'ings'
+  delta=-10 (if DE2, idx=0x0dd8): p=0x1b8964 bytes=53657420 b'succeeded'
+  delta= -9 (if DE2, idx=0x0dd9): p=0x1b896c bytes=65656465 b'd'
+  delta= -8 (if DE2, idx=0x0dda): p=0x1b8984 bytes=436f7079 b''
+  delta= -7 (if DE2, idx=0x0ddb): p=0x1b0af4 bytes=c0542e00 b'\xdcA.'
+  delta= -6 (if DE2, idx=0x0ddc): p=0x1b898c bytes=556e7375 b'pported format'
+  delta= -5 (if DE2, idx=0x0ddd): p=0x1b8994 bytes=74656420 b'format'
+  delta= -4 (if DE2, idx=0x0dde): p=0x1b0ac8 bytes=48532e00 b'xS.'
+  delta= -3 (if DE2, idx=0x0ddf): p=0x1b73cc bytes=00000000 b''
+  delta= -2 (if DE2, idx=0x0de0): p=0x1b899c bytes=61740000 b'Format'
+  delta= -1 (if DE2, idx=0x0de1): p=0x1b630c bytes=65000000 b'U Disk is in use'
+  delta= +0 (if DE2, idx=0x0de2): p=0x1b89a4 bytes=61740000 b'Tools'
+  delta= +1 (if DE2, idx=0x0de3): p=0x1b89cc bytes=4c6f6361 b'tion'
+  delta= +2 (if DE2, idx=0x0de4): p=0x1b8888 bytes=4e4f2053 b'IM'
+  delta= +3 (if DE2, idx=0x0de5): p=0x1b8884 bytes=00000000 b'NO SIM'
+  delta= +4 (if DE2, idx=0x0de6): p=0x1b8a04 bytes=67656e63 b'y call'
+  delta= +5 (if DE2, idx=0x0de7): p=0x1b8a14 bytes=7264696e b'g started'
+  delta= +6 (if DE2, idx=0x0de8): p=0x1b8a2c bytes=4d656d6f b'ry full'
+  delta= +7 (if DE2, idx=0x0de9): p=0x1b8a40 bytes=6f6e7300 b'Ringtone1'
+  delta= +8 (if DE2, idx=0x0dea): p=0x1b8a50 bytes=52696e67 b'tone2'
+  delta= +9 (if DE2, idx=0x0deb): p=0x1b8a60 bytes=61742061 b'll'
+  delta=+10 (if DE2, idx=0x0dec): p=0x1b8a6c bytes=696f7573 b''
+  delta=+11 (if DE2, idx=0x0ded): p=0x1b8a9c bytes=00000000 b'Name is empty'
+  delta=+12 (if DE2, idx=0x0dee): p=0x1b8acc bytes=4c696e65 b' lock'
+  delta=+13 (if DE2, idx=0x0def): p=0x1b8b04 bytes=6e650000 b'FM raido is background running, please e'
+  delta=+14 (if DE2, idx=0x0df0): p=0x1b8b44 bytes=4e6f7420 b'enough space, save failed!'
+  delta=+15 (if DE2, idx=0x0df1): p=0x1b7dcc bytes=00000000 b'Filename existed'
+Ref to 0x88e64c39 at 0x88D9CC44
+Ref to 0x88e65241 at 0x88D9CC40
+Ref to 0x88e65dc5 at 0x88D9CBF4
+
+=== Check literal pool of 0x88E650C6 (around 0x88E65330) ===
+0x88E65320: 0xf810f7ff
+0x88E65324: 0xf895e516
+0x88E65328: 0xfb072036
+0x88E6532C: 0xe7ec8202
+0x88E65330: 0x88e64000
+0x88E65334: 0x88e665b0
+0x88E65338: 0x3001f89b
+0x88E6533C: 0xd15a2b00
+0x88E65340: 0x3002f89b
+0x88E65344: 0xd1712b00
+0x88E65348: 0xe9cd2300
+0x88E6534C: 0xf89b33a0
+0x88E65350: 0xb9233001
+0x88E65354: 0x3002f89b
+0x88E65358: 0xf43f2b00
+0x88E6535C: 0x486dad07

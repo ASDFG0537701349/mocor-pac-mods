@@ -1,0 +1,9 @@
+Created At: 2026-12-01T10:07:51+02:00
+Completed At: 2026-12-01T10:07:53+02:00
+Command exited with code 1.
+
+Command output:
+NV module count table at 0x817daa2c
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+struct.error: offset -109204948 out of range for 16773120-byte buffer

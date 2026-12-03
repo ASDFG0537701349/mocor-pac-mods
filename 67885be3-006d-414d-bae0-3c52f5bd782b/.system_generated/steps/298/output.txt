@@ -1,0 +1,30 @@
+Created At: 2026-12-01T09:37:04+02:00
+Completed At: 2026-12-01T09:37:11+02:00
+Command exited with code 0.
+
+Command output:
+
+FullName                                                    
+--------                                                    
+C:\Users\משתמש\.gemini\antigravity                          
+C:\Users\משתמש\.gemini\config                               
+C:\Users\משתמש\.gemini\antigravity\annotations              
+C:\Users\משתמש\.gemini\antigravity\bin                      
+C:\Users\משתמש\.gemini\antigravity\brain                    
+C:\Users\משתמש\.gemini\antigravity\builtin                  
+C:\Users\משתמש\.gemini\antigravity\cache                    
+C:\Users\משתמש\.gemini\antigravity\chapter_titles           
+C:\Users\משתמש\.gemini\antigravity\conversations            
+C:\Users\משתמש\.gemini\antigravity\crashes                  
+C:\Users\משתמש\.gemini\antigravity\daemon                   
+C:\Users\משתמש\.gemini\antigravity\lib                      
+C:\Users\משתמש\.gemini\antigravity\plugin_data              
+C:\Users\משתמש\.gemini\antigravity\presence                 
+C:\Users\משתמש\.gemini\antigravity\scratch                  
+C:\Users\משתמש\.gemini\antigravity\sidecar_data             
+C:\Users\משתמש\.gemini\antigravity\agyhub_summaries_proto.pb
+C:\Users\משתמש\.gemini\antigravity\antigravity_state.pbtxt  
+C:\Users\משתמש\.gemini\antigravity\conversation_summaries.db
+C:\Users\משתמש\.gemini\antigravity\installation_id          
+
+

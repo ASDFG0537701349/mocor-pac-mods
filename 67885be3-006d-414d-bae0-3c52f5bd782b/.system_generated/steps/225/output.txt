@@ -1,0 +1,76 @@
+Created At: 2026-12-01T09:19:47+02:00
+Completed At: 2026-12-01T09:19:49+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x880b4fb0..0x880b5060 ===
+  0x880b4fb0: ldr      r0, [sp, #0x20]
+  0x880b4fb2: subs     r0, r0, r1
+  0x880b4fb4: b        #0x880b506e
+  0x880b4fb6: subs     r0, r3, r1
+  0x880b4fb8: b        #0x880b5078
+  0x880b4fba: subs     r0, r5, r4
+  0x880b4fbc: mov.w    r5, #0
+  0x880b4fc0: adds     r0, r0, #1
+  0x880b4fc2: mov      r4, r5
+  0x880b4fc4: uxth.w   sl, r0
+  0x880b4fc8: ldr.w    r0, [r8]
+  0x880b4fcc: ldrh.w   r8, [r8, #4]
+  0x880b4fd0: movs.w   fp, r0
+  0x880b4fd4: ldr      r0, [sp, #0x50]
+  0x880b4fd6: strh.w   r5, [sp, #0x10]
+  0x880b4fda: str      r0, [sp, #0x14]
+  0x880b4fdc: strh.w   r5, [sp, #0x24]
+  0x880b4fe0: beq      #0x880b5026
+  0x880b4fe2: cmp.w    sl, #0
+  0x880b4fe6: beq      #0x880b5026
+  0x880b4fe8: ldr      r0, [sp, #0x14]
+  0x880b4fea: and      r0, r0, #8
+  0x880b4fee: str      r0, [sp, #0x28]
+  0x880b4ff0: cmp      r4, r8
+  0x880b4ff2: bhs      #0x880b5028
+  0x880b4ff4: ldr      r0, [sp, #0x28]
+  0x880b4ff6: add      r2, sp, #0x24
+  0x880b4ff8: add      r3, sp, #0x10
+  0x880b4ffa: add.w    r1, fp, r4, lsl #1
+  0x880b4ffe: strd     r2, r0, [sp, #8]
+  0x880b5002: sub.w    r0, r8, r4
+  0x880b5006: uxth     r2, r0
+  0x880b5008: mov      r0, r7
+  0x880b500a: strd     sl, r3, [sp]
+  0x880b500e: ldr      r3, [sp, #0x14]
+  0x880b5010: bl       #0x880b7202
+  0x880b5014: cbz      r0, #0x880b5028
+  0x880b5016: ldrh.w   r0, [sp, #0x10]
+  0x880b501a: cbz      r0, #0x880b5026
+  0x880b501c: adds     r5, r5, #1
+  0x880b501e: add      r0, r4
+  0x880b5020: uxth     r4, r0
+  0x880b5022: uxth     r5, r5
+  0x880b5024: b        #0x880b4ff0
+  0x880b5026: movs     r5, #0
+  0x880b5028: ldrsh.w  r0, [r7, #0x18]
+  0x880b502c: ldr      r1, [sp, #0x54]
+  0x880b502e: adds     r2, r0, r1
+  0x880b5030: lsls     r1, r2, #0x10
+  0x880b5032: lsrs     r1, r1, #0x10
+  0x880b5034: beq      #0x880b5044
+  0x880b5036: ldr      r3, [sp, #0x1c]
+  0x880b5038: sxth     r1, r1
+  0x880b503a: add      r3, r0
+  0x880b503c: sdiv     r1, r3, r1
+  0x880b5040: uxth.w   sb, r1
+  0x880b5044: cmp      r5, sb
+  0x880b5046: mov      r1, sb
+  0x880b5048: bls      #0x880b504c
+  0x880b504a: mov      r5, r1
+  0x880b504c: ldr      r1, [sp, #0x1c]
+  0x880b504e: muls     r2, r5, r2
+  0x880b5050: subs     r0, r2, r0
+  0x880b5052: sxth     r0, r0
+  0x880b5054: cmp      r1, r0
+  0x880b5056: ble      #0x880b4f8a
+  0x880b5058: ldr      r1, [r7, #8]
+  0x880b505a: subs     r1, r1, #4
+  0x880b505c: cmp      r1, #5
+  0x880b505e: bhs      #0x880b4f8a

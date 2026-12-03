@@ -1,0 +1,6 @@
+Command exited with code 0.
+
+Command output:
+Compiled epub_reader.bin: 18124 bytes, EpubMenuHook=0x88ec0101, EpubLabelHook=0x88ec0121
+Wrote c:\Users\משתמש\Downloads\TEST_6_holybooks_plus_epub.pac (52,577,042 bytes)
+Verified PAC CRCs: CRC1=0xac00, CRC2=0x26b7

@@ -1,0 +1,26 @@
+Command exited with code 0.
+
+Command output:
+=== HolyBooks backlight/keep-awake calls ===
+0x88B4A60C: BL=['0x880c4de2', '0x88337ad2', '0x885ae7d6', '0x885aea4e', '0x885b6db2'] (total 11), LIT=['0x88d59290', '0x88d8336c', '0x88d8ba18', '0x88d968f4', '0x88e3abe8']
+0x88B4A610: BL=['0x880c4dda', '0x880c4df4', '0x88337ac0', '0x88337aca', '0x885ae7ce'] (total 19), LIT=['0x88d5928c', '0x88d83368', '0x88d8ba14', '0x88d968f0', '0x88e3abe4']
+0x88B4A614: BL=['0x880c4dea', '0x88337ab6', '0x885ae7de', '0x885aea56', '0x885b6dba'] (total 9), LIT=[]
+0x88B4A624: BL=['0x8837f21e'] (total 1), LIT=[]
+0x88B6C1CC: BL=['0x88b0fcba'] (total 1), LIT=[]
+0x88B6C1E2: BL=[] (total 0), LIT=[]
+
+Caller of 0x88b4a610 at 0x880c4dda:
+  0x880C4DCA: bl       #0x880c5150
+  0x880C4DCE: mov      r0, sl
+  0x880C4DD0: bl       #0x88b4a670
+  0x880C4DD4: movs     r2, #1
+  0x880C4DD6: mov      r0, sl
+  0x880C4DD8: movs     r1, #8
+  0x880C4DDA: bl       #0x88b4a610
+  0x880C4DDE: movs     r1, #1
+  0x880C4DE0: mov      r0, sl
+
+WIN_ID table stride: INPUTSC=0xc2153a, SIG=0xc2156c (+50), VP=0xc2159e (+50)
+First entry near 0xc1fe60: b'MMICC_STATUS_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+Index of MMISMS_INPUT_SIGNATURE_WIN_ID = 118 (0x76)
+MMIRes ptr to חתימה (0x26e6e0) at 0x185b48

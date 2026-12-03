@@ -1,0 +1,45 @@
+Created At: 2026-12-01T09:01:29+02:00
+Completed At: 2026-12-01T09:01:31+02:00
+Command exited with code 0.
+
+Command output:
+=== TEST_6_public_vaada_plus_holybooks_final.pac
+  FDL             fdl1.bin                                      size=257 offset=71784
+  FDL2            fdl2.bin                                      size=257 offset=94664
+  NV              ums9117_240X320BAR_48MB_CAT1_rel_nvitem.bin   size=1 offset=161032
+  BOOT0           boot0.bin                                     size=1 offset=878664
+  BOOT1           boot1.bin                                     size=1 offset=908648
+  UserImg         EXEC_USER_IMAGE.bin                           size=1 offset=966872
+  MMIRes          mmi_res_240X320.bin                           size=1 offset=17739992
+  GSMDSPCODE      NEMOL_CAT1_EVS_DM_DSP.bin                     size=1 offset=33231304
+  LTEDSPCODE      T117_CAT1_LTEA_DSP.bin                        size=1 offset=35885512
+  OmadmFota                                                     size=1 offset=0
+  Preload                                                       size=1 offset=0
+  RomDisk                                                       size=1 offset=0
+  KernelImg       EXEC_KERNEL_IMAGE.bin                         size=1 offset=39031240
+  CM4CODE         PM_nemol_cm4.bin                              size=1 offset=51634536
+  WIFICODE                                                      size=1 offset=0
+  CM4CODE_AB      PM_nemol_cm4_AB.bin                           size=1 offset=52097432
+  DeltaNV         ums9117_240X320BAR_48MB_CAT1_rel_deltanv.bin  size=1 offset=52560900
+  APN                                                           size=1 offset=0
+                  UMS9117.xml                                   size=2 offset=52560956
+=== מלאה_92.pac
+  FDL             fdl1.bin                                      size=257 offset=71784
+  FDL2            fdl2.bin                                      size=257 offset=94664
+  NV              ums9117_240X320BAR_48MB_CAT1_rel_nvitem.bin   size=1 offset=161032
+  BOOT0           boot0.bin                                     size=1 offset=878664
+  BOOT1           boot1.bin                                     size=1 offset=908648
+  UserImg         EXEC_USER_IMAGE.bin                           size=1 offset=966872
+  MMIRes          mmi_res_240X320.bin                           size=1 offset=17739992
+  GSMDSPCODE      NEMOL_CAT1_EVS_DM_DSP.bin                     size=1 offset=32824870
+  LTEDSPCODE      T117_CAT1_LTEA_DSP.bin                        size=1 offset=35479078
+  OmadmFota                                                     size=1 offset=0
+  Preload                                                       size=1 offset=0
+  RomDisk                                                       size=1 offset=0
+  KernelImg       EXEC_KERNEL_IMAGE.bin                         size=1 offset=38624806
+  CM4CODE         PM_nemol_cm4.bin                              size=1 offset=51228102
+  WIFICODE                                                      size=1 offset=0
+  CM4CODE_AB      PM_nemol_cm4_AB.bin                           size=1 offset=51690998
+  DeltaNV         ums9117_240X320BAR_48MB_CAT1_rel_deltanv.bin  size=1 offset=52154190
+  APN                                                           size=1 offset=0
+                  UMS9117.xml                                   size=2 offset=52154246

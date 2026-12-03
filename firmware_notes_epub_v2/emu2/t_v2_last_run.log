@@ -1,0 +1,102 @@
+HOME: ['קורא EPUB', 'פתח ספר מהזיכרון...', 'הגדרות תצוגה', 'עזרה ומקשים', 'יציאה', 'בחר', 'יציאה']
+PASS 1 app opens without crash (fresh, no settings)
+BROWSER drives: ['טוען...', 'בחר זיכרון', 'E:', 'כרטיס זיכרון', 'D:', 'זיכרון הטלפון', 'פתח', '#:הכל', 'חזור']
+PASS 1 file browser opens (storage list)
+BROWSER E: ['טוען...', 'E:\\', '.. תיקייה קודמת', 'תיקייה', 'Bad', 'תיקייה', 'Books', 'תיקייה', 'Music', 'פתח', '#:הכל', 'חזור']
+PASS 1b E: root listed (folders first, epub filter)
+BROWSER Books: ['טוען...', 'E:\\Books\\', '.. תיקייה קודמת', 'תיקייה', 'English', 'תיקייה', 'עברית', 'EPUB 44KB', 'Big.epub', 'פתח', '#:הכל', 'חזור']
+PASS 2 navigate into folder
+PASS 2b nested Hebrew-named folder
+PASS 3 back to previous folder (RSK)
+PASS 3b back via '..' row
+READER HE: ['טוען...', 'פרק ראשון', '0%', 'פרק ראשון', 'בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם', 'וְאֵת הָאָרֶץ. וְהָאָרֶץ הָיְתָה תֹהוּ', 'וָבֹהוּ וְחֹשֶׁךְ עַל פְּנֵי תְהוֹם.', 'פסקה 0.', 'בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם', 'וְאֵת הָאָרֶץ. וְהָאָרֶץ הָיְתָה תֹהוּ', 'וָבֹהוּ וְחֹשֶׁךְ עַל פְּנֵי תְהוֹם.', 'פסקה 1.', 'בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם', 'וְאֵת הָאָרֶץ. וְהָאָרֶץ הָיְתָה תֹהוּ', "עמ' 1/5", 'פרק 1/3']
+PASS 4/6 open valid Hebrew EPUB -> reader
+PASS 6b Hebrew paragraphs right-aligned (RTL)
+PASS 6c title from OPF (entity decoded)
+footer: ["עמ' 1/5"]
+PASS page number shown
+PASS 8 scroll down moves text
+PASS 8b scroll up returns
+PASS 8c next page (OK)
+PASS 8d previous page
+PASS 8e key repeat scrolls
+PASS 8f paging crosses into next chapter
+PASS chapter back (1)
+PASS chapter next (3)
+PASS page back across chapter boundary
+PASS font bigger (#) repaginates
+PASS font smaller (*)
+PASS bookmark add (0) toast
+BOOKMARKS: ['סימניות', '15%', 'פרק שני & סיום', 'מחק', 'אישור', 'חזור']
+PASS bookmark list shows entry
+PASS bookmark jump returns to reader
+PASS bookmark delete asks confirmation
+PASS bookmark deleted
+TOC: ['תוכן עניינים', 'פרק ראשון', 'כאן', 'פרק שני', 'פרק שלישי', 'עבור', 'חזור']
+PASS TOC from NCX
+PASS TOC jump to chapter 3
+SETTINGS: ['הגדרות לספר זה', '16px', 'גודל טקסט', 'רגיל', 'ריווח שורות', 'רגילים', 'שוליים', 'אוטומטי', 'יישור', 'נייר', 'רקע וצבעים', '2 שורות', 'צעד גלילה', 'מוצג', 'ניקוד', 'מלאה', 'שורת מצב', 'לא', 'מסך דלוק בקריאה', 'שנה', '< >', 'חזור']
+PASS settings menu
+PASS theme cycles to night
+PASS nikud hidden option
+PASS nikud stripped in text
+PASS night theme applied (text colour)
+PASS go to % jumps
+PASS close: all heap freed
+PASS close: no open files/finds
+allocs 68 frees 68 peak heap 52703
+RESUME: ['טוען...', 'פרק שני', '49%', 'inside.', 'זהו טקסט עברי ארוך לבדיקת', 'גלילה ועימוד במסך קטן של טלפון', 'כשר, עם מילים רבות ושורות', 'רבות. (33) — English words', 'inside.', 'זהו טקסט עברי ארוך לבדיקת', 'גלילה ועימוד במסך קטן של טלפון', 'כשר, עם מילים רבות ושורות', 'רבות. (34) — English words', 'inside.', 'זהו טקסט עברי ארוך לבדיקת', "עמ' 14/34", 'פרק 2/3']
+PASS 9 reopen resumes same book + position
+PASS 9b per-book view restored (night theme)
+PASS 9c bookmarks persisted per book
+PASS RSK from reader -> home with continue/recent
+browser resumes last dir: ['טוען...', 'E:\\Books\\עברית\\', '.. תיקייה קודמת']
+READER EN: ['טוען...', 'Chapter One', '0%', 'Chapter One', 'The quick brown fox jumps', 'over the lazy dog "again"', 'and again, testing word', 'wrapping on a small', 'screen. Paragraph 0.', 'The quick brown fox jumps', 'over the lazy dog "again"', 'and again, testing word', 'wrapping on a small', 'screen. Paragraph 1.', "עמ' 1/14", 'פרק 1/3']
+PASS 7 open English EPUB
+PASS 7b English lines left-aligned (LTR)
+PASS 7c new book uses default view (paper theme, not night)
+PASS EPUB3 nav TOC titles
+PASS chapter with table + image placeholder
+PASS stored (uncompressed) chapter
+BAD dir: ['טוען...', 'E:\\Bad\\', '.. תיקייה קודמת', 'EPUB 3KB', 'bad_cd.epub', 'EPUB 3KB', 'bad_chapter.epub', 'EPUB 0KB', 'empty.epub', 'EPUB 1KB', 'no_content.epub', 'EPUB 1KB', 'no_opf.epub', 'EPUB 5KB', 'random.epub', 'EPUB 2KB', 'truncated.epub', 'פתח', '#:הכל', 'חזור']
+open bad_cd: ['טוען...', 'שגיאה בפתיחת הספר', 'הקובץ פגום או שאינו EPUB ', 'תקין.', 'אישור', 'חזור']
+PASS 5 damaged EPUB 'bad_cd' -> error message, no crash
+PASS 5b back to browser after 'bad_cd'
+open bad_chapter: ['טוען...', 'שגיאה בפתיחת הספר', 'פרק פגום או דחיסה שאינה ', 'נתמכת.', 'אישור', 'חזור']
+PASS 5 damaged EPUB 'bad_chapter' -> error message, no crash
+PASS 5b back to browser after 'bad_chapter'
+open empty: ['טוען...', 'שגיאה בפתיחת הספר', 'הקובץ פגום או שאינו EPUB ', 'תקין.', 'אישור', 'חזור']
+PASS 5 damaged EPUB 'empty' -> error message, no crash
+PASS 5b back to browser after 'empty'
+open no_content: ['טוען...', 'שגיאה בפתיחת הספר', 'לא נמצא תוכן קריא בספר.', 'אישור', 'חזור']
+PASS 5 damaged EPUB 'no_content' -> error message, no crash
+PASS 5b back to browser after 'no_content'
+open random: ['טוען...', 'שגיאה בפתיחת הספר', 'הקובץ פגום או שאינו EPUB ', 'תקין.', 'אישור', 'חזור']
+PASS 5 damaged EPUB 'random' -> error message, no crash
+PASS 5b back to browser after 'random'
+open truncated: ['טוען...', 'שגיאה בפתיחת הספר', 'הקובץ פגום או שאינו EPUB ', 'תקין.', 'אישור', 'חזור']
+PASS 5 damaged EPUB 'truncated' -> error message, no crash
+PASS 5b back to browser after 'truncated'
+open no_opf: ['טוען...', 'no_opf', '100%', 'Fallback chapter works.', "עמ' 1/1", 'פרק 1/1']
+PASS 5 fallback spine (no_opf) opens
+PASS show all files (#)
+PASS unsupported file -> message
+BIG: ['זהו טקסט עברי ארוך לבדיקת', 'גלילה ועימוד במסך קטן של', 'הפרק ארוך מאוד והוצג חלקית']
+PASS very large chapter opens (truncated, toast)
+PASS chapter after huge one
+PASS phone memory D: browsable
+PASS open book from phone memory (starts at beginning)
+PASS switching books keeps each book's own position (Big reopens at chapter 2)
+PASS ...and the other book keeps its own position
+PASS session 2 close: heap freed
+settings files: ['settings_a.dat', 'settings_b.dat']
+PASS power-loss: corrupt newest record -> older valid copy used, no crash
+PASS crash-loop guard: book not auto-opened after failed open
+PASS guard -> home screen
+EN UI: ['EPUB Reader', 'Open book from memory...', 'phone_book', 'recent', 'Big', 'recent', 'no_opf', 'recent', 'English Book', 'recent', 'Display settings', 'Help & keys', 'Exit', 'Select', 'Exit']
+PASS English UI + resume from phone memory
+PASS no SD card -> friendly message
+PASS session 5 heap freed
+max app stack (WinProc entry -> deepest point): 1408
+max app stack at OS calls (session 1): [('s_alloc', 808), ('s_free', 808), ('s_seek', 808), ('s_read', 808), ('s_style', 432), ('s_draw', 432)]
+RESULT 75/75 passed

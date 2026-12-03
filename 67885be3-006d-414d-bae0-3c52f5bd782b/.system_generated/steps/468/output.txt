@@ -1,0 +1,213 @@
+Created At: 2026-12-01T10:00:18+02:00
+Completed At: 2026-12-01T10:00:21+02:00
+Command exited with code 0.
+
+Command output:
+=== Vaada SFS D: hook 0x88E31DB0..0x88E31E30 ===
+0x88E31DB0: push.w   {r4, r5, r6, r7, r8, lr}
+0x88E31DB4: mov      r4, r1
+0x88E31DB6: mov      r5, r2
+0x88E31DB8: mov      r6, r3
+0x88E31DBA: mov      r7, r0
+0x88E31DBC: bl       #0x88e31b40
+0x88E31DC0: cmp      r0, #0
+0x88E31DC2: mov      r3, r6
+0x88E31DC4: mov      r2, r5
+0x88E31DC6: mov      r1, r4
+0x88E31DC8: bge      #0x88e31dd4
+0x88E31DCA: mov      r0, r7
+0x88E31DCC: pop.w    {r4, r5, r6, r7, r8, lr}
+0x88E31DD0: b.w      #0x88e31b2e
+0x88E31DD4: pop.w    {r4, r5, r6, r7, r8, lr}
+0x88E31DD8: b.w      #0x88e31d2c
+0x88E31DDC: push     {r4, r5, r6, lr}
+0x88E31DDE: mov      r5, r1
+0x88E31DE0: sub      sp, #0x30
+0x88E31DE2: mov      r4, r0
+0x88E31DE4: cbz      r0, #0x88e31df8
+0x88E31DE6: ldrh     r3, [r0]
+0x88E31DE8: bic      r3, r3, #0x20
+0x88E31DEC: uxth     r3, r3
+0x88E31DEE: cmp      r3, #0x44
+0x88E31DF0: bne      #0x88e31df8
+0x88E31DF2: ldrh     r3, [r0, #2]
+0x88E31DF4: cmp      r3, #0x3a
+0x88E31DF6: beq      #0x88e31e06
+0x88E31DF8: mov      r1, r5
+0x88E31DFA: mov      r0, r4
+0x88E31DFC: add      sp, #0x30
+0x88E31DFE: pop.w    {r4, r5, r6, lr}
+0x88E31E02: b.w      #0x88e31b36
+0x88E31E06: bl       #0x88e31b40
+0x88E31E0A: subs     r2, r0, #0
+0x88E31E0C: blt      #0x88e31df8
+0x88E31E0E: mov      r0, sp
+0x88E31E10: movs     r1, #0x43
+0x88E31E12: bl       #0x88e31b84
+0x88E31E16: mov      r1, r5
+0x88E31E18: mov      r0, sp
+0x88E31E1A: bl       #0x88e31b36
+0x88E31E1E: mov      r6, r0
+0x88E31E20: mov      r1, r5
+0x88E31E22: mov      r0, r4
+0x88E31E24: bl       #0x88e31b36
+0x88E31E28: cmp      r6, #0
+0x88E31E2A: it       eq
+0x88E31E2C: moveq    r0, r6
+0x88E31E2E: add      sp, #0x30
+Ptr to BackLight assert at 0x885f4678 -> 0x88544570
+
+=== Data around 0x882ecf00..0x882ecf60 (menu or win with 0x40000E58) ===
+0x882ECF00: 0x0D0000C7
+0x882ECF04: 0x0017000B
+0x882ECF08: 0x40000116
+0x882ECF0C: 0x40000001
+0x882ECF10: 0x81709304
+0x882ECF14: 0x81915608
+0x882ECF18: 0x00160013
+0x882ECF1C: 0x88E32021
+0x882ECF20: 0x40000E58
+0x882ECF24: 0x882ECD75
+0x882ECF28: 0xB085B530
+0x882ECF2C: 0x24012021
+0x882ECF30: 0xF2B19004
+0x882ECF34: 0x2801FCAF
+0x882ECF38: 0x2803D011
+0x882ECF3C: 0x2400D002
+0x882ECF40: 0xE6654620
+0x882ECF44: 0xF2C22001
+0x882ECF48: 0x2025FFB4
+0x882ECF4C: 0xFEA5F077
+0x882ECF50: 0x2025B110
+0x882ECF54: 0xFBFBF079
+0x882ECF58: 0xFDCAF7FF
+0x882ECF5C: 0x48F7E7F0
+
+=== Check 0x88C10040..0x88C10180 (MMISMS win_tabs) ===
+  0x88C1004C: 0x0000F030
+  0x88C10050: 0x0000F001
+  0x88C10054: 0x88ADD39F
+  0x88C10058: 0x0000F002
+  0x88C1005C: 0x00120074
+  0x88C10070: 0x0012016B
+  0x88C10084: 0x0000F030
+  0x88C10088: 0x0000F001
+  0x88C1008C: 0x88ADD481
+  0x88C10090: 0x0000F002
+  0x88C10094: 0x00120075
+  0x88C100A8: 0x0012016C
+  0x88C100BC: 0x0000F030
+  0x88C100C0: 0x0000F001
+  0x88C100C4: 0x88ADD543
+  0x88C100C8: 0x0000F002
+  0x88C100CC: 0x00120076
+  0x88C100E0: 0x0012016C
+  0x88C100F4: 0x0000F030
+  0x88C100F8: 0x0000F001
+  0x88C100FC: 0x88ADD603
+  0x88C10100: 0x0000F002
+  0x88C10104: 0x00120078
+  0x88C10118: 0x00120167
+  0x88C1012C: 0x0000F030
+  0x88C10130: 0x0000F001
+  0x88C10134: 0x88ADD6E3
+  0x88C10138: 0x0000F002
+  0x88C1013C: 0x00120079
+  0x88C10150: 0x00120167
+  0x88C10164: 0x0000F030
+  0x88C10168: 0x0000F001
+  0x88C1016C: 0x88ADD749
+  0x88C10170: 0x0000F002
+  0x88C10174: 0x0012007A
+
+=== 0x885d1e32..0x885d1e68 ===
+0x885D1E32: push     {r4, lr}
+0x885D1E34: mov      r4, r1
+0x885D1E36: bl       #0x885d1db6
+0x885D1E3A: cmp      r0, #0
+0x885D1E3C: beq      #0x885d1e6c
+0x885D1E3E: cmp      r4, #0
+0x885D1E40: beq      #0x885d1e6c
+0x885D1E42: ldr.w    r1, [r0, #0xc8]
+0x885D1E46: cmp      r1, #2
+0x885D1E48: ldr.w    r1, [r0, #0x90]
+0x885D1E4C: str      r1, [r4]
+0x885D1E4E: beq      #0x885d1e56
+0x885D1E50: ldrh.w   r0, [r0, #0x94]
+0x885D1E54: b        #0x885d1e6a
+0x885D1E56: ldrh.w   r1, [r0, #0x94]
+0x885D1E5A: ldrh.w   r0, [r0, #0x96]
+0x885D1E5E: subs     r2, r0, #1
+0x885D1E60: cmp      r1, r2
+0x885D1E62: bge      #0x885d1e68
+0x885D1E64: mov      r0, r1
+0x885D1E66: b        #0x885d1e6a
+Found b'SIGNATURE' at 0x88a9c326: b'r_SPSECDATAWRITESIGNATURE\x00+SPC2KPSCOPS\x00\x00\x00\x00+SPBTTEST\x00'
+Found b'SIGNATURE' at 0x88c21579: b'\x00\x00\x00MMISMS_INPUT_SIGNATURE_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+Found b'Sign' at 0x880044f3: b'ePendingRecving SignalCode:0x%x\x00\x00\x13C\x00\x88\xc6\xf8\x04\x90\xfeI F\xb4\xf0\x86\xf8\x00/\xa4'
+Found b'Sign' at 0x88007032: b'p\x00RTSP RTSP_DealSignal RTSP_SIG_RTCP_OVER_RTSP_REQ\x00\x00'
+Found b'Sign' at 0x880e3e7c: b'FILE_Task psig->SignalCode = 0x%x\x00\x00\x00\\\x08M\x81]:\x0e\x88Q_P_APP_'
+Found b'Sign' at 0x880ed4a8: b'_seek:%d!e_ptr->SignalCode:0x%x\x00w\xd2\x0e\x88#STRM StrmFakePl'
+Found b'Sign' at 0x880ed531: b'ePaused  e_ptr->SignalCode:0x%x\x00\x00\x00\x00#STRM StrmPlayFak'
+Found b'Sign' at 0x880ed5b3: b'Pending  e_ptr->SignalCode:0x%x\x00\x00#STRM StrmPlayFakeP'
+Found b'Sign' at 0x880ed61f: b'g\x00\x00\x00\x00i\xd1\x0e\x88e_ptr->SignalCode:0x%x \x00\x0c\xd1p\x81#STRM StrmPlayP'
+Found b'Sign' at 0x880ef968: b'M StrmStreaming SignalCode:0x%x \x00\x00\x00\x00#STRM StrmStream'
+Found b'Sign' at 0x8810b941: b's_trace SCI_SendSignal 0x%x task_id %d\x00\xd0\xdd\xc8\x81tcpip: dn'
+Found b'Sign' at 0x8811d9e2: b'ion error in getSignature\n\x00\x00\x00\x00other\x00\x00\x00email\x00\x00\x00DNS\x00x4'
+Found b'Sign' at 0x8829d7b0: b'_AT == sig_ptr->SignalCode )\x00\x00\x00\x00((0xFFFFFFFF == curP'
+Found b'Sign' at 0x882a440a: b'e allocated for Signalling Packet \n\x00\x00\x00L2CAP_DISCONNE'
+Found b'Sign' at 0x882abb2b: b'HTTPHSM_DispatchSignal hsm_ptr=%x,signal_code=%d \n\x00\x00'
+Found b'Sign' at 0x882abb67: b"HTTPHSM_DispatchSignal input error\n\x00\x00\xd4\xf8\xc0:\xfd\xa0\xf6\xf5\xec\xe8(z\x01')"
+Found b'Sign' at 0x882ac06f: b'\x00\n http DispatchSignal  [%s:%d] request_ptr=%p, this'
+Found b'Sign' at 0x882b153b: b'\x88\n http DispatchSignal  [%s:%d]  request_id: %d \n\x00\x00\x00'
+Found b'Sign' at 0x882b53e3: b'\x88\n http DispatchSignal  [%s:%d] request_id: %d \n\x00\n h'
+Found b'Sign' at 0x882b8038: b'\n http HTTP_DealSignal recv HTTP_SIG_INIT_REQ \n\x00\n ht'
+Found b'Sign' at 0x882b8068: b'\n http HTTP_DealSignal recv HTTP_SIG_CANCEL_REQ \n\x00\x00\x00'
+Found b'Sign' at 0x882b809c: b'\n http HTTP_DealSignal recv HTTP_SIG_CLOSE_REQ \n\x00\x00\x00\x00'
+Found b'Sign' at 0x882b80d0: b'\n http HTTP_DealSignal recv HTTP_SIG_NEED_AUTH_RSP \n'
+Found b'Sign' at 0x882b8108: b'\n http HTTP_DealSignal recv HTTP_SIG_HEADER_RSP \n\x00\x00\x00'
+Found b'Sign' at 0x882b813c: b'\n http HTTP_DealSignal recv HTTP_SIG_SSL_CERT_UNTRUS'
+Found b'Sign' at 0x882b8178: b'\n http HTTP_DealSignal recv HTTP_SIG_TIMEOUT_IND \n\x00\x00'
+Found b'Sign' at 0x882b81b0: b'\n http HTTP_DealSignal recv HTTP_SIG_HANDSHAKE_TIMEO'
+Found b'Sign' at 0x882b81f0: b'\n HTTP HTTP_DealSignal unknown signal\n\x00\x00\n HTTP HTTP_'
+Found b'Sign' at 0x882dbcea: b'VAP] AP_DispatchSignalToAPSrv msg_id=0x%X\x00[MMISRVAP]'
+Found b'Sign' at 0x882dbd1a: b'VAP] AP_DispatchSignalToAPSrv result=%d\x00\x00\x00[MMISRVAP]'
+Found b'Sign' at 0x882dbe2d: b'MMISRVAP] APSendSignalToTask signalType=%d\x00[MMISRVAP'
+Found b'Sign' at 0x882dbe59: b'MMISRVAP] APSendSignalToTask task_id=%d\x00\x00\x00\x00p\xb5\x0eF\x05F\\ \xde'
+Found b'Sign' at 0x883607c5: b'UCCESS==SCI_SendSignal((void *)sig_ptr, scr_thread_i'
+Found b'Sign' at 0x88544d18: b'uency\x00\x00\x00CPID\x00\x00\x00\x00Signal\x00\x00PCI\x00RSRP\x00\x00\x00\x00RSRQ\x00\x00\x00\x00PSC\x00Drop'
+Found b'Sign' at 0x88546a33: b'\x00\n http DispatchSignal  [%s:%d] request_ptr=%p,  req'
+Found b'Sign' at 0x885478ed: b'p_idle [%s:%d], SignalCode: %d\n\x00\x00\x00\x00HTTP HandleHttpCa'
+Found b'Sign' at 0x885484ec: b'\n http HTTP_DealSignal recv HTTP_SIG_RECV_PROGRESS_T'
+Found b'Sign' at 0x88548a55: b'StrmPlay!e_ptr->SignalCode:0x%x\n\x00\x00\x00#STRM StrmGetFram'
+Found b'Sign' at 0x885601f3: b'sk. %d,  at %d, SignalCode=%d\x00\x00\x00\x00s\xe5r\x81P\xe5r\x81Q\xe5r\x81rdabt_m'
+Found b'Sign' at 0x887fbc7a: b'ask_Entry psig->SignalCode = 0x%x\x00/\x01\xe0\x0c[TIME-PB] Star'
+Found b'Sign' at 0x88a9ee30: b'ii.c\x00\x00\x00\x00Digital Signature\x00\x00\x00digitalSignature\x00\x00\x00\x00Non '
+Found b'Sign' at 0x88a9ee43: b'nature\x00\x00\x00digitalSignature\x00\x00\x00\x00Non Repudiation\x00nonRepu'
+Found b'Sign' at 0x88a9eee8: b'\x00\x00\x00\x00Certificate Sign\x00\x00\x00\x00keyCertSign\x00CRL Sign\x00\x00\x00\x00cRLS'
+Found b'Sign' at 0x88a9eef7: b' Sign\x00\x00\x00\x00keyCertSign\x00CRL Sign\x00\x00\x00\x00cRLSign\x00Encipher On'
+Found b'Sign' at 0x88a9ef00: b'keyCertSign\x00CRL Sign\x00\x00\x00\x00cRLSign\x00Encipher Only\x00\x00\x00enci'
+Found b'Sign' at 0x88a9ef0b: b'\x00CRL Sign\x00\x00\x00\x00cRLSign\x00Encipher Only\x00\x00\x00encipherOnly\x00\x00\x00'
+Found b'Sign' at 0x88ad66d5: b'\x00\x12\x00[bt]  EngBTNoSignalTxWinHandleMsg  msgid:MSG_APP_'
+Found b'Sign' at 0x88ad6711: b'\x00\x00@[bt]  EngBTNoSignalTxWinHandleMsg  msgid:MSG_APP_'
+Found b'Sign' at 0x88ba80fa: b'3Del_Task psig->SignalCode = 0x%x\x00\\\x08M\x815\x7f\xba\x88Q_P_APP_MP'
+Found b'Sign' at 0x88bfbe0b: b'ive)\x00%02x%c\x00\x00%8sSignature Algorithm: %s\n\x00        Iss'
+Found b'Sign' at 0x88bfc19f: b'l\x00\x00\x00\x00%16s\x00\x00\x00\x00%4sSignature Algorithm: %s\x00\x00\n        \x00\x00'
+Found b'Sign' at 0x88c1183f: b'\x88f=@\x88\xdeQi\x88EngBTNoSignalBLERxWinHandleMsg\x00EngDebugGprs'
+Found b'Sign' at 0x88c11d20: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00Signal strength\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+Found b'Sign' at 0x88c11e2c: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00Signal\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+Found b'Sign' at 0x88d3bd3b: b'\x00\n http DispatchSignal  [%s:%d] request_ptr=%p,  req'
+Found b'Sign' at 0x88d45510: b'ntication\x00\x00\x00codeSigning\x00Code Signing\x00\x00\x00\x00emailProtect'
+Found b'Sign' at 0x88d4551d: b'odeSigning\x00Code Signing\x00\x00\x00\x00emailProtection\x00E-mail Pr'
+Found b'Sign' at 0x88d45592: b'Individual Code Signing\x00\x00\x00msCodeCom\x00\x00\x00Microsoft Comm'
+Found b'Sign' at 0x88d455c2: b'Commercial Code Signing\x00\x00\x00msCTLSign\x00\x00\x00Microsoft Trus'
+Found b'Sign' at 0x88d455d1: b' Signing\x00\x00\x00msCTLSign\x00\x00\x00Microsoft Trust List Signing\x00'
+Found b'Sign' at 0x88d455ed: b'soft Trust List Signing\x00\x00\x00\x00msSGC\x00\x00\x00Microsoft Server '
+Found b'Sign' at 0x88d45a80: b'CA Issuers\x00\x00OCSPSigning\x00OCSP Signing\x00\x00\x00\x00ISO\x00iso\x00memb'
+Found b'Sign' at 0x88d45a8d: b'CSPSigning\x00OCSP Signing\x00\x00\x00\x00ISO\x00iso\x00member-body\x00ISO M'
+Found b'Sign' at 0x88d45be2: b'-smime-mod-ets-eSignature-88\x00\x00id-smime-mod-ets-eSign'
+Found b'Sign' at 0x88d45c02: b'-smime-mod-ets-eSignature-97\x00\x00id-smime-mod-ets-eSigP'
+Found b'Sign' at 0x88d46771: b's40\x00\x00\x00\x00id-alg-noSignature\x00\x00id-alg-dh-sig-hmac-sha1\x00i'
+Found b'Sign' at 0x88d46c07: b'\x00algorithm\x00\x00\x00rsaSignature\x00\x00\x00\x00X500algorithms\x00\x00directo'
+Found b'Sign' at 0x88d46e5f: b'\x00email\x00\x00\x00Object Signing\x00\x00objsign\x00Unused\x00\x00reserved\x00\x00\x00'
+Found b'Sign' at 0x88d46eaf: b'\x00emailCA\x00Object Signing CA\x00\x00\x00objCA\x00\x00\x00Jan\x00Feb\x00Mar\x00Apr'

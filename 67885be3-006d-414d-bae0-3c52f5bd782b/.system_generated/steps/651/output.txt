@@ -1,0 +1,168 @@
+Created At: 2026-12-01T10:21:25+02:00
+Completed At: 2026-12-01T10:21:27+02:00
+Command exited with code 0.
+
+Command output:
+=== TEST_6 Vaada SMS hooks 0x88e5703c..260 (0x88e5703c..0x88e57260) ===
+  0x88e5703c: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e57040: movs     r0, #0
+  0x88e57042: ldr.w    ip, [pc, #0x20]  ; [0x88e57064] = 0x88e51021
+  0x88e57046: blx      ip
+  0x88e57048: str      r0, [sp, #0x10]
+  0x88e5704a: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e5704e: cmp.w    ip, #0
+  0x88e57052: bne      #0x88e5705e
+  0x88e57054: ldr.w    ip, [pc, #0x10]  ; [0x88e57068] = 0x88e57008
+  0x88e57058: ldr.w    ip, [ip]
+  0x88e5705c: bx       ip
+  0x88e5705e: movs     r0, #0
+  0x88e57060: bx       lr
+  0x88e57062: movs     r0, r0
+  0x88e57064: asrs     r1, r4, #0x20
+  0x88e57066: ldrh     r5, [r4, #6]
+  0x88e57068: strb     r0, [r1]
+  0x88e5706a: ldrh     r5, [r4, #6]
+  0x88e5706c: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e57070: movs     r0, #0
+  0x88e57072: ldr.w    ip, [pc, #0x20]  ; [0x88e57094] = 0x88e51021
+  0x88e57076: blx      ip
+  0x88e57078: str      r0, [sp, #0x10]
+  0x88e5707a: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e5707e: cmp.w    ip, #0
+  0x88e57082: bne      #0x88e5708e
+  0x88e57084: ldr.w    ip, [pc, #0x10]  ; [0x88e57098] = 0x88e5700c
+  0x88e57088: ldr.w    ip, [ip]
+  0x88e5708c: bx       ip
+  0x88e5708e: movs     r0, #0
+  0x88e57090: bx       lr
+  0x88e57092: movs     r0, r0
+  0x88e57094: asrs     r1, r4, #0x20
+  0x88e57096: ldrh     r5, [r4, #6]
+  0x88e57098: strb     r4, [r1]
+  0x88e5709a: ldrh     r5, [r4, #6]
+  0x88e5709c: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e570a0: movs     r0, #0
+  0x88e570a2: ldr.w    ip, [pc, #0x20]  ; [0x88e570c4] = 0x88e51021
+  0x88e570a6: blx      ip
+  0x88e570a8: str      r0, [sp, #0x10]
+  0x88e570aa: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e570ae: cmp.w    ip, #0
+  0x88e570b2: bne      #0x88e570be
+  0x88e570b4: ldr.w    ip, [pc, #0x10]  ; [0x88e570c8] = 0x88e57010
+  0x88e570b8: ldr.w    ip, [ip]
+  0x88e570bc: bx       ip
+  0x88e570be: movs     r0, #0
+  0x88e570c0: bx       lr
+  0x88e570c2: movs     r0, r0
+  0x88e570c4: asrs     r1, r4, #0x20
+  0x88e570c6: ldrh     r5, [r4, #6]
+  0x88e570c8: strb     r0, [r2]
+  0x88e570ca: ldrh     r5, [r4, #6]
+  0x88e570cc: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e570d0: movs     r0, #0
+  0x88e570d2: ldr.w    ip, [pc, #0x20]  ; [0x88e570f4] = 0x88e51021
+  0x88e570d6: blx      ip
+  0x88e570d8: str      r0, [sp, #0x10]
+  0x88e570da: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e570de: cmp.w    ip, #0
+  0x88e570e2: bne      #0x88e570ee
+  0x88e570e4: ldr.w    ip, [pc, #0x10]  ; [0x88e570f8] = 0x88e57014
+  0x88e570e8: ldr.w    ip, [ip]
+  0x88e570ec: bx       ip
+  0x88e570ee: movs     r0, #0
+  0x88e570f0: bx       lr
+  0x88e570f2: movs     r0, r0
+  0x88e570f4: asrs     r1, r4, #0x20
+  0x88e570f6: ldrh     r5, [r4, #6]
+  0x88e570f8: strb     r4, [r2]
+  0x88e570fa: ldrh     r5, [r4, #6]
+  0x88e570fc: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e57100: movs     r0, #0
+  0x88e57102: ldr.w    ip, [pc, #0x20]  ; [0x88e57124] = 0x88e51021
+  0x88e57106: blx      ip
+  0x88e57108: str      r0, [sp, #0x10]
+  0x88e5710a: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e5710e: cmp.w    ip, #0
+  0x88e57112: bne      #0x88e5711e
+  0x88e57114: ldr.w    ip, [pc, #0x10]  ; [0x88e57128] = 0x88e57018
+  0x88e57118: ldr.w    ip, [ip]
+  0x88e5711c: bx       ip
+  0x88e5711e: b.w      #0x88ee7008
+  0x88e57122: movs     r0, r0
+  0x88e57124: asrs     r1, r4, #0x20
+  0x88e57126: ldrh     r5, [r4, #6]
+  0x88e57128: strb     r0, [r3]
+  0x88e5712a: ldrh     r5, [r4, #6]
+  0x88e5712c: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e57130: movs     r0, #0
+  0x88e57132: ldr.w    ip, [pc, #0x20]  ; [0x88e57154] = 0x88e51021
+  0x88e57136: blx      ip
+  0x88e57138: str      r0, [sp, #0x10]
+  0x88e5713a: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e5713e: cmp.w    ip, #0
+  0x88e57142: bne      #0x88e5714e
+  0x88e57144: movs     r0, #0x43
+  0x88e57146: push     {r4, lr}
+  0x88e57148: ldr.w    ip, [pc, #0xc]  ; [0x88e57158] = 0x885b1827
+  0x88e5714c: bx       ip
+  0x88e5714e: movs     r0, #0
+  0x88e57150: bx       lr
+  0x88e57152: movs     r0, r0
+  0x88e57154: asrs     r1, r4, #0x20
+  0x88e57156: ldrh     r5, [r4, #6]
+  0x88e57158: adds     r7, r4, r0
+  0x88e5715a: ldrh     r3, [r3, #2]
+  0x88e5715c: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e57160: movs     r0, #0
+  0x88e57162: ldr.w    ip, [pc, #0x20]  ; [0x88e57184] = 0x88e51021
+  0x88e57166: blx      ip
+  0x88e57168: str      r0, [sp, #0x10]
+  0x88e5716a: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e5716e: cmp.w    ip, #0
+  0x88e57172: bne      #0x88e5717e
+  0x88e57174: push.w   {r4, r5, r6, r7, r8, sb, lr}
+  0x88e57178: ldr.w    ip, [pc, #0xc]  ; [0x88e57188] = 0x880c4751
+  0x88e5717c: bx       ip
+  0x88e5717e: movs     r0, #0
+  0x88e57180: bx       lr
+  0x88e57182: movs     r0, r0
+  0x88e57184: asrs     r1, r4, #0x20
+  0x88e57186: ldrh     r5, [r4, #6]
+  0x88e57188: bx       sl
+  0x88e5718a: ldrh     r4, [r1]
+  0x88e5718c: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e57190: movs     r0, #0
+  0x88e57192: ldr.w    ip, [pc, #0x24]  ; [0x88e571b8] = 0x88e51021
+  0x88e57196: blx      ip
+  0x88e57198: str      r0, [sp, #0x10]
+  0x88e5719a: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e5719e: cmp.w    ip, #0
+  0x88e571a2: beq      #0x88e571b0
+  0x88e571a4: push     {r4, lr}
+  0x88e571a6: ldr      r1, [r0, #0x2c]
+  0x88e571a8: cbz      r1, #0x88e571ac
+  0x88e571aa: blx      r1
+  0x88e571ac: movs     r0, #1
+  0x88e571ae: pop      {r4, pc}
+  0x88e571b0: ldr.w    ip, [pc, #8]  ; [0x88e571bc] = 0x880a469b
+  0x88e571b4: bx       ip
+  0x88e571b6: movs     r0, r0
+  0x88e571b8: asrs     r1, r4, #0x20
+  0x88e571ba: ldrh     r5, [r4, #6]
+  0x88e571bc: mov      fp, r3
+  0x88e571be: ldrh     r2, [r1]
+  0x88e571c0: push.w   {r0, r1, r2, r3, ip, lr}
+  0x88e571c4: movs     r0, #0
+  0x88e571c6: ldr.w    ip, [pc, #0x1c]  ; [0x88e571e4] = 0x88e51021
+  0x88e571ca: blx      ip
+  0x88e571cc: str      r0, [sp, #0x10]
+  0x88e571ce: pop.w    {r0, r1, r2, r3, ip, lr}
+  0x88e571d2: cmp.w    ip, #0
+  0x88e571d6: bne      #0x88e571e2
+  0x88e571d8: push     {r4, r5, lr}
+  0x88e571da: sub      sp, #0x184
+  0x88e571dc: ldr.w    ip, [pc, #8]  ; [0x88e571e8] = 0x8807f7bd
+  0x88e571e0: bx       ip
+  0x88e571e2: bx       lr
+  0x88e571e4: asrs     r1, r4, #0x20
+  0x88e571e6: ldrh     r5, [r4, #6]

@@ -1,0 +1,7 @@
+mcu-max https://github.com/Gissio/mcu-max a6da8c2e3f26007477088e2a4560825780914983
+tetris https://github.com/jserv/tetris e3ba91ff460f647c6e205c6f25f3256bca8f4930
+cursed-breakout https://github.com/carson-shook/cursed-breakout 921f3bbfa219bcc080d682549b41f045600f5a6a
+alien https://github.com/Elbarbons/Alien-Destroyer-a-C-terminal-based-game f0bffc3a678ce1acff86ab450d6c13ab6bda4201
+2048.c https://github.com/mevdschee/2048.c 90343eb209e84fa9687d596f5d5eecfdf7d4df51
+puzzles https://git.tartarus.org/simon/puzzles.git 8291b0109dbc5d67042dea5b280dbb9905466bc1
+sokoworld https://github.com/brettchalupa/sokoworld 05e3a47fa6d310614c3b0c26c96b604b482a2111

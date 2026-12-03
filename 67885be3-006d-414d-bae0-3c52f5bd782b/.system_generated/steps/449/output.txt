@@ -1,0 +1,110 @@
+Created At: 2026-12-01T09:57:33+02:00
+Completed At: 2026-12-01T09:57:35+02:00
+Command exited with code 0.
+
+Command output:
+=== HolyBooks literals 0x88EA0044..0x88EA0058 ===
+0x88EA0044: 0x88EA2C80
+0x88EA0048: 0x880A1D3C
+0x88EA004C: 0x88EBFE40
+0x88EA0050: 0x88364011
+0x88EA0054: 0x880A1D4C
+=== MMK_GetWinAddData 0x883652D8 ===
+0x883652D8: push     {r4, lr}
+0x883652DA: movs     r4, #0
+0x883652DC: bl       #0x883640b6
+0x883652E0: bl       #0x883661aa
+0x883652E4: cbz      r0, #0x883652e8
+0x883652E6: ldr      r4, [r0, #8]
+0x883652E8: mov      r0, r4
+0x883652EA: pop      {r4, pc}
+0x883652EC: push     {r4, r5, r6, lr}
+0x883652EE: ldr      r1, [pc, #0x260]
+0x883652F0: movs     r5, #0
+0x883652F2: adr      r2, #0x258
+0x883652F4: mov      r4, r0
+0x883652F6: mov      r3, r0
+0x883652F8: movs     r0, #0x10
+=== MMK_CloseWin 0x8836674E ===
+0x8836674E: push     {r4, r5, r6, lr}
+0x88366750: movs     r4, #0
+0x88366752: bl       #0x883640b6
+0x88366756: mov      r6, r0
+0x88366758: bl       #0x883640e0
+0x8836675C: bl       #0x88366e06
+0x88366760: movs     r5, r0
+0x88366762: beq      #0x8836677e
+0x88366764: mov      r0, r6
+0x88366766: bl       #0x88364cb0
+0x8836676A: cbz      r0, #0x8836677e
+0x8836676C: mov      r0, r6
+=== MMK_SendMsg 0x88365EE8 ===
+0x88365EE8: movw     r1, #0x3f7
+0x88365EEC: b.w      #0x880b9c68
+0x88365EF0: movw     r1, #0x3f9
+0x88365EF4: b.w      #0x880b9c68
+0x88365EF8: push     {r4, lr}
+0x88365EFA: bl       #0x883640b6
+0x88365EFE: bl       #0x883661aa
+0x88365F02: cmp      r0, #0
+0x88365F04: beq      #0x88365f08
+0x88365F06: ldr      r0, [r0, #0x68]
+0x88365F08: pop      {r4, pc}
+0x88365F0A: push     {r4, r5, r6, lr}
+0x88365F0C: movs     r4, #0
+0x88365F0E: mov      r5, r1
+0x88365F10: bl       #0x883640b6
+=== Backlight 0x88B6C1CC..0x88B6C220 ===
+0x88B6C1CC: push     {r4, lr}
+0x88B6C1CE: mov      r4, r1
+0x88B6C1D0: bl       #0x88365ee8
+0x88B6C1D4: bl       #0x88b6c1a2
+0x88B6C1D8: cmp      r0, #0
+0x88B6C1DA: beq      #0x88b6c1e0
+0x88B6C1DC: strb.w   r4, [r0, #0xd4]
+0x88B6C1E0: pop      {r4, pc}
+0x88B6C1E2: push     {r4, lr}
+0x88B6C1E4: mov      r4, r1
+0x88B6C1E6: bl       #0x88365ee8
+0x88B6C1EA: bl       #0x88b6c1a2
+0x88B6C1EE: cmp      r0, #0
+0x88B6C1F0: beq      #0x88b6c1fc
+0x88B6C1F2: str.w    r4, [r0, #0xa8]
+0x88B6C1F6: movs     r1, #1
+0x88B6C1F8: str.w    r1, [r0, #0xa0]
+0x88B6C1FC: pop      {r4, pc}
+0x88B6C1FE: push     {r4, r5, r6, lr}
+0x88B6C200: mov      r4, r2
+0x88B6C202: mov      r5, r1
+0x88B6C204: bl       #0x88365ee8
+0x88B6C208: bl       #0x88b6c1a2
+0x88B6C20C: cmp      r0, #0
+0x88B6C20E: beq      #0x88b6c21e
+0x88B6C210: mov      r2, r4
+0x88B6C212: mov      r1, r5
+0x88B6C214: pop.w    {r4, r5, r6, lr}
+0x88B6C218: adds     r0, #0xc0
+0x88B6C21A: b.w      #0x88b6c338
+0x88B6C21E: pop      {r4, r5, r6, pc}
+
+=== MMISMS win id names around 0x88C214A0..0x88C21620 ===
+First MMISMS_ at: 0x880787d1 stride probe around 0x88C21579:
+b'HILD_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_SENDSUCCBOX_CHILD_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_SENDFAILBOX_CHILD_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_NOSENDBOX_CHILD_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_INPUTSC_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_INPUT_SIGNATURE_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_SELECTVP_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_SELECTSR_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_SELECTSAVEPOS_WIN_ID\x00\x00\x00'
+
+=== All strings containing "SIGN" (case-insens) near MMI ===
+  0x8811D9E2: b' allocation error in getSignature\n\x00\x00\x00\x00other\x00\x00\x00email\x00\x00\x00DNS\x00x4'
+  0x8812C5D4: b'p6/src/crypt/rsa_sign.c\x00signature has problems, re-make with'
+  0x883DCDF3: b'\x00ssl: unpack the server signature\x00\x00\x00\x00ssl: unpack the serverk'
+  0x883DCE3B: b': unpackServerKeyEx:get signature fail\x00\x00\x005\xd0@x)F\xb8`@F\x96\xf2\x96\xfa\xa1iH``'
+  0x88A9C326: b'ND\x00\x00\x00\x00xor_SPSECDATAWRITESIGNATURE\x00+SPC2KPSCOPS\x00\x00\x00\x00+SPBTTEST\x00'
+  0x88A9EE30: b'odec_ascii.c\x00\x00\x00\x00Digital Signature\x00\x00\x00digitalSignature\x00\x00\x00\x00Non '
+  0x88A9EE43: b'ital Signature\x00\x00\x00digitalSignature\x00\x00\x00\x00Non Repudiation\x00nonRepu'
+  0x88BFBE0B: b'\x00 (Negative)\x00%02x%c\x00\x00%8sSignature Algorithm: %s\n\x00        Iss'
+  0x88BFC19F: b'\x00critical\x00\x00\x00\x00%16s\x00\x00\x00\x00%4sSignature Algorithm: %s\x00\x00\n        \x00\x00'
+  0x88C21579: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00MMISMS_INPUT_SIGNATURE_WIN_ID\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  0x88D44C7B: b'st\x00\x00\x00signingTime\x00countersignature\x00\x00\x00\x00challengePassword\x00\x00\x00uns'
+  0x88D45BE2: b'sg-v3\x00id-smime-mod-ets-eSignature-88\x00\x00id-smime-mod-ets-eSign'
+  0x88D45C02: b'e-88\x00\x00id-smime-mod-ets-eSignature-97\x00\x00id-smime-mod-ets-eSigP'
+  0x88D46058: b'imeStamp\x00\x00\x00\x00id-smime-aa-signatureType\x00\x00\x00id-smime-aa-dvcs-dvc'
+  0x88D46771: b'd-alg-des40\x00\x00\x00\x00id-alg-noSignature\x00\x00id-alg-dh-sig-hmac-sha1\x00i'
+  0x88D46C07: b'st Root\x00\x00algorithm\x00\x00\x00rsaSignature\x00\x00\x00\x00X500algorithms\x00\x00directo'

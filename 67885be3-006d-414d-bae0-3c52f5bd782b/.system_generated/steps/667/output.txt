@@ -1,0 +1,238 @@
+Created At: 2026-12-01T10:24:08+02:00
+Completed At: 2026-12-01T10:24:10+02:00
+Command exited with code 0.
+
+Command output:
+Refs to 0x88a9c326: []
+Refs to 0x88c21579: []
+=== BASEEDIT alloc/init 0x883a8fb0 (0x883a8fb0..0x883a9100) ===
+  0x883a8fb0: ldrb     r0, [r6]
+  0x883a8fb2: ldrb     r5, [r4]
+  0x883a8fb4: str      r0, [r4, #0x40]
+  0x883a8fb6: strb     r1, [r4, #0x11]
+  0x883a8fb8: ldrsh    r1, [r4, r5]
+  0x883a8fba: strb     r0, [r6, #0x11]
+  0x883a8fbc: movs     r0, #0x72
+  0x883a8fbe: ldrb     r0, [r6]
+  0x883a8fc0: ldrb     r5, [r4]
+  0x883a8fc2: movs     r0, #0x20
+  0x883a8fc4: str      r1, [r4, #0x44]
+  0x883a8fc6: movs     r0, #0x64
+  0x883a8fc8: ldr      r4, [r6, #0x74]
+  0x883a8fca: str      r0, [r4, #0x20]
+  0x883a8fcc: strb     r7, [r5, #0x11]
+  0x883a8fce: movs     r0, #0x68
+  0x883a8fd0: ldr      r4, [r5, #0x14]
+  0x883a8fd2: strb     r3, [r6, #0x11]
+  0x883a8fd4: movs     r0, r0
+  0x883a8fd6: movs     r0, r0
+  0x883a8fd8: str      r4, [r6, #0x34]
+  0x883a8fda: ldr      r0, [r6, #0x14]
+  0x883a8fdc: movs     r0, #0x70
+  0x883a8fde: str      r6, [r2, #0x54]
+  0x883a8fe0: ldr      r6, [r0, #0x14]
+  0x883a8fe2: strb     r4, [r5, #0x11]
+  0x883a8fe4: strb     r5, [r4, #9]
+  0x883a8fe6: ldr      r0, [r4, #0x70]
+  0x883a8fe8: strb     r5, [r6, #0x11]
+  0x883a8fea: str      r7, [r3, #0x24]
+  0x883a8fec: strb     r7, [r5, #0x11]
+  0x883a8fee: strb     r0, [r5, #1]
+  0x883a8ff0: strb     r3, [r5, #0x11]
+  0x883a8ff2: strb     r7, [r3, #0x11]
+  0x883a8ff4: ldr      r1, [r4, #0x14]
+  0x883a8ff6: movs     r0, #0x6c
+  0x883a8ff8: ldr      r6, [r5, #0x74]
+  0x883a8ffa: movs     r0, #0x74
+  0x883a8ffc: strb     r6, [r1, r5]
+  0x883a8ffe: ldr      r4, [pc, #0x130]
+  0x883a9000: movs     r6, r5
+  0x883a9002: movs     r0, r0
+  0x883a9004: str      r4, [r6, #0x34]
+  0x883a9006: ldr      r0, [r6, #0x14]
+  0x883a9008: movs     r0, #0x70
+  0x883a900a: str      r6, [r2, #0x54]
+  0x883a900c: ldr      r6, [r0, #0x14]
+  0x883a900e: strb     r4, [r5, #0x11]
+  0x883a9010: strb     r5, [r4, #9]
+  0x883a9012: strb     r0, [r4, #0x10]
+  0x883a9014: str      r0, [r5, #0x54]
+  0x883a9016: ldr      r0, [r4, #0x70]
+  0x883a9018: str      r2, [r6, #0x74]
+  0x883a901a: ldr      r0, [r4, #0x70]
+  0x883a901c: strb     r5, [r6, #0x11]
+  0x883a901e: strb     r0, [r6, #0x15]
+  0x883a9020: movs     r0, #0x74
+  0x883a9022: ldr      r2, [r4, #0x74]
+  0x883a9024: ldr      r4, [r6, #4]
+  0x883a9026: ldr      r0, [r4, #0x40]
+  0x883a9028: strb     r1, [r5, #0xd]
+  0x883a902a: movs     r0, #0x74
+  0x883a902c: ldr      r3, [r4, #0x74]
+  0x883a902e: strb     r6, [r5, #0x11]
+  0x883a9030: ldr      r1, [r4, #0x14]
+  0x883a9032: movs     r0, #0x6e
+  0x883a9034: ldr      r0, [r6, #0x34]
+  0x883a9036: strb     r4, [r6, #0xd]
+  0x883a9038: movs     r6, r5
+  0x883a903a: movs     r0, r0
+  0x883a903c: str      r4, [r6, #0x34]
+  0x883a903e: ldr      r0, [r6, #0x14]
+  0x883a9040: subs     r2, #0x70
+  0x883a9042: strb     r0, [r4, r0]
+  0x883a9044: str      r3, [r0, r1]
+  0x883a9046: str      r1, [r1, r1]
+  0x883a9048: strh     r7, [r3, r5]
+  0x883a904a: strb     r5, [r4, #0x11]
+  0x883a904c: strb     r3, [r2, #0x11]
+  0x883a904e: strb     r1, [r4, #0x11]
+  0x883a9050: movs     r0, #0x65
+  0x883a9052: str      r5, [r4, #0x40]
+  0x883a9054: movs     r3, #0x20
+  0x883a9056: movs     r3, #0x23
+  0x883a9058: movs     r3, #0x23
+  0x883a905a: movs     r3, #0x23
+  0x883a905c: movs     r3, #0x23
+  0x883a905e: movs     r3, #0x23
+  0x883a9060: movs     r3, #0x23
+  0x883a9062: movs     r3, #0x23
+  0x883a9064: movs     r3, #0x23
+  0x883a9066: movs     r3, #0x23
+  0x883a9068: movs     r3, #0x23
+  0x883a906a: movs     r3, #0x23
+  0x883a906c: movs     r0, r0
+  0x883a906e: movs     r0, r0
+  0x883a9070: svc      #0xac
+  0x883a9072: strh     r2, [r6, #0xa]
+  0x883a9074: str      r4, [r6, #0x34]
+  0x883a9076: ldr      r0, [r6, #0x14]
+  0x883a9078: subs     r2, #0x70
+  0x883a907a: strb     r0, [r4, r0]
+  0x883a907c: str      r3, [r0, r1]
+  0x883a907e: str      r1, [r1, r1]
+  0x883a9080: muls     r7, r3, r7
+  0x883a9082: ldr      r0, [r5, #0x34]
+  0x883a9084: str      r3, [r2, #0x54]
+  0x883a9086: str      r6, [r5, #0x44]
+  0x883a9088: strb     r3, [r2, #0x11]
+  0x883a908a: strb     r1, [r4, #0x11]
+  0x883a908c: movs     r0, #0x65
+  0x883a908e: movs     r0, #0x20
+  0x883a9090: movs     r1, #0x21
+  0x883a9092: movs     r1, r4
+  0x883a9094: bge      #0x883a9060
+  0x883a9096: strh     r0, [r1, #0xe]
+  0x883a9098: ldr      r5, [r5, #0x74]
+  0x883a909a: str      r4, [r4, #0x54]
+  0x883a909c: movs     r0, #0x6d
+  0x883a909e: str      r3, [r4, #0x64]
+  0x883a90a0: movs     r0, #0x67
+  0x883a90a2: ldr      r3, [r4, #4]
+  0x883a90a4: str      r5, [r4, #0x34]
+  0x883a90a6: lsls     r3, r5, #1
+  0x883a90a8: str      r4, [r6, #0x34]
+  0x883a90aa: ldr      r0, [r6, #0x14]
+  0x883a90ac: subs     r2, #0x70
+  0x883a90ae: movs     r5, #0x20
+  0x883a90b0: movs     r0, #0x73
+  0x883a90b2: movs     r0, #0x2d
+  0x883a90b4: ldr      r1, [r5, #0x64]
+  0x883a90b6: str      r6, [r6, #0x14]
+  0x883a90b8: ldr      r4, [r5, #0x14]
+  0x883a90ba: movs     r0, #0x64
+  0x883a90bc: str      r0, [r6, #0x14]
+  0x883a90be: ldr      r3, [r4, #0x34]
+  0x883a90c0: strb     r5, [r4, #0x11]
+  0x883a90c2: strb     r0, [r4, #0x10]
+  0x883a90c4: strb     r1, [r7, #1]
+  0x883a90c6: lsls     r5, r4, #1
+  0x883a90c8: str      r4, [r6, #0x34]
+  0x883a90ca: ldr      r0, [r6, #0x14]
+  0x883a90cc: subs     r2, #0x70
+  0x883a90ce: movs     r5, #0x20
+  0x883a90d0: movs     r0, #0x73
+  0x883a90d2: movs     r0, #0x2d
+  0x883a90d4: ldr      r1, [r5, #0x64]
+  0x883a90d6: str      r6, [r6, #0x14]
+  0x883a90d8: ldr      r4, [r5, #0x14]
+  0x883a90da: movs     r0, #0x64
+  0x883a90dc: str      r3, [r4, #0x64]
+  0x883a90de: ldrsh    r7, [r4, r5]
+  0x883a90e0: strb     r0, [r6, #0x11]
+  0x883a90e2: lsls     r2, r6, #1
+  0x883a90e4: str      r4, [r6, #0x34]
+  0x883a90e6: ldr      r0, [r6, #0x14]
+  0x883a90e8: subs     r2, #0x70
+  0x883a90ea: movs     r5, #0x20
+  0x883a90ec: movs     r0, #0x73
+  0x883a90ee: movs     r0, #0x2d
+  0x883a90f0: ldr      r4, [r6, #4]
+  0x883a90f2: movs     r0, #0x65
+  0x883a90f4: ldrb     r4, [r6, #1]
+  0x883a90f6: str      r0, [r4, #0x60]
+  0x883a90f8: strb     r0, [r6, #0x11]
+  0x883a90fa: movs     r0, #0x72
+  0x883a90fc: strb     r1, [r4, #9]
+  0x883a90fe: movs     r0, #0x65
+=== BASEEDIT 0x88328e26..ec0 (0x88328e26..0x88328ec0) ===
+  0x88328e26: push     {r4, r5, r6, lr}
+  0x88328e28: movs     r4, #0
+  0x88328e2a: mov      r5, r1
+  0x88328e2c: bl       #0x88328dda
+  0x88328e30: cbz      r0, #0x88328e38
+  0x88328e32: movs     r4, #1
+  0x88328e34: strb.w   r5, [r0, #0x80]
+  0x88328e38: mov      r0, r4
+  0x88328e3a: pop      {r4, r5, r6, pc}
+  0x88328e3c: push     {r4, r5, r6, lr}
+  0x88328e3e: movs     r5, #0
+  0x88328e40: mov      r4, r1
+  0x88328e42: bl       #0x88328dda
+  0x88328e46: cbz      r0, #0x88328e56
+  0x88328e48: ldr.w    r0, [r0, #0x88]
+  0x88328e4c: mov      r1, r4
+  0x88328e4e: pop.w    {r4, r5, r6, lr}
+  0x88328e52: b.w      #0x88b23d34
+  0x88328e56: mov      r0, r5
+  0x88328e58: pop      {r4, r5, r6, pc}
+  0x88328e5a: push     {r4, r5, r6, lr}
+  0x88328e5c: mov      r4, r2
+  0x88328e5e: mov      r5, r1
+  0x88328e60: bl       #0x88328dda
+  0x88328e64: cmp      r0, #0
+  0x88328e66: beq      #0x88328e78
+  0x88328e68: ldrh.w   r1, [r0, #0xdc]
+  0x88328e6c: cmp      r1, #2
+  0x88328e6e: blo      #0x88328e74
+  0x88328e70: strh.w   r5, [r0, #0xdc]
+  0x88328e74: strh.w   r4, [r0, #0xde]
+  0x88328e78: pop      {r4, r5, r6, pc}
+  0x88328e7a: push     {r2, r3, r4, r5, r6, lr}
+  0x88328e7c: mov      r5, r1
+  0x88328e7e: mov      r4, r2
+  0x88328e80: movs     r1, #0
+  0x88328e82: str      r1, [sp]
+  0x88328e84: str      r1, [sp, #4]
+  0x88328e86: bl       #0x88328dda
+  0x88328e8a: cmp      r0, #0
+  0x88328e8c: beq      #0x88328eba
+  0x88328e8e: ldrd     r1, r2, [r0, #0x100]
+  0x88328e92: strd     r1, r2, [sp]
+  0x88328e96: cbz      r5, #0x88328e9c
+  0x88328e98: ldr      r1, [r5]
+  0x88328e9a: str      r1, [sp]
+  0x88328e9c: cbz      r4, #0x88328ea4
+  0x88328e9e: ldrh     r1, [r4]
+  0x88328ea0: strh.w   r1, [sp, #4]
+  0x88328ea4: mov      r4, r0
+  0x88328ea6: mov      r5, sp
+  0x88328ea8: bl       #0x88b6f242
+  0x88328eac: mov      r1, r4
+  0x88328eae: bl       #0x886113ba
+  0x88328eb2: ldr      r2, [r0, #0x3c]
+  0x88328eb4: mov      r1, r5
+  0x88328eb6: mov      r0, r4
+  0x88328eb8: blx      r2
+  0x88328eba: pop      {r2, r3, r4, r5, r6, pc}
+  0x88328ebc: push     {r4, lr}
+  0x88328ebe: mov      r4, r1

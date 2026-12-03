@@ -1,0 +1,45 @@
+Created At: 2026-12-01T10:39:25+02:00
+Completed At: 2026-12-01T10:39:27+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88b4a671 stub (0x88b4a670..0x88b4a690) ===
+  0x88b4a670: b.w      #0x88b6c25a
+  0x88b4a674: push.w   {r2, r3, r4, r5, r6, r7, r8, lr}
+  0x88b4a678: movs     r4, #0
+  0x88b4a67a: mov      r5, r3
+  0x88b4a67c: mov      r6, r2
+  0x88b4a67e: mov      r7, r1
+  0x88b4a680: bl       #0x883640b6
+  0x88b4a684: movs     r1, #2
+  0x88b4a686: mov      r8, r0
+  0x88b4a688: bl       #0x88364a60
+  0x88b4a68c: cbz      r0, #0x88b4a6a6
+  0x88b4a68e: movs     r0, #0
+=== Vaada SFS_CreateFile hook 0x88e31b0c (0x88e31b0c..0x88e31b50) ===
+  0x88e31b0c: cbz      r0, #0x88e31b2a
+  0x88e31b0e: ldrh.w   ip, [r0]
+  0x88e31b12: orr      ip, ip, #0x20
+  0x88e31b16: cmp.w    ip, #0x64
+  0x88e31b1a: bne      #0x88e31b2a
+  0x88e31b1c: ldrh.w   ip, [r0, #2]
+  0x88e31b20: cmp.w    ip, #0x3a
+  0x88e31b24: bne      #0x88e31b2a
+  0x88e31b26: b.w      #0x88e31db0
+  0x88e31b2a: b.w      #0x88e31b2e
+  0x88e31b2e: push.w   {r2, r3, r4, r5, r6, r7, r8, lr}
+  0x88e31b32: b.w      #0x885d4406
+  0x88e31b36: push     {r1, r2, r3, r4, r5, r6, r7, lr}
+  0x88e31b38: mov      r6, r1
+  0x88e31b3a: b.w      #0x885d469a
+  0x88e31b3e: movs     r0, r0
+  0x88e31b40: ldrh     r3, [r0, #4]
+  0x88e31b42: push     {r4, r5, r6, lr}
+  0x88e31b44: cmp      r3, #0x5c
+  0x88e31b46: bne      #0x88e31b7a
+  0x88e31b48: ldr      r4, [pc, #0x34]
+  0x88e31b4a: adds     r5, r0, #4
+  0x88e31b4c: movs     r3, #0
+SYM: 88ec0100 T EpubMenuHook
+SYM: 88ec3e18 T EpubReader_Open
+SYM: 88ec3d24 t EpubWinProc

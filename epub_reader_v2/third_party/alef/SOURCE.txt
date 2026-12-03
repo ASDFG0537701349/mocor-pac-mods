@@ -1,0 +1,4 @@
+Alef Regular - https://github.com/google/fonts/tree/main/ofl/alef (downloaded 2026-12-03)
+sha256 a32adcc953ac356906901778460083dc207d4560cb586fd9ea24ec5b186969ed  Alef-Regular.ttf
+License: SIL Open Font License 1.1 (OFL.txt). Reserved Font Name "Alef": the bitmap face built
+from it by gen_fonts.py is a Modified Version and is therefore shown only as "Sans" / "מודרני".

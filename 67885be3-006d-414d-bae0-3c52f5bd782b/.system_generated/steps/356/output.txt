@@ -1,0 +1,98 @@
+Created At: 2026-12-01T09:45:17+02:00
+Completed At: 2026-12-01T09:45:19+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88e66520 (vaada label hook?) ===
+0x88E66520: movw     ip, #0xbbf
+0x88E66524: movt     ip, #0x4000
+0x88E66528: cmp      r0, ip
+0x88E6652A: beq      #0x88e66536
+0x88E6652C: push.w   {r4, r5, r6, r7, r8, sb, sl, lr}
+0x88E66530: ldr.w    ip, [pc, #0x18]
+0x88E66534: bx       ip
+0x88E66536: push     {r0, r1, r2, lr}
+0x88E66538: mov      r1, r2
+0x88E6653A: bl       #0x88e65924
+0x88E6653E: cmp      r0, #0
+0x88E66540: pop.w    {r0, r1, r2, lr}
+0x88E66544: beq      #0x88e6652c
+0x88E66546: movs     r0, #1
+0x88E66548: bx       lr
+0x88E6654A: movs     r0, r0
+0x88E6654C: ittte    ls
+0x88E6654E: ldrhls   r5, [r3, #2]
+0x88E66550: pushls   {r1, r2, r3, lr}
+0x88E66552: movls    r1, r5
+0x88E66554: movhi    r2, r4
+0x88E66556: mov      r3, r6
+0x88E66558: bl       #0x88e65954
+0x88E6655C: str      r0, [sp, #0x20]
+0x88E6655E: pop.w    {r1, r2, r3, lr}
+0x88E66562: mov      r3, r8
+0x88E66564: bx       lr
+0x88E66566: push     {r0, r1, r2, lr}
+0x88E66568: ldr.w    ip, [pc, #0x14]
+0x88E6656C: blx      ip
+0x88E6656E: ldr      r0, [sp]
+0x88E66570: ldr      r1, [sp, #4]
+0x88E66572: ldr      r0, [r0]
+0x88E66574: ldr      r1, [r1]
+0x88E66576: mov      r2, fp
+0x88E66578: bl       #0x88e659ec
+0x88E6657C: mov      fp, r0
+0x88E6657E: pop      {r0, r1, r2, pc}
+0x88E66580: bgt.w    #0x88e25636
+0x88E66584: mov      r0, r4
+0x88E66586: b.w      #0x88e65680
+0x88E6658A: nop      
+0x88E6658C: movs     r0, r0
+0x88E6658E: movs     r0, r0
+
+=== 0x885dae70 ===
+0x885DAE70: push.w   {r4, r5, r6, r7, r8, sb, sl, lr}
+0x885DAE74: mov      r8, r0
+0x885DAE76: mov      sb, r2
+0x885DAE78: mvn      r0, #0x4000
+0x885DAE7C: movs     r6, #0
+0x885DAE7E: and.w    r7, r0, r1, lsr #16
+0x885DAE82: uxth     r5, r1
+0x885DAE84: cmp      r7, #0x40
+0x885DAE86: blo      #0x885dae96
+0x885DAE88: movw     r2, #0x621
+0x885DAE8C: subw     r1, pc, #0xee4
+0x885DAE90: adr      r0, #0x1c4
+0x885DAE92: blx      #0x880a1ce4
+0x885DAE96: cbnz     r5, #0x885daea6
+0x885DAE98: movw     r2, #0x622
+0x885DAE9C: subw     r1, pc, #0xef4
+0x885DAEA0: adr      r0, #0x1e4
+0x885DAEA2: blx      #0x880a1ce4
+0x885DAEA6: cmp.w    r8, #0
+0x885DAEAA: bne      #0x885daeba
+0x885DAEAC: movw     r2, #0x624
+0x885DAEB0: subw     r1, pc, #0xf08
+0x885DAEB4: adr      r0, #0x184
+0x885DAEB6: blx      #0x880a1ce4
+0x885DAEBA: movs     r1, #3
+0x885DAEBC: mov      r2, r7
+0x885DAEBE: mov      r0, r8
+0x885DAEC0: bl       #0x885dad60
+0x885DAEC4: movs     r4, r0
+0x885DAEC6: beq      #0x885daf00
+0x885DAEC8: ldr.w    r0, [r8, #4]
+0x885DAECC: cmp      r0, #2
+0x885DAECE: beq      #0x885daee6
+0x885DAED0: ldr      r1, [r4, #0x10]
+0x885DAED2: mvn      r0, #3
+0x885DAED6: add.w    r0, r0, r5, lsl #2
+0x885DAEDA: ldr      r0, [r1, r0]
+0x885DAEDC: cbz      r0, #0x885daf00
+0x885DAEDE: ldr      r1, [r4, #8]
+lit at 0x88E51B9E -> [0x88E51D08] = 0x880A1D3C
+lit at 0x88E51BE8 -> [0x88E51D04] = 0x88E51FE0
+lit at 0x88E51BEC -> [0x88E51D0C] = 0x880A1D4C
+lit at 0x88E51B2E -> [0x88E51CFC] = 0x88FED500
+lit at 0x88E51B36 -> [0x88E51D00] = 0x88E525B0
+lit at 0x88E51BD0 -> [0x88E51F50] = 0x88E51FE0
+lit at 0x88E51C18 -> [0x88E51CFC] = 0x88FED500

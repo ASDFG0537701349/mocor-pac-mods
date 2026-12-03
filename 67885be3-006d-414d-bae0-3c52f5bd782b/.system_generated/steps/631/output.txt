@@ -1,0 +1,13 @@
+Created At: 2026-12-01T10:19:01+02:00
+Completed At: 2026-12-01T10:19:03+02:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "<string>", line 32, in <module>
+    print(f'L{l}: 0x40070031={read_str(0x40070031, l)!r}, 0x40000be0={read_str(0x40000be0, l)!r}, 0x40000d35={read_str(0x40000d35, l)!r}')
+                              ~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 25, in read_str
+    if chunk[0] == 0x80:
+       ~~~~~^^^
+IndexError: index out of range

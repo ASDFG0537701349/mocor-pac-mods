@@ -1,0 +1,41 @@
+Created At: 2026-12-01T09:15:48+02:00
+Completed At: 2026-12-01T09:15:49+02:00
+Command exited with code 0.
+
+Command output:
+ספרי קודש in mr1 at: 0x266b74
+  mr1 ptr to 0x266b74 at 0x182e10 (val=0x266b70)
+
+=== 0x88b50ce8..0x88b50d38 (MMI_GetLabelTextByLang) ===
+  0x88b50ce8: b.w      #0x88ef4098
+  0x88b50cec: mov      r4, r0
+  0x88b50cee: beq      #0x88b50d0a
+  0x88b50cf0: lsls     r0, r4, #1
+  0x88b50cf2: bmi      #0x88b50cf8
+  0x88b50cf4: cmp      r4, #0
+  0x88b50cf6: bne      #0x88b50d0a
+  0x88b50cf8: bl       #0x883665be
+  0x88b50cfc: mov      r1, r0
+  0x88b50cfe: mov      r2, r5
+  0x88b50d00: mov      r0, r4
+  0x88b50d02: pop.w    {r4, r5, r6, lr}
+  0x88b50d06: b.w      #0x885dbf98
+  0x88b50d0a: pop      {r4, r5, r6, pc}
+  0x88b50d0c: movs     r1, #0
+  0x88b50d0e: mvn      r2, #0x40000000
+  0x88b50d12: cmn      r0, r2
+  0x88b50d14: beq      #0x88b50d22
+  0x88b50d16: cmp.w    r0, #0x40000000
+  0x88b50d1a: beq      #0x88b50d22
+  0x88b50d1c: bics.w   r0, r0, r2, lsl #16
+  0x88b50d20: bne      #0x88b50d24
+  0x88b50d22: movs     r1, #1
+  0x88b50d24: mov      r0, r1
+  0x88b50d26: bx       lr
+  0x88b50d28: push     {r4, r5, r6, lr}
+  0x88b50d2a: mov      r5, r1
+  0x88b50d2c: mov      r4, r0
+  0x88b50d2e: lsls     r0, r0, #1
+  0x88b50d30: bpl      #0x88b50d44
+  0x88b50d32: bl       #0x883665be
+  0x88b50d36: mov      r1, r0

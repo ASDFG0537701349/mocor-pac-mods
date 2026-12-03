@@ -1,0 +1,216 @@
+Created At: 2026-12-01T10:50:15+02:00
+Completed At: 2026-12-01T10:50:16+02:00
+Command exited with code 0.
+
+Command output:
+Built hook targets:
+  [0x88E6811C] = 0x88ec0101
+  [0x88EF40C4] = 0x88ec0121
+  [0x881404AC] = 11
+=== MMK_CreateWin helper 0x8836636C (0x8836636c..0x88366410) ===
+  0x8836636c: push.w   {r3, r4, r5, r6, r7, r8, sb, lr}
+  0x88366370: movs     r4, r0
+  0x88366372: mov      r8, r1
+  0x88366374: mov.w    r6, #1
+  0x88366378: beq      #0x88366386
+  0x8836637a: ldrd     r7, r5, [r4]
+  0x8836637e: cmp.w    r8, #0
+  0x88366382: bne      #0x883663a4
+  0x88366384: b        #0x8836638c
+  0x88366386: movs     r0, #0
+  0x88366388: pop.w    {r3, r4, r5, r6, r7, r8, sb, pc}
+  0x8836638c: ldrb.w   r0, [r4, #0x28]
+  0x88366390: cbz      r0, #0x88366394
+  0x88366392: movs     r6, #0
+  0x88366394: ldr      r1, [r4, #8]
+  0x88366396: mov      r0, r7
+  0x88366398: bl       #0x8836470c
+  0x8836639c: cbz      r0, #0x883663a4
+  0x8836639e: ldr      r1, [pc, #0x3e4]  ; [0x88366784] = 0x10200002
+  0x883663a0: adr      r2, #0x3dc
+  0x883663a2: b        #0x88366408
+  0x883663a4: mov      r0, r7
+  0x883663a6: bl       #0x88366e06
+  0x883663aa: movs     r7, r0
+  0x883663ac: beq      #0x883663ee
+  0x883663ae: cbz      r5, #0x883663c2
+  0x883663b0: movs     r0, #3
+  0x883663b2: str      r0, [sp]
+  0x883663b4: ldr      r1, [pc, #0x3d0]  ; [0x88366788] = 0x883658ef
+  0x883663b6: movs     r2, #0
+  0x883663b8: ldr      r0, [r7, #0x10]
+  0x883663ba: mov      r3, r5
+  0x883663bc: bl       #0x8802155e
+  0x883663c0: cbz      r0, #0x883663f6
+  0x883663c2: mov      r0, r5
+  0x883663c4: bl       #0x8836598c
+  0x883663c8: str      r0, [sp]
+  0x883663ca: add.w    r3, r7, #0x10
+  0x883663ce: ldr      r0, [pc, #0x3bc]  ; [0x8836678c] = 0x883642ff
+  0x883663d0: mov      r2, r4
+  0x883663d2: mov      r1, r8
+  0x883663d4: bl       #0x880214ba
+  0x883663d8: movs     r4, r0
+  0x883663da: beq      #0x88366402
+  0x883663dc: cbz      r6, #0x883663fe
+  0x883663de: ldr      r0, [r4]
+  0x883663e0: mov      r1, r5
+  0x883663e2: bl       #0x88364b54
+  0x883663e6: cmp      r0, #0
+  0x883663e8: beq      #0x88366388
+  0x883663ea: ldr      r0, [r4]
+  0x883663ec: b        #0x88366388
+  0x883663ee: ldr      r1, [pc, #0x394]  ; [0x88366784] = 0x10200002
+  0x883663f0: adr      r2, #0x38c
+  0x883663f2: adds     r1, r1, #1
+  0x883663f4: b        #0x88366408
+  0x883663f6: ldr      r1, [pc, #0x38c]  ; [0x88366784] = 0x10200002
+  0x883663f8: adr      r2, #0x384
+  0x883663fa: adds     r1, r1, #2
+  0x883663fc: b        #0x88366408
+  0x883663fe: ldr      r0, [r0]
+  0x88366400: b        #0x88366388
+  0x88366402: ldr      r1, [pc, #0x380]  ; [0x88366784] = 0x10200002
+  0x88366404: adr      r2, #0x378
+  0x88366406: adds     r1, r1, #3
+  0x88366408: movs     r0, #0x10
+  0x8836640a: blx      #0x880a1d44
+  0x8836640e: b        #0x88366386
+=== MMK_CreateWin helper 0x88366240 (0x88366240..0x8836636c) ===
+  0x88366240: ldr      r5, [pc, #0x134]  ; [0x88366378] = 0xe9d4d005
+  0x88366242: ldrsh    r1, [r1, r5]
+  0x88366244: strb     r3, [r0, r1]
+  0x88366246: ldr      r4, [pc, #0x148]  ; [0x88366390] = 0x2600b100
+  0x88366248: ldr      r6, [pc, #0x17c]  ; [0x883663c8] = 0xf1079000
+  0x8836624a: add      r7, sb
+  0x8836624c: ldrsh    r5, [r0, r5]
+  0x8836624e: lsls     r4, r2, #1
+  0x88366250: ldr      r5, [pc, #0x134]  ; [0x88366388] = 0x83f8e8bd
+  0x88366252: ldrsh    r1, [r1, r5]
+  0x88366254: str      r1, [r0, r1]
+  0x88366256: ldr      r4, [pc, #0x140]  ; [0x88366398] = 0xf9b8f7fe
+  0x88366258: strb     r5, [r0, r1]
+  0x8836625a: ldr      r6, [pc, #0x17c]  ; [0x883663d8] = 0xd0120004
+  0x8836625c: add      r7, sb
+  0x8836625e: ldrsh    r5, [r0, r5]
+  0x88366260: lsls     r4, r2, #1
+  0x88366262: movs     r0, r0
+  0x88366264: ldr      r6, [pc, #0x154]  ; [0x883663bc] = 0xf8cff4bb
+  0x88366266: ldr      r6, [pc, #0x12c]  ; [0x88366394] = 0x463868a1
+  0x88366268: ldrsb    r7, [r1, r5]
+  0x8836626a: lsls     r6, r1, #1
+  0x8836626c: ldr      r2, [sp, #0x360]
+  0x8836626e: ldrh     r1, [r5, #4]
+  0x88366270: ldrsh    r3, [r6, r5]
+  0x88366272: str      r0, [r5, #0x14]
+  0x88366274: str      r6, [r5, #0x44]
+  0x88366276: str      r4, [r5, #0x54]
+  0x88366278: ldr      r7, [r3, #0x44]
+  0x8836627a: strb     r1, [r5, #0xd]
+  0x8836627c: lsls     r4, r6, #1
+  0x8836627e: movs     r0, r0
+  0x88366280: ldrsh    r1, [r1, r5]
+  0x88366282: ldrh     r6, [r6]
+  0x88366284: ldrsh    r3, [r6, r5]
+  0x88366286: ldr      r2, [r7, #0x74]
+  0x88366288: str      r2, [r6, #0x44]
+  0x8836628a: strb     r5, [r4, #9]
+  0x8836628c: strb     r7, [r3, #0xd]
+  0x8836628e: strb     r1, [r7, #0xd]
+  0x88366290: str      r4, [r6, #0x54]
+  0x88366292: lsls     r5, r5, #1
+=== HolyBooks WinProc cont (0x88e6b140..0x88e6b240) ===
+  0x88e6b140: ldrb.w   r7, [sp, #0x13]
+  0x88e6b144: subs     r3, r7, #1
+  0x88e6b146: cmp      r3, #0x2e
+  0x88e6b148: bhi      #0x88e6b172
+  0x88e6b14a: lsl.w    r8, r7, #1
+  0x88e6b14e: add.w    r1, r4, #0x1720
+  0x88e6b152: str      r5, [sp, #0x28]
+  0x88e6b154: add      r3, sp, #0x28
+  0x88e6b156: str      r5, [sp]
+  0x88e6b158: mov      r2, r8
+  0x88e6b15a: adds     r1, #0x10
+  0x88e6b15c: mov      r0, r6
+  0x88e6b15e: blx      fp
+  0x88e6b160: ldr      r3, [sp, #0x28]
+  0x88e6b162: cmp      r8, r3
+  0x88e6b164: ittt     eq
+  0x88e6b166: addweq   r3, r7, #0xb98
+  0x88e6b16a: strheq.w r5, [r4, r3, lsl #1]
+  0x88e6b16e: streq.w  r7, [sl, #0x790]
+  0x88e6b172: ldr      r3, [pc, #0x258]  ; [0x88e6b3cc] = 0x885d4e1d
+  0x88e6b174: mov      r0, r6
+  0x88e6b176: blx      r3
+  0x88e6b178: ldr      r1, [pc, #0x254]  ; [0x88e6b3d0] = 0x88ebfebe
+  0x88e6b17a: mov      r0, r4
+  0x88e6b17c: movs     r5, #0
+  0x88e6b17e: bl       #0x88e965bc
+  0x88e6b182: ldr      r1, [pc, #0x250]  ; [0x88e6b3d4] = 0x88ebfec2
+  0x88e6b184: mov      r0, r4
+  0x88e6b186: bl       #0x88e965bc
+  0x88e6b18a: ldr.w    r3, [sl, #0x790]
+  0x88e6b18e: str      r5, [r4, #4]
+  0x88e6b190: cbz      r3, #0x88e6b1ae
+  0x88e6b192: add.w    r1, r4, #0x1720
+  0x88e6b196: mov      r0, r4
+  0x88e6b198: adds     r1, #0x10
+  0x88e6b19a: bl       #0x88e97468
+  0x88e6b19e: ldr      r3, [r4, #4]
+  0x88e6b1a0: cmp      r3, #4
+  0x88e6b1a2: bne      #0x88e6b1a6
+  0x88e6b1a4: str      r5, [r4, #4]
+  0x88e6b1a6: mov      r0, r4
+  0x88e6b1a8: bl       #0x88e9c68c
+  0x88e6b1ac: b        #0x88e6b258
+  0x88e6b1ae: ldr      r3, [r4, #0x2c]
+  0x88e6b1b0: cmp      r3, #1
+  0x88e6b1b2: bne      #0x88e6b1a6
+  0x88e6b1b4: add.w    r1, r4, #0x38
+  0x88e6b1b8: mov      r0, r4
+  0x88e6b1ba: bl       #0x88e97468
+  0x88e6b1be: b        #0x88e6b1a6
+  0x88e6b1c0: sub.w    r3, r5, #0xf000
+  0x88e6b1c4: subs     r3, #0x24
+  0x88e6b1c6: cmp      r3, #1
+  0x88e6b1c8: bhi      #0x88e6b1da
+  0x88e6b1ca: bl       #0x88e9c68c
+  0x88e6b1ce: movw     r0, #0xf025
+  0x88e6b1d2: subs     r1, r5, r0
+  0x88e6b1d4: rsbs     r0, r1, #0
+  0x88e6b1d6: adcs     r0, r1
+  0x88e6b1d8: b        #0x88e6b0c6
+  0x88e6b1da: movw     r3, #0xf022
+  0x88e6b1de: cmp      r5, r3
+  0x88e6b1e0: bne      #0x88e6b25c
+  0x88e6b1e2: add.w    r5, r4, #0x4000
+  0x88e6b1e6: bl       #0x88e9eba0
+  0x88e6b1ea: mov      r0, r4
+  0x88e6b1ec: bl       #0x88e9ad3c
+  0x88e6b1f0: mov      r0, r4
+  0x88e6b1f2: bl       #0x88e9cb0c
+  0x88e6b1f6: mov      r0, r4
+  0x88e6b1f8: bl       #0x88e9c3a0
+  0x88e6b1fc: mov      r0, r4
+  0x88e6b1fe: bl       #0x88e9fe78
+  0x88e6b202: mov      r0, r4
+  0x88e6b204: bl       #0x88e9c094
+  0x88e6b208: mov      r0, r4
+  0x88e6b20a: bl       #0x88e9ced4
+  0x88e6b20e: mov      r0, r4
+  0x88e6b210: bl       #0x88e9beb4
+  0x88e6b214: mov      r0, r4
+  0x88e6b216: bl       #0x88ebfc74
+  0x88e6b21a: mov      r0, r4
+  0x88e6b21c: bl       #0x88e9bf54
+  0x88e6b220: mov      r0, r4
+  0x88e6b222: bl       #0x88e9c130
+  0x88e6b226: ldr.w    r0, [r5, #0x7d8]
+  0x88e6b22a: cbz      r0, #0x88e6b236
+  0x88e6b22c: bl       #0x88e9b99c
+  0x88e6b230: movs     r3, #0
+  0x88e6b232: str.w    r3, [r5, #0x7d8]
+  0x88e6b236: ldr      r5, [pc, #0x1a0]  ; [0x88e6b3d8] = 0x880a1d4c
+  0x88e6b238: mov      r0, r4
+  0x88e6b23a: bl       #0x88e9ff68
+  0x88e6b23e: ldr      r0, [r4, #0x20]

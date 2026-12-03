@@ -1,0 +1,35 @@
+Created At: 2026-12-01T09:01:15+02:00
+Completed At: 2026-12-01T09:01:17+02:00
+Command exited with code 0.
+
+Command output:
+Version: BP_R1.0.0 dwSize: 52577042 PrdName: UMS9117 PrdVersion: MOCOR_MOCOR_20A_MP_W20.46.4
+nFileCount: 27 dwFileOffset: 2124
+entry size: 2580
+0: id='FDL' name='fdl1.bin'
+1: id='FDL2' name='fdl2.bin'
+2: id='NV' name='ums9117_240X320BAR_48MB_CAT1_rel_nvitem.bin'
+3: id='BOOT0' name='boot0.bin'
+4: id='BOOT1' name='boot1.bin'
+5: id='UserImg' name='EXEC_USER_IMAGE.bin'
+6: id='MMIRes' name='mmi_res_240X320.bin'
+7: id='GSMDSPCODE' name='NEMOL_CAT1_EVS_DM_DSP.bin'
+8: id='LTEDSPCODE' name='T117_CAT1_LTEA_DSP.bin'
+9: id='OmadmFota' name=''
+10: id='Preload' name=''
+11: id='RomDisk' name=''
+12: id='ERASE HIDDEN_DISK_C' name=''
+13: id='EraseRunNV' name=''
+14: id='XFILE' name=''
+15: id='AUTOSMS' name=''
+16: id='EraseDU' name=''
+17: id='PhaseCheck' name=''
+18: id='KernelImg' name='EXEC_KERNEL_IMAGE.bin'
+19: id='CM4CODE' name='PM_nemol_cm4.bin'
+20: id='WIFICODE' name=''
+21: id='CM4CODE_AB' name='PM_nemol_cm4_AB.bin'
+22: id='DeltaNV' name='ums9117_240X320BAR_48MB_CAT1_rel_deltanv.bin'
+23: id='APN' name=''
+24: id='EraseUserNV' name=''
+25: id='Erase FS' name=''
+26: id='' name='UMS9117.xml'

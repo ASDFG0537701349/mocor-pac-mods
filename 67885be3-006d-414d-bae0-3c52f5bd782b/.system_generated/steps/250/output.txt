@@ -1,0 +1,9 @@
+Created At: 2026-12-01T09:24:33+02:00
+Completed At: 2026-12-01T09:24:38+02:00
+Command exited with code 0.
+
+Command output:
+ID 0x00330002: 8 hits ['0x88164800', '0x88697de8', '0x88d6954c', '0x88eb36b8', '0x88eba22c']
+ID 0x000b0b00: 0 hits []
+ID 0x4000f001: 0 hits []
+epub_win_tab: ['0xf001', '0x88ec3d25', '0xf002', '0x330002', '0xf030', '0x0']

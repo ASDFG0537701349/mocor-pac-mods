@@ -1,0 +1,65 @@
+Created At: 2026-12-01T09:55:52+02:00
+Completed At: 2026-12-01T09:55:54+02:00
+Command exited with code 0.
+
+Command output:
+=== Disasm EpubReader_Open (0x88EC3E18..0x88EC3EA0) ===
+0x88EC3E18: push     {r4, lr}
+0x88EC3E1A: movw     r0, #0xc3a8
+0x88EC3E1E: bl       #0x88ec1f5c
+0x88EC3E22: mov      r4, r0
+0x88EC3E24: cbz      r0, #0x88ec3e44
+0x88EC3E26: movs     r1, #0
+0x88EC3E28: movw     r2, #0xc3a8
+0x88EC3E2C: bl       #0x88ec01ca
+0x88EC3E30: ldr      r0, [pc, #0x14]
+0x88EC3E32: mov      r1, r4
+0x88EC3E34: ldr      r3, [pc, #0x14]
+0x88EC3E36: blx      r3
+0x88EC3E38: cbnz     r0, #0x88ec3e44
+0x88EC3E3A: mov      r0, r4
+0x88EC3E3C: pop.w    {r4, lr}
+0x88EC3E40: b.w      #0x88ec1f6c
+0x88EC3E44: pop      {r4, pc}
+0x88EC3E46: nop      
+0x88EC3E48: blx      r1
+0x88EC3E4A: ldrh     r4, [r5, #6]
+0x88EC3E4C: ands     r1, r2
+0x88EC3E4E: ldrh     r6, [r6]
+0x88EC3E50: push     {r0, r1, r4, lr}
+0x88EC3E52: movs     r2, #8
+0x88EC3E54: movs     r1, #0
+0x88EC3E56: mov      r4, r0
+0x88EC3E58: mov      r0, sp
+0x88EC3E5A: bl       #0x88ec01ca
+0x88EC3E5E: ldr      r3, [pc, #0x34]
+0x88EC3E60: mov      r1, sp
+0x88EC3E62: ldr      r0, [pc, #0x34]
+0x88EC3E64: blx      r3
+0x88EC3E66: ldr      r3, [sp]
+0x88EC3E68: cbz      r3, #0x88ec3e7c
+0x88EC3E6A: ldrh.w   r2, [sp, #4]
+0x88EC3E6E: cbz      r2, #0x88ec3e7c
+0x88EC3E70: ldrh     r3, [r3]
+0x88EC3E72: sub.w    r3, r3, #0x590
+0x88EC3E76: uxth     r3, r3
+0x88EC3E78: cmp      r3, #0x6f
+0x88EC3E7A: bls      #0x88ec3e8c
+0x88EC3E7C: ldr      r2, [pc, #0x1c]
+0x88EC3E7E: movs     r3, #0xb
+0x88EC3E80: strh     r3, [r4, #4]
+0x88EC3E82: movs     r3, #0
+0x88EC3E84: str      r2, [r4]
+0x88EC3E86: strh     r3, [r4, #6]
+0x88EC3E88: add      sp, #8
+0x88EC3E8A: pop      {r4, pc}
+0x88EC3E8C: ldr      r2, [pc, #0x10]
+0x88EC3E8E: movs     r3, #9
+0x88EC3E90: b        #0x88ec3e80
+0x88EC3E92: nop      
+0x88EC3E94: lsrs     r1, r5, #0x13
+0x88EC3E96: ldrh     r5, [r6, #4]
+0x88EC3E98: movs     r1, r3
+0x88EC3E9A: ands     r0, r0
+0x88EC3E9C: blxns    r6
+0x88EC3E9E: ldrh     r4, [r5, #6]

@@ -1,0 +1,114 @@
+Created At: 2026-12-01T10:14:58+02:00
+Completed At: 2026-12-01T10:15:00+02:00
+Command exited with code 0.
+
+Command output:
+MMIRes header dwords: ['0x73657273', '0x31303030', '0x10', '0x10300', '0x140', '0xb23ea4', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+=== 0x885dad60 ===
+  0x885dad60: push.w   {r4, r5, r6, r7, r8, lr}
+  0x885dad64: movs     r4, r0
+  0x885dad66: mov      r7, r2
+  0x885dad68: mov      r5, r1
+  0x885dad6a: mov.w    r6, #0
+  0x885dad6e: bne      #0x885dad7e
+  0x885dad70: movw     r2, #0x57f
+  0x885dad74: subw     r1, pc, #0xdcc
+  0x885dad78: adr      r0, #0x2c0
+  0x885dad7a: blx      #0x880a1ce4
+  0x885dad7e: ldr      r0, [r4, #4]
+  0x885dad80: cmp      r0, #2
+  0x885dad82: beq      #0x885dadc8
+  0x885dad84: cmp      r5, #3
+  0x885dad86: beq      #0x885dada0
+  0x885dad88: cmp      r5, #7
+  0x885dad8a: beq      #0x885dada4
+  0x885dad8c: cmp      r5, #6
+  0x885dad8e: beq      #0x885dada8
+  0x885dad90: cbz      r5, #0x885dadb4
+  0x885dad92: cmp      r5, #1
+  0x885dad94: beq      #0x885dadb8
+  0x885dad96: cmp      r5, #2
+  0x885dad98: beq      #0x885dadbc
+  0x885dad9a: cmp      r5, #5
+  0x885dad9c: beq      #0x885dadc0
+  0x885dad9e: b        #0x885dade2
+  0x885dada0: ldr      r0, [r4, #0x2c]
+  0x885dada2: b        #0x885dadaa
+  0x885dada4: ldr      r0, [r4, #0x28]
+  0x885dada6: b        #0x885dadaa
+  0x885dada8: ldr      r0, [r4, #0x24]
+  0x885dadaa: mov      r1, r7
+  0x885dadac: bl       #0x885dc6f4
+  0x885dadb0: mov      r6, r0
+  0x885dadb2: b        #0x885dade2
+  0x885dadb4: ldr      r0, [r4, #0x30]
+  0x885dadb6: b        #0x885dadc2
+  0x885dadb8: ldr      r0, [r4, #0x34]
+  0x885dadba: b        #0x885dadc2
+  0x885dadbc: ldr      r0, [r4, #0x38]
+  0x885dadbe: b        #0x885dadc2
+  0x885dadc0: ldr      r0, [r4, #0x3c]
+  0x885dadc2: add.w    r6, r0, r7, lsl #3
+  0x885dadc6: b        #0x885dade2
+  0x885dadc8: mov      r1, r7
+  0x885dadca: mov      r0, r4
+  0x885dadcc: bl       #0x885dc710
+  0x885dadd0: add.w    r1, r5, r5, lsl #1
+  0x885dadd4: add.w    r2, r0, r1, lsl #2
+  0x885dadd8: ldr      r2, [r2, #4]
+  0x885dadda: cbz      r2, #0x885dade2
+  0x885daddc: ldr.w    r1, [r0, r1, lsl #2]
+  0x885dade0: adds     r6, r1, r0
+  0x885dade2: mov      r0, r6
+  0x885dade4: b        #0x885daa98
+  0x885dade6: push.w   {r4, r5, r6, r7, r8, lr}
+  0x885dadea: mov      r6, r0
+  0x885dadec: mov      r4, r2
+  0x885dadee: mvn      r0, #0x4000
+  0x885dadf2: mov.w    r8, #0
+  0x885dadf6: and.w    r7, r0, r1, lsr #16
+  0x885dadfa: uxth     r5, r1
+  0x885dadfc: cmp      r7, #0x40
+  0x885dadfe: blo      #0x885dae0e
+=== 0x885daee0 ===
+  0x885daee0: subs     r0, r0, r1
+  0x885daee2: ldr      r1, [r4, #0xc]
+  0x885daee4: b        #0x885daefe
+  0x885daee6: mov      r1, r7
+  0x885daee8: mov      r0, r8
+  0x885daeea: bl       #0x885dc710
+  0x885daeee: ldr.w    r1, [r4, sb, lsl #3]
+  0x885daef2: add      r1, r0
+  0x885daef4: add.w    r1, r1, r5, lsl #2
+  0x885daef8: ldr      r1, [r1, #-0x4]
+  0x885daefc: cbz      r1, #0x885daf00
+  0x885daefe: adds     r6, r1, r0
+  0x885daf00: mov      r0, r6
+  0x885daf02: pop.w    {r4, r5, r6, r7, r8, sb, sl, pc}
+  0x885daf06: push.w   {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
+  0x885daf0a: mov      r5, r0
+  0x885daf0c: ldr      r0, [r0, #4]
+  0x885daf0e: cmp      r0, #3
+  0x885daf10: bne      #0x885dafc4
+  0x885daf12: ldr      r0, [r5, #0x20]
+  0x885daf14: movs     r1, #1
+  0x885daf16: ldrd     r7, sb, [r0, #0x90]
+  0x885daf1a: ldr.w    r4, [r0, #0x98]
+  0x885daf1e: mov      r0, r5
+  0x885daf20: bl       #0x885da7fa
+  0x885daf24: add.w    r8, r0, r7
+  0x885daf28: ldr      r0, [pc, #0xe4]
+  0x885daf2a: subs     r0, #0x18
+  0x885daf2c: ldr      r0, [r0, #0x14]
+  0x885daf2e: cmp      r0, #0
+  0x885daf30: bne      #0x885dafc4
+  0x885daf32: cmp      r4, #0
+  0x885daf34: beq      #0x885dafc4
+  0x885daf36: cmp.w    sb, #0
+  0x885daf3a: beq      #0x885dafc4
+  0x885daf3c: movs     r4, #0
+  0x885daf3e: movw     r3, #0x65b
+  0x885daf42: lsl.w    r6, sb, #3
+  0x885daf46: subw     r2, pc, #0xf9c
+  0x885daf4a: mov.w    sl, #0x44444444
+  0x885daf4e: mov      r0, r6

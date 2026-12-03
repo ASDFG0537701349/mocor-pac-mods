@@ -1,0 +1,67 @@
+Created At: 2026-12-01T10:39:07+02:00
+Completed At: 2026-12-01T10:39:09+02:00
+Command exited with code 0.
+
+Command output:
+epub.h:7: #define EPUB_MAX_CHAPTERS   192
+epub.h:18: } epub_chapter_t;
+epub.h:31:     epub_chapter_t chapters[EPUB_MAX_CHAPTERS];
+epub.c:276:                             if (book->chapter_count < EPUB_MAX_CHAPTERS) {
+epub.c:277:                                 epub_chapter_t *ch = &book->chapters[book->chapter_count];
+epub.c:350:                                 if (k_stricmp(book->chapters[ci].href, full) == 0 && book->chapters[ci].title[0] == 0) {
+epub.c:351:                                     k_strlcpy(book->chapters[ci].title, cur_label, sizeof(book->chapters[ci].title));
+epub.c:443:         while (pos + 46 <= cd_size && book->chapter_count < EPUB_MAX_CHAPTERS) {
+epub.c:458:                     epub_chapter_t *ch = &book->chapters[book->chapter_count++];
+epub.c:586:     epub_chapter_t *ch = &book->chapters[chapter_idx];
+epub_ui.c:96:     MMI_WIN_ID_T win_id;
+epub_ui.c:106:     uint32_t     is32bpp;
+epub_ui.c:127: } app_ctx_t;
+epub_ui.c:139: static int lcd_acquire(app_ctx_t *ctx) {
+epub_ui.c:142:     if (!FN_GUILCD_GetLayerInfo(LCD_DEV_MAIN, &s, &w, &h, &fb) || !fb) return 0;
+epub_ui.c:143:     uint32_t fmt = FN_GUILCD_GetPixelFormat(LCD_DEV_MAIN);
+epub_ui.c:148:     ctx->is32bpp = (fmt != 9) ? 1 : 0;
+epub_ui.c:152: static void fill_rect(app_ctx_t *ctx, int x, int y, int w, int h, uint16_t color) {
+epub_ui.c:160:     if (ctx->is32bpp) {
+epub_ui.c:186: static void fill_grad_v(app_ctx_t *ctx, int x, int y, int w, int h, uint16_t top_c, uint16_t bot_c) {
+epub_ui.c:195:     FN_GUILCD_InvalidateRect(LCD_DEV_MAIN, 0x120000, &r);
+epub_ui.c:224:     FN_GUISTR_DrawTextInRect(LCD_DEV_MAIN, &rect, &rect, &ms, &st, GUISTR_STATE_STD, -1);
+epub_ui.c:280: static void draw_header(app_ctx_t *ctx, const char *title_heb, const char *title_eng, const char *left_info) {
+epub_ui.c:294: static void draw_softkeys(app_ctx_t *ctx, const char *lsk_h, const char *lsk_e, const char *mid, const char *rsk_h, const char *rsk_e) {
+epub_ui.c:332: static void load_cfg(app_ctx_t *ctx) {
+epub_ui.c:360: static void save_cfg(const app_ctx_t *ctx) {
+epub_ui.c:375: static void load_book_pos(app_ctx_t *ctx, const uint16_t *book_wpath) {
+epub_ui.c:391: static void save_book_pos(app_ctx_t *ctx) {
+epub_ui.c:418: static void update_lines_per_page(app_ctx_t *ctx) {
+epub_ui.c:427: static void repaginate_preserve(app_ctx_t *ctx) {
+epub_ui.c:437: static int open_epub_and_resume(app_ctx_t *ctx, const uint16_t *wpath) {
+epub_ui.c:470: static void switch_chapter(app_ctx_t *ctx, uint16_t ch, uint32_t byte_off) {
+epub_ui.c:486: static void scan_directory(app_ctx_t *ctx, const uint16_t *dir_wpath) {
+epub_ui.c:540: static int try_find_initial_epub(app_ctx_t *ctx) {
+epub_ui.c:568: static void paint_empty(app_ctx_t *ctx) {
+epub_ui.c:580: static void paint_error(app_ctx_t *ctx) {
+epub_ui.c:594: static void paint_list_rows(app_ctx_t *ctx, int count, int (*get_row)(app_ctx_t *ctx, int idx, char *buf, size_t cap, char *val_buf, size_t vcap)) {
+epub_ui.c:633: static int row_browser(app_ctx_t *ctx, int idx, char *buf, size_t cap, char *val, size_t vcap) {
+epub_ui.c:649: static void paint_browser(app_ctx_t *ctx) {
+epub_ui.c:663: static int row_menu(app_ctx_t *ctx, int idx, char *buf, size_t cap, char *val, size_t vcap) {
+epub_ui.c:677: static void paint_menu(app_ctx_t *ctx) {
+epub_ui.c:683: static int row_toc(app_ctx_t *ctx, int idx, char *buf, size_t cap, char *val, size_t vcap) {
+epub_ui.c:686:     if (ctx->book.chapters[idx].title[0]) {
+epub_ui.c:687:         k_strlcpy(buf, ctx->book.chapters[idx].title, cap);
+epub_ui.c:698: static void paint_toc(app_ctx_t *ctx) {
+epub_ui.c:704: static int row_bookmarks(app_ctx_t *ctx, int idx, char *buf, size_t cap, char *val, size_t vcap) {
+epub_ui.c:721: static void paint_bookmarks(app_ctx_t *ctx) {
+epub_ui.c:733: static int row_settings(app_ctx_t *ctx, int idx, char *buf, size_t cap, char *val, size_t vcap) {
+epub_ui.c:762: static void paint_settings(app_ctx_t *ctx) {
+epub_ui.c:768: static void paint_reader(app_ctx_t *ctx) {
+epub_ui.c:798:         const char *ttl = ctx->book.chapters[ctx->book.cur_chapter].title[0]
+epub_ui.c:799:             ? ctx->book.chapters[ctx->book.cur_chapter].title
+epub_ui.c:839: static void paint_all(app_ctx_t *ctx) {
+epub_ui.c:856: static void apply_backlight_cfg(const app_ctx_t *ctx) {
+epub_ui.c:857:     FN_MMIDEFAULT_TurnOnBackLight();
+epub_ui.c:858:     FN_MMIDEFAULT_AllowTurnOffBackLight(ctx->cfg.keep_awake ? 0 : 1);
+epub_ui.c:861: static void handle_key(app_ctx_t *ctx, uint8_t key, int is_long) {
+epub_ui.c:1075: static uint32_t EpubWinProc(MMI_WIN_ID_T win_id, MMI_MESSAGE_ID_E msg_id, void *param) {
+epub_ui.c:1085:     app_ctx_t *ctx = (app_ctx_t *)FN_MMK_GetWinAddData(win_id);
+epub_ui.c:1116:         FN_MMIDEFAULT_AllowTurnOffBackLight(1);
+epub_ui.c:1132: static uint32_t EpubWinProc(MMI_WIN_ID_T win_id, MMI_MESSAGE_ID_E msg_id, void *param);
+epub_ui.c:1141:     app_ctx_t *ctx = (app_ctx_t *)os_alloc(sizeof(app_ctx_t));

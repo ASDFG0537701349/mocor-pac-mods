@@ -1,0 +1,13 @@
+Created At: 2026-12-01T09:05:44+02:00
+Completed At: 2026-12-01T09:05:47+02:00
+Command exited with code 0.
+
+Command output:
+Target string in UserImg: 0xe8aa15 payload off: 0xe8a815
+Ptr at UserImg+0xcc238: 0x4658aa15 (base candidate: 0x45700200 or 0x45700000)
+Ptr at UserImg+0xcc278: 0x4658aa15 (base candidate: 0x45700200 or 0x45700000)
+Ptr at UserImg+0x27af28: 0xdb78aa15 (base candidate: 0xda900200 or 0xda900000)
+Ptr at UserImg+0x379c28: 0xf528a815 (base candidate: 0xf4400000 or 0xf43ffe00)
+Ptr at UserImg+0x3e15c4: 0xf218a815 (base candidate: 0xf1300000 or 0xf12ffe00)
+Ptr at UserImg+0x71c9b0: 0x908a815 (base candidate: 0x8200000 or 0x81ffe00)
+Ptr at UserImg+0xe6f474: 0x88e8aa15 (base candidate: 0x88000200 or 0x88000000)

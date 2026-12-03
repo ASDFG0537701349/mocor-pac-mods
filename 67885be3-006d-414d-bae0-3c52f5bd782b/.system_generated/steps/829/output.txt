@@ -1,0 +1,25 @@
+Created At: 2026-12-01T10:58:56+02:00
+Completed At: 2026-12-01T10:58:58+02:00
+Command exited with code 0.
+
+Command output:
+0x88ec3dd8: 10b5     push {r4, lr}
+0x88ec3dda: 42f2ac70 movw r0, #0x27ac
+0x88ec3dde: fef7f5f8 bl #0x88ec1fcc
+0x88ec3de2: 0446     mov r4, r0
+0x88ec3de4: 70b1     cbz r0, #0x88ec3e04
+0x88ec3de6: 0021     movs r1, #0
+0x88ec3de8: 42f2ac72 movw r2, #0x27ac
+0x88ec3dec: fcf7edf9 bl #0x88ec01ca
+0x88ec3df0: 0548     ldr r0, [pc, #0x14]
+0x88ec3df2: 2146     mov r1, r4
+0x88ec3df4: 054b     ldr r3, [pc, #0x14]
+0x88ec3df6: 9847     blx r3
+0x88ec3df8: 20b9     cbnz r0, #0x88ec3e04
+0x88ec3dfa: 2046     mov r0, r4
+0x88ec3dfc: bde81040 pop.w {r4, lr}
+0x88ec3e00: fef7ecb8 b.w #0x88ec1fdc
+0x88ec3e04: 10bd     pop {r4, pc}
+0x88ec3e06: 00bf     nop 
+  ALLOC(0x27ac) -> 0x82000000 lr=0x88ec3de3
+Final R0: 0x82000000 PC: 0x8114500c

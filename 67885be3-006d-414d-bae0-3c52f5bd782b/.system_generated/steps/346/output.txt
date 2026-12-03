@@ -1,0 +1,14 @@
+Created At: 2026-12-01T09:44:22+02:00
+Completed At: 2026-12-01T09:44:24+02:00
+Command exited with code 0.
+
+Command output:
+Found 0x266B70 (base=0x0) at MMIRes offset 0x182E10!
+  if stride=4: tbl_start=0x1821E8 (rel 0x181D90, rel 0x1820A8)
+  if stride=8: tbl_start=0x1815C0 (rel 0x181168, rel 0x181480)
+Found 0x266718 (base=0x458) at MMIRes offset 0x182F60!
+  if stride=4: tbl_start=0x182338 (rel 0x181EE0, rel 0x1821F8)
+  if stride=8: tbl_start=0x181710 (rel 0x1812B8, rel 0x1815D0)
+Before ספרי קודש: d505d705e605d90546697273742043656c6c756c61720000
+Match at 0x182E10: 0x266B70
+Match at 0x182F60: 0x266718

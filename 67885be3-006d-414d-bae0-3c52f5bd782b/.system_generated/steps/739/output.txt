@@ -1,0 +1,23 @@
+Created At: 2026-12-01T10:44:30+02:00
+Completed At: 2026-12-01T10:44:33+02:00
+Command exited with code 0.
+
+Command output:
+=== SetAutoSignature ===
+  hex: 0146df48401c62f11ab3
+  0x885ee83e: mov      r1, r0
+  0x885ee840: ldr      r0, [pc, #0x37c]
+  0x885ee842: adds     r0, r0, #1
+  0x885ee844: b.w      #0x88b50e7c
+=== SaveSMSContent sig ===
+  hex: 0a206d46adf80000a81c29f166f1401c0d95adf838000f9666b1
+  0x880c553a: movs     r0, #0xa
+  0x880c553c: mov      r5, sp
+  0x880c553e: strh.w   r0, [sp]
+  0x880c5542: adds     r0, r5, #2
+  0x880c5544: bl       #0x885ee814
+  0x880c5548: adds     r0, r0, #1
+  0x880c554a: str      r5, [sp, #0x34]
+  0x880c554c: strh.w   r0, [sp, #0x38]
+  0x880c5550: str      r6, [sp, #0x3c]
+  0x880c5552: cbz      r6, #0x880c556e

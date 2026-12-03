@@ -1,0 +1,32 @@
+Created At: 2026-12-01T09:51:43+02:00
+Completed At: 2026-12-01T09:51:45+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x88F0D600 ===
+0x88F0D600: movw     ip, #0xf00
+0x88F0D604: movt     ip, #0xb
+0x88F0D608: cmp      r2, ip
+0x88F0D60A: bne      #0x88f0d616
+0x88F0D60C: push     {r4, lr}
+0x88F0D60E: bl       #0x88f0dbd8
+0x88F0D612: movs     r0, #1
+0x88F0D614: pop      {r4, pc}
+0x88F0D616: ldr.w    ip, [pc, #4]
+0x88F0D61A: bx       ip
+0x88F0D61C: strh     r1, [r0, #8]
+0x88F0D61E: ldrh     r6, [r4, #6]
+=== 0x88E68100 ===
+0x88E68100: movw     ip, #0xa00
+0x88E68104: movt     ip, #0xb
+0x88E68108: cmp      r2, ip
+0x88E6810A: bne      #0x88e68116
+0x88E6810C: push     {r4, lr}
+0x88E6810E: bl       #0x88ea0008
+0x88E68112: movs     r0, #1
+0x88E68114: pop      {r4, pc}
+0x88E68116: ldr.w    ip, [pc, #4]
+0x88E6811A: bx       ip
+0x88E6811C: lsls     r1, r0, #4
+0x88E6811E: ldrh     r4, [r5, #6]
+0x88E68120: add.w    r2, r0, #0x4000

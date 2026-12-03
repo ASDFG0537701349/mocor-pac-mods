@@ -1,0 +1,14 @@
+Created At: 2026-12-01T09:00:54+02:00
+Completed At: 2026-12-01T09:00:56+02:00
+Command exited with code 0.
+
+Command output:
+
+Name                                               Length LastWriteTime         
+----                                               ------ -------------         
+TEST_6_public_vaada_plus_holybooks_final.pac     52577042 12/1/2026 8:58:40 AM  
+אגרות+קודש+של+הרבי+מליובאוויטש_1.0.8_APKPure.apk  1307149 10/11/2026 11:06:27 PM
+מלאה_92.pac                                      52170332 11/18/2026 8:31:43 PM 
+ספרי_קודש_כל_הספרים.sfk                          98571452 12/1/2026 8:58:38 AM  
+
+

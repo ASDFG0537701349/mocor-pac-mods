@@ -1,0 +1,10 @@
+Created At: 2026-12-01T09:26:54+02:00
+Completed At: 2026-12-01T09:26:56+02:00
+Command exited with code 0.
+
+Command output:
+Chain MMI_GetLabelTextByLang(0x4000F001) hit 0x88e59940 for 0x40000019 check: ['0x88e59940']
+Chain MMI_GetLabelTextByLang(0x40000019) passthrough: ['0x88e59940']
+Chain MenuDispatch(0x000b0a00) -> rc=0, trace=['0x88ea0008']
+Chain MenuDispatch(0x000b0b00) -> rc=1, trace=['0x88364010']
+Chain MenuDispatch(0x000b0880) -> rc=0, trace=['0x88f75414']

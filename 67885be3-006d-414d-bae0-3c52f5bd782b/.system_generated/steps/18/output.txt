@@ -1,0 +1,15 @@
+Created At: 2026-12-01T09:01:37+02:00
+Completed At: 2026-12-01T09:01:38+02:00
+Command exited with code 0.
+
+Command output:
+UserImg identical? False
+UserImg diff 4k blocks: 593 [81920, 114688, 184320, 299008, 303104, 425984, 446464, 479232, 487424, 491520]
+SFK1: 1 hits -> [16266848]
+.sfk ascii: 2 hits -> [16214145, 16214322]
+.sfk utf16le: 0 hits -> []
+holybook: 0 hits -> []
+HOLYBOOK: 0 hits -> []
+ספרי קודש utf8: 1 hits -> [16214765]
+ספרי קודש utf16le: 1 hits -> [20257868]
+סידורון utf16le: 0 hits -> []

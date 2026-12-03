@@ -1,0 +1,17 @@
+Created At: 2026-12-01T09:48:55+02:00
+Completed At: 2026-12-01T09:48:57+02:00
+Command exited with code 0.
+
+Command output:
+Filtered Vaada output (res=0x88140494): items=0x88d87bf0, count=11, title=0x40000de2
+   [ 0] id=0x000b0004 txt=0x400002db
+   [ 1] id=0x00000060 txt=0x40000d53
+   [ 2] id=0x00000023 txt=0x40000deb
+   [ 3] id=0x000b0002 txt=0x400002d7
+   [ 4] id=0x000b0200 txt=0x40000314
+   [ 5] id=0x000b0100 txt=0x40000444
+   [ 6] id=0x000b0400 txt=0x40000c33
+   [ 7] id=0x000b0402 txt=0x400002fd
+   [ 8] id=0x000b0a00 txt=0x4000030a
+   [ 9] id=0x000b0900 txt=0x40000c59
+   [10] id=0x000b0b00 txt=0x4000f001

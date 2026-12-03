@@ -1,0 +1,25 @@
+Created At: 2026-12-01T09:24:15+02:00
+Completed At: 2026-12-01T09:24:21+02:00
+Command exited with code 0.
+
+Command output:
+   text	   data	    bss	    dec	    hex	filename
+  18124	      0	      0	  18124	   46cc	C:\Users\�\.gemini\antigravity\brain\67885be3-006d-414d-bae0-3c52f5bd782b\scratch\epub_reader\epub_reader.elf
+
+88ec47cc T __bss_end
+88ec47cc T __bss_start
+88ec0e0c T epub_close
+88ec1ee0 T epub_find_in_chapter
+88ec1620 T epub_load_chapter
+88ec0e54 T epub_open
+88ec1c60 T epub_paginate
+88ec4788 t epub_win_tab
+88ec3e50 T EpubLabel_Fill
+88ec0120 T EpubLabelHook
+88ec0100 T EpubMenuHook
+88ec3e18 T EpubReader_Open
+88ec3d24 t EpubWinProc
+88ec3334 t open_epub_and_resume
+88ec3450 t try_find_initial_epub
+
+

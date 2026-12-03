@@ -1,0 +1,77 @@
+Created At: 2026-12-01T10:55:51+02:00
+Completed At: 2026-12-01T10:55:54+02:00
+Command exited with code 0.
+
+Command output:
+=== 0x880a1c90..0x880a1dc0 (ARM) ===
+  0x880a1c90: smlalhi sl, r4, sb, r5
+  0x880a1c94: ldr pc, [pc, #-4]
+  0x880a1c98: ldrhhi r6, [r8], #0x47
+  0x880a1c9c: ldr pc, [pc, #-4]
+  0x880a1ca0: smlabthi lr, r5, r5, r1
+  0x880a1ca4: ldr pc, [pc, #-4]
+  0x880a1ca8: swphi r3, sp, [lr]
+  0x880a1cac: ldr pc, [pc, #-4]
+  0x880a1cb0: ldrshhi r7, [r0, -r1]
+  0x880a1cb4: ldr pc, [pc, #-4]
+  0x880a1cb8: strhhi r1, [lr, -pc]
+  0x880a1cbc: ldr pc, [pc, #-4]
+  0x880a1cc0: smlatbhi lr, r3, r8, r1
+  0x880a1cc4: ldr pc, [pc, #-4]
+  0x880a1cc8: smlabthi lr, sp, sl, r1
+  0x880a1ccc: ldr pc, [pc, #-4]
+epub_reader.bin len: 18052
+=== EpubMenuHook @ 0x88ec0100 ===
+  0x88ec0100: movw ip, #0xb00
+  0x88ec0104: movt ip, #0xb
+  0x88ec0108: cmp r2, ip
+  0x88ec010a: bne #0x88ec0116
+  0x88ec010c: push {r4, lr}
+  0x88ec010e: bl #0x88ec3dd8
+  0x88ec0112: movs r0, #1
+  0x88ec0114: pop {r4, pc}
+  0x88ec0116: ldr.w ip, [pc, #4]
+  0x88ec011a: bx ip
+  0x88ec011c: strb r5, [r2, r0]
+  0x88ec011e: ldrh r7, [r6, #6]
+  0x88ec0120: ldr.w ip, [pc, #0x18]
+  0x88ec0124: cmp r0, ip
+  0x88ec0126: beq #0x88ec012e
+  0x88ec0128: ldr.w ip, [pc, #0x14]
+  0x88ec012c: bx ip
+  0x88ec012e: push {r4, lr}
+=== EpubReader_Open @ 0x88ec3dd8 ===
+  0x88ec3dd8: push {r4, lr}
+  0x88ec3dda: movw r0, #0x27ac
+  0x88ec3dde: bl #0x88ec1fcc
+  0x88ec3de2: mov r4, r0
+  0x88ec3de4: cbz r0, #0x88ec3e04
+  0x88ec3de6: movs r1, #0
+  0x88ec3de8: movw r2, #0x27ac
+  0x88ec3dec: bl #0x88ec01ca
+  0x88ec3df0: ldr r0, [pc, #0x14]
+  0x88ec3df2: mov r1, r4
+  0x88ec3df4: ldr r3, [pc, #0x14]
+  0x88ec3df6: blx r3
+  0x88ec3df8: cbnz r0, #0x88ec3e04
+  0x88ec3dfa: mov r0, r4
+  0x88ec3dfc: pop.w {r4, lr}
+  0x88ec3e00: b.w #0x88ec1fdc
+  0x88ec3e04: pop {r4, pc}
+  0x88ec3e06: nop 
+  0x88ec3e08: bx r8
+  0x88ec3e0a: ldrh r4, [r5, #6]
+  0x88ec3e0c: ands r1, r2
+  0x88ec3e0e: ldrh r6, [r6]
+  0x88ec3e10: push {r0, r1, r4, lr}
+  0x88ec3e12: movs r2, #8
+  0x88ec3e14: movs r1, #0
+=== epub_win_tab @ 0x88ec4740 ===
+  0x88ec4740: 0x0000f001
+  0x88ec4744: 0x88ec3cc1
+  0x88ec4748: 0x0000f002
+  0x88ec474c: 0x00330077
+  0x88ec4750: 0x0000f030
+  0x88ec4754: 0x00000000
+  0x88ec4758: 0x05d505e7
+  0x88ec475c: 0x05d005e8

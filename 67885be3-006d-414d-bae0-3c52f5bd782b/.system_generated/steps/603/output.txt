@@ -1,0 +1,9 @@
+Created At: 2026-12-01T10:15:08+02:00
+Completed At: 2026-12-01T10:15:09+02:00
+Command exited with code 0.
+
+Command output:
+res[0x10..0x100]: ['0x140', '0xb23ea4', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+UTF-16LE 'חתימה': [('0x26e6e4', '\x80\nחתימה\x00\x80\x14הגדרות טפט\x80\x10פרופילים\x80\x0e'), ('0x8d33e8', '\x80\x1cחתימה אוטומטית\x80\x14פרטי תצורה\x80\x1eקב')]
+UTF-8 'Signature': [('0x1b8854', b'rs\x00\x00Signature\x00\x00\x00Wallpaper settings\x00\x00Clear\x00\x00\x00Profiles\x00\x00\x00\x00NO SIM\x00\x00'), ('0x1dc894', b"es\x00\x00Signature\x00\x00\x00Param\xe8tres de fonds d'\xe9cran\x00Profils\x00S'il vous pl"), ('0x2bbed0', b'\x00\x00\x00\x00Signature\x00\x00\x00Ikke lagre\x00\x00Wallpaper settings\x00\x00Clear\x00\x00\x00Profiles'), ('0x8c96a0', b'ire\x00Signature automatique\x00\x00\x00Configuration des donn\xe9es\x00\x00\x00Configur')]
+UTF-8 'signature': [('0x8c7111', b'uto signature\x00\x00Configuration information\x00\x00\x00Receive configuration'), ('0x8d8c55', b'uto signature\x00\x00Configuration information\x00\x00\x00Receive configuration')]

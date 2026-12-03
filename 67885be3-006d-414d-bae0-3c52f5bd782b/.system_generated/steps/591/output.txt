@@ -1,0 +1,58 @@
+Created At: 2026-12-01T10:13:43+02:00
+Completed At: 2026-12-01T10:13:45+02:00
+Command exited with code 0.
+
+Command output:
+Diffs in EditSMS_0x880C: ['0x880c474c', '0x880c474e', '0x880d098a', '0x880d098c'] (total halfwords=4)
+Diffs in SMS_0x8839: ['0x8839c3d4', '0x8839c406', '0x8839c456', '0x8839c458'] (total halfwords=4)
+Diffs in SMS_NV_0x885E: ['0x885ee3da', '0x885ee3dc', '0x885ee3e8', '0x885ee3ea', '0x885ee426', '0x885ee428'] (total halfwords=6)
+Diffs in SMS_Menu_0x88144: ['0x881446d0', '0x881446d2', '0x881446e8', '0x88144f10', '0x88144f12'] (total halfwords=5)
+Diffs in SMS_Tab_0x8842: ['0x8842a130', '0x8842a132', '0x8842a328', '0x8842a32a', '0x8842a358'] (total halfwords=5)
+=== מלאה_92 0x8839c3ce..0x8839c418 ===
+  0x8839c3ce: movs     r0, #0
+  0x8839c3d0: bl       #0x8839c046
+  0x8839c3d4: movs     r2, #1
+  0x8839c3d6: mov      r1, r4
+  0x8839c3d8: mov      r0, r7
+  0x8839c3da: bl       #0x8835f4e0
+  0x8839c3de: adds     r4, r4, #1
+  0x8839c3e0: cmp      r4, #2
+  0x8839c3e2: blo      #0x8839c3d4
+  0x8839c3e4: mov      r1, r7
+  0x8839c3e6: mov      r0, sl
+  0x8839c3e8: bl       #0x880b9ebc
+  0x8839c3ec: ldr      r3, [pc, #0x150]
+  0x8839c3ee: mov      r2, sb
+  0x8839c3f0: ldr      r1, [pc, #0x154]
+  0x8839c3f2: mov      r0, sl
+  0x8839c3f4: subs     r3, #0x8d
+  0x8839c3f6: str      r5, [sp]
+  0x8839c3f8: subs     r1, #0x9f
+  0x8839c3fa: bl       #0x88b4a31e
+  0x8839c3fe: b        #0x8839c3c6
+  0x8839c400: movs     r0, #1
+  0x8839c402: bl       #0x8839c046
+  0x8839c406: movs     r2, #1
+  0x8839c408: mov      r1, r4
+  0x8839c40a: mov      r0, r7
+  0x8839c40c: bl       #0x8835f4e0
+  0x8839c410: adds     r4, r4, #1
+  0x8839c412: cmp      r4, #2
+  0x8839c414: blo      #0x8839c406
+  0x8839c416: b        #0x8839c3c6
+=== 0x885da4de & 0x885dae70 ===
+  0x885da4de: push     {r4, lr}
+  0x885da4e0: movs     r4, #0
+  0x885da4e2: bl       #0x8836691c
+  0x885da4e6: cbz      r0, #0x885da502
+  0x885da4e8: movs     r1, #1
+  0x885da4ea: bl       #0x88ac4890
+  0x885da4ee: movs     r4, r0
+  0x885da4f0: bne      #0x885da500
+  0x885da4f2: movw     r2, #0xf3f
+  0x885da4f6: subw     r1, pc, #0x54c
+  0x885da4fa: adr      r0, #0x1d0
+  0x885da4fc: blx      #0x880a1ce4
+  0x885da500: ldr      r4, [r4, #4]
+  0x885da502: mov      r0, r4
+  0x885da504: pop      {r4, pc}

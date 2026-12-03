@@ -1,0 +1,93 @@
+Created At: 2026-12-01T09:05:17+02:00
+Completed At: 2026-12-01T09:05:19+02:00
+Command exited with code 0.
+
+Command output:
+=== UMS9117.xml ===
+<?xml version="1.0" encoding="UTF-8"?>
+<!--  FlashTypeID: 0, means Nor Flash;1, means Nand Flash       -->
+<!--  File-Flag: 0, means this file need not  input file path   -->
+<!--             1, means this file need input file path        -->
+<!--  File-CheckFlag: 0, this file is optional                  -->
+<!--                  1, must select this file                  -->
+<!--                  2, means not check this file in pack      -->
+<!--  Mode: 0, means single mode; 1, means DualMode             -->
+<!--  File-Type: MasterImage,means it will add BOOT_PARAM       -->
+<!--             and OS_INFO information to file                -->
+<!--  File-ID: Can not be changed,it is used by tools           -->
+<!--  File-IDAlias: This is  for GUI display can be changed     -->
+<BMAConfig>
+	<ProductList>
+		<Product name="UMS9117">
+			<SchemeName>UMS9117</SchemeName>
+			<FlashTypeID>1</FlashTypeID>
+			<Mode>0</Mode>
+			<NvBaseAddrChangeFlag>0</NvBaseAddrChangeFlag>
+			<NvNewBasePosition>1</NvNewBasePosition>
+			<NVOrgFlag>1</NVOrgFlag>
+			<NVOrgBasePosition>1</NVOrgBasePosition>
+			<OmaDMFlag>1</OmaDMFlag>
+			<RebootByAT>0</RebootByAT>
+			<NVBackup backup="1">
+				<NVItem name="Calibration" backup="1">
+					<ID>0xFFFFFFFF</ID>
+					<BackupFlag use="1">
+						<NVFlag name ="Replace" check ="0"></NVFlag>
+						<NVFlag name ="Continue" check ="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="IMEI" backup="1">
+					<ID>0xFFFFFFFF</ID>
+					<BackupFlag use="1">
+						<NVFlag name ="Continue" check ="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="LTE_gain_table" backup="1">
+					<ID>0xA2C</ID>
+					<BackupFlag use="1">
+						<NVFlag name="Continue" check="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="LTE_gain_table_flag" backup="1">
+					<ID>0xA28</ID>
+					<BackupFlag use="1">
+						<NVFlag name="Continue" check="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="LTE_Calibration" backup="1">
+					<ID>0xA05</ID>
+					<BackupFlag use="1">
+						<NVFlag name="Replace" check="0"></NVFlag>
+						<NVFlag name="Continue" check="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="LTE_Cali_Band1" backup="1">
+					<ID>0x9C4</ID>
+					<BackupFlag use="1">
+						<NVFlag name="Continue" check="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="LTE_Cali_Band2" backup="1">
+					<ID>0xA04</ID>
+					<BackupFlag use="1">
+						<NVFlag name="Continue" check="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="LTE_Cali_Band3" backup="1">
+					<ID>0x9C8</ID>
+					<BackupFlag use="1">
+						<NVFlag name="Continue" check="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="LTE_Cali_Band4" backup="1">
+					<ID>0x9C9</ID>
+					<BackupFlag use="1">
+						<NVFlag name="Continue" check="0"></NVFlag>
+					</BackupFlag>
+				</NVItem>
+				<NVItem name="LTE_Cali_Band5" backup="1">
+					<ID>0x9CA
+UserImg size: 16773120 0xfff000
+UserImg first 64 bytes: 44485442010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000eeff00000000000000000000000000
+UserImg first 16 uint32: ['0x42544844', '0x1', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0x0', '0xffee00', '0x0', '0x0', '0x0']
+UserImg last non-00/FF byte at: 0xffe4a2 free tail bytes: 2910

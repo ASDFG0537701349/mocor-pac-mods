@@ -1,0 +1,19 @@
+Created At: 2026-12-01T10:44:47+02:00
+Completed At: 2026-12-01T10:44:49+02:00
+Command exited with code 0.
+
+Command output:
+0x885ee7f6 hex: 10b5fff7ecff40b1ef48d0f8c80b022803d0032801d0012010bd002010bd
+  0x885ee7f6: push     {r4, lr}
+  0x885ee7f8: bl       #0x885ee7d4
+  0x885ee7fc: cbz      r0, #0x885ee810
+  0x885ee7fe: ldr      r0, [pc, #0x3bc]
+  0x885ee800: ldr.w    r0, [r0, #0xbc8]
+  0x885ee804: cmp      r0, #2
+  0x885ee806: beq      #0x885ee810
+  0x885ee808: cmp      r0, #3
+  0x885ee80a: beq      #0x885ee810
+  0x885ee80c: movs     r0, #1
+  0x885ee80e: pop      {r4, pc}
+  0x885ee810: movs     r0, #0
+  0x885ee812: pop      {r4, pc}
