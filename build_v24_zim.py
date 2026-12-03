@@ -88,10 +88,12 @@ def main():
         raise SystemExit("Wrong v23 PAC SHA-256; refusing to patch")
     blobs = compile_reader()
     pac = bytearray(raw)
+    cnt = base.r32(pac, base.MAIN_COUNT)
+    main_slot = 0x88D87BF0 + (cnt - 1) * 40
     if base.r32(pac, MENU_HOOK_PTR) != 0x88EDC001 or \
        base.r32(pac, LABEL_HOOK_PTR) != 0x88EDC021 or \
-       base.r32(pac, MAIN_SLOT) != 0x000B0B00 or \
-       base.r32(pac, base.MAIN_COUNT) != 13:
+       cnt not in (12, 13) or \
+       base.r32(pac, main_slot) != 0x000B0B00:
         raise SystemExit("v23 menu/hook preconditions failed")
     for section, (start, end) in REGIONS.items():
         lo, hi = base.off(start), base.off(end - 1) + 1
@@ -100,7 +102,7 @@ def main():
         pac[lo:lo + len(blobs[section])] = blobs[section]
     base.w32(pac, MENU_HOOK_PTR, REGIONS[".cave_a"][0] | 1)
     base.w32(pac, LABEL_HOOK_PTR, (REGIONS[".cave_a"][0] + 0x20) | 1)
-    base.w32(pac, MAIN_SLOT, TOOLS_MENU_ID)
+    base.w32(pac, main_slot, TOOLS_MENU_ID)
     crc1 = base.crc16(pac[:base.CRC_OFF])
     crc2 = base.crc16(pac[base.CRC_OFF + 4:])
     struct.pack_into("<HH", pac, base.CRC_OFF, crc1, crc2)

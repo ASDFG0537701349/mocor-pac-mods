@@ -456,3 +456,59 @@ void GamesLabel_Fill(MMI_STRING_T *out) {
     static const uint16_t w_name[] = { 0x05DE,0x05E9,0x05D7,0x05E7,0x05D9,0x05DD, 0 };
     if (out) { out->wstr_ptr = (uint16_t *)w_name; out->wstr_len = 6; out->is_ucs2 = 0; }
 }
+
+static uint32_t ico_blend(uint32_t bg, uint32_t fg, uint32_t a) {
+    uint32_t rb = (((fg & 0x00FF00FFu) * a + (bg & 0x00FF00FFu) * (255u - a)) >> 8) & 0x00FF00FFu;
+    uint32_t g  = (((fg & 0x0000FF00u) * a + (bg & 0x0000FF00u) * (255u - a)) >> 8) & 0x0000FF00u;
+    uint32_t aa = ((fg >> 24) * a + (bg >> 24) * (255u - a)) / 255u;
+    return (aa << 24) | rb | g;
+}
+
+__attribute__((section(".text2")))
+void MainMenu_LoadIconsHook(uint8_t *ctx) {
+    ((void (*)(void *))(0x88FC14D9u))(ctx);
+    for (int i = 0; i < 9; i++) {
+        if (ctx[0x28 + i] != 5) continue;
+        uint32_t *buf = (uint32_t *)FN_SCI_ALLOCA((48u * 48u + 2u) * 4u, "g_ico", 1);
+        if (!buf) return;
+        buf[0] = 48u;
+        buf[1] = 48u;
+        uint32_t *px = buf + 2;
+        for (int y = 0; y < 48; y++) {
+            uint32_t r = (uint32_t)(58 + (y * 52) / 47);
+            uint32_t g = (uint32_t)(72 - (y * 40) / 47);
+            uint32_t b = (uint32_t)(210 - (y * 42) / 47);
+            uint32_t base = 0xFF000000u | (r << 16) | (g << 8) | b;
+            for (int x = 0; x < 48; x++) {
+                /* Rounded square 44x44 centered at (23.5, 23.5) with radius 10 */
+                int dx = x < 12 ? 12 - x : (x > 35 ? x - 35 : 0);
+                int dy = y < 12 ? 12 - y : (y > 35 ? y - 35 : 0);
+                int d2 = dx * dx + dy * dy;
+                if (x < 2 || x > 45 || y < 2 || y > 45 || d2 > 121) { *px++ = 0; continue; }
+                uint32_t c = base;
+                if (d2 > 100) c = ico_blend(0x00000000u, base, (uint32_t)((121 - d2) * 12));
+                if (y <= 5 && d2 <= 90) c = ico_blend(c, 0xFFFFFFFFu, 48);
+                /* Gamepad body: two grips + center bridge */
+                int gx = x - 24, gy = y - 24;
+                int l2 = (x - 14) * (x - 14) + (y - 25) * (y - 25);
+                int r2 = (x - 33) * (x - 33) + (y - 25) * (y - 25);
+                int in_body = (l2 <= 72) || (r2 <= 72) || (gx >= -10 && gx <= 10 && gy >= -6 && gy <= 5);
+                if (in_body) {
+                    c = 0xFFF8FAFCu;
+                    if (y > 28) c = 0xFFE2E8F0u;
+                    /* Left D-pad */
+                    if (((x >= 13 && x <= 15 && y >= 21 && y <= 27) || (y >= 23 && y <= 25 && x >= 11 && x <= 17)))
+                        c = 0xFF1E293Bu;
+                    /* Right 4 colored ABXY buttons */
+                    if ((x - 33) * (x - 33) + (y - 21) * (y - 21) <= 2) c = 0xFFFACC15u; /* yellow */
+                    if ((x - 33) * (x - 33) + (y - 27) * (y - 27) <= 2) c = 0xFF22C55Eu; /* green */
+                    if ((x - 30) * (x - 30) + (y - 24) * (y - 24) <= 2) c = 0xFF3B82F6u; /* blue */
+                    if ((x - 36) * (x - 36) + (y - 24) * (y - 24) <= 2) c = 0xFFEF4444u; /* red */
+                }
+                *px++ = c;
+            }
+        }
+        ((uint32_t *)ctx)[1 + i] = (uint32_t)buf;
+        return;
+    }
+}

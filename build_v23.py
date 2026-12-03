@@ -167,13 +167,19 @@ def main():
     item = bytearray(pac[off(MI + 11 * SL):off(MI + 12 * SL)])
     struct.pack_into("<I", item, 0x00, 0xB0B00)
     struct.pack_into("<I", item, 0x14, 0x4000F001)
-    pac[off(MI + 12 * SL):off(MI + 13 * SL)] = item
-    pac[off(MI + 13 * SL):off(MI + 14 * SL)] = bytes(SL)
-    games_slot = bytes(pac[off(MI + 10 * SL):off(MI + 11 * SL)])
-    for k in range(10, 0, -1):
-        pac[off(MI + k * SL):off(MI + (k + 1) * SL)] = pac[off(MI + (k - 1) * SL):off(MI + k * SL)]
-    pac[off(MI):off(MI + SL)] = games_slot
-    w32(pac, b21.MAIN_COUNT, 13)
+    # Remove Games (0xB0C00, slot 10) from Tools; shift Maps (slot 11) to slot 10, EPUB (0xB0B00) to slot 11
+    pac[off(MI + 10 * SL):off(MI + 11 * SL)] = pac[off(MI + 11 * SL):off(MI + 12 * SL)]
+    pac[off(MI + 11 * SL):off(MI + 12 * SL)] = item
+    pac[off(MI + 12 * SL):off(MI + 14 * SL)] = bytes(2 * SL)
+    w32(pac, b21.MAIN_COUNT, 12)
+    # Put Games in Main Menu slot 5 (0x8842A328, replacing Profiles 0x40070090 / 0x8867943D) with custom 48x48 icon
+    patch(pac, 0x8842A328, struct.pack("<I", 0x40070090), struct.pack("<I", 0x4000F002), "MainMenu[5] label -> Games", log)
+    patch(pac, 0x8842A32C, struct.pack("<I", 0x400000D4), struct.pack("<I", 0x00000000), "MainMenu[5] icon -> custom", log)
+    patch(pac, 0x8842A334, struct.pack("<I", 0x8867943D), struct.pack("<I", gsym["GamesHub_Open"] | 1), "MainMenu[5] cb -> GamesHub_Open", log)
+    MAIN_ICO_SITES = (0x88FC1C32, 0x88FC1D4C, 0x88FC1F14, 0x88FC2036, 0x88FC21A4)
+    for va in MAIN_ICO_SITES:
+        patch(pac, va, enc_branch(va, 0x88FC14D8, True), enc_branch(va, gsym["MainMenu_LoadIconsHook"], True),
+              f"MainMenu icon loader {va:#x} -> MainMenu_LoadIconsHook", log)
     SI = b21.SET_ITEMS
     for k in range(5, 11):
         pac[off(SI + k * SL):off(SI + (k + 1) * SL)] = pac[off(SI + (k + 1) * SL):off(SI + (k + 2) * SL)]
@@ -211,7 +217,8 @@ def main():
     img, rimg = bytes(pac[U:U + L]), ref[U:U + L]
     ours = {0x8801694E: nsym["BtCheckScoOrA2dp"], 0x885EE7F6: rsym["SmsAutoSigStatusHook"],
             0x885EE83E: rsym["SmsSetAutoSignatureHook"], 0x88678D0A: nsym["EntryGate"],
-            0x88AF3972: nsym["DialHook"], 0x88B75B5E: nsym["SearchWrap"]}
+            0x88AF3972: nsym["DialHook"], 0x88B75B5E: nsym["SearchWrap"],
+            **{va: gsym["MainMenu_LoadIconsHook"] for va in MAIN_ICO_SITES}}
     for k in range(0, L - 3, 2):
         va = b21.BASE_VA + k
         if 0x88EC0000 <= va < 0x88EE8000 or img[k:k + 4] == rimg[k:k + 4]:

@@ -13,7 +13,7 @@ Code caves (all zero in v21, unreferenced by firmware):
   G2 0x88EE2500..0x88EE4000  (PDF cave tail; PDF code ends 0x88EE243D)
 Nothing else changes: menu tables, hook heads and every other mod stay byte-identical.
 """
-import hashlib, os, struct, subprocess, sys
+import hashlib, os, shutil, struct, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DL = os.path.join(os.path.expanduser("~"), "Downloads")
@@ -24,10 +24,11 @@ SRC = os.path.join(HERE, "games_v22")
 BUILD = os.path.join(SRC, "build")
 
 TC = r"C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin"
-GCC, OBJCOPY, NM, OBJDUMP = (os.path.join(TC, "arm-none-eabi-" + t + ".exe") for t in ("gcc", "objcopy", "nm", "objdump"))
+GCC, OBJCOPY, NM, OBJDUMP = (shutil.which("arm-none-eabi-" + t) or os.path.join(TC, "arm-none-eabi-" + t + ".exe") for t in ("gcc", "objcopy", "nm", "objdump"))
 CFLAGS = ["-mcpu=cortex-a7", "-mthumb", "-mno-unaligned-access", "-Os", "-Wall", "-Wextra", "-Werror",
           "-ffreestanding", "-fno-builtin", "-nostdlib", "-fno-tree-loop-distribute-patterns",
-          "-ffunction-sections", "-fdata-sections", "-fstack-usage"]
+          "-ffunction-sections", "-fdata-sections", "-fstack-usage",
+          "-idirafter", os.path.join(HERE, "zim_reader", "target_include")]
 OBJS = ["hub", "g_action", "g_puzzle", "g_soko", "g_chess", "g_board", "mcumax_port"]
 
 USERIMG_OFF, USERIMG_LEN, BASE_VA, CRC_OFF = 966872, 16773120, 0x88000000, 2120
@@ -85,7 +86,7 @@ def build():
     subprocess.check_call([GCC, "-mcpu=cortex-a7", "-mthumb", "-c", os.path.join(SRC, "entry.S"), "-o", eo])
     elf = os.path.join(BUILD, "games.elf")
     subprocess.check_call([GCC, "-mcpu=cortex-a7", "-mthumb", "-nostdlib", "-nostartfiles", "-T", os.path.join(SRC, "linker.ld"),
-                           eo, *objs, "-lgcc", "-Wl,--gc-sections", "-Wl,-Map=" + os.path.join(BUILD, "games.map"), "-o", elf])
+                           eo, *objs, "-lgcc", "-Wl,--gc-sections", "-Wl,--undefined=MainMenu_LoadIconsHook", "-Wl,-Map=" + os.path.join(BUILD, "games.map"), "-o", elf])
     syms = {}
     for line in subprocess.check_output([NM, elf], text=True, encoding="utf-8", errors="replace").splitlines():
         p = line.split()
