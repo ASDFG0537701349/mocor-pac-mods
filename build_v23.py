@@ -19,7 +19,7 @@ Steps
      The signature hooks (b.w at 0x885EE83E / 0x885EE7F6 -> util.c) are re-encoded from symbols.
   5. pointer / branch scans, cave overlap checks, CRC1/CRC2
 """
-import hashlib, os, struct, subprocess, sys
+import hashlib, os, shutil, struct, subprocess, sys
 
 import build_v21 as b21
 import build_v22 as b22
@@ -61,7 +61,8 @@ def dec_branch(pac, va):
 def build_reader():
     os.makedirs(BUILD, exist_ok=True)
     ep_d = os.path.join(HERE, "epub_reader_v2")
-    subprocess.check_call([sys.executable, "-I", os.path.join(ep_d, "gen_fonts.py")])
+    if os.name == "nt" or not os.path.exists(os.path.join(ep_d, "fonts_blob.h")):
+        subprocess.check_call([sys.executable, "-I", os.path.join(ep_d, "gen_fonts.py")])
     pdf_o, doc_o, img_o = (os.path.join(BUILD, n) for n in ("pdf.o", "doc_formats.o", "img_dec.o"))
     subprocess.check_call([GCC, *CFLAGS, "-c", os.path.join(ep_d, "pdf.c"), "-o", pdf_o])
     subprocess.check_call([GCC, *CFLAGS, "-c", os.path.join(ep_d, "img_dec.c"), "-o", img_o])
@@ -70,7 +71,8 @@ def build_reader():
     subprocess.check_call([GCC, *CFLAGS, "-T", os.path.join(ep_d, "linker_v23.ld"),
                            *[os.path.join(ep_d, s) for s in ("entry.S", "util.c", "inflate.c", "epub.c", "epub_ui.c")],
                            pdf_o, doc_o, img_o, "-lgcc", "-o", elf])
-    dis = subprocess.check_output([os.path.join(b21.TC, "arm-none-eabi-objdump.exe"), "-d", elf], text=True,
+    objdump = shutil.which("arm-none-eabi-objdump") or os.path.join(b21.TC, "arm-none-eabi-objdump.exe")
+    dis = subprocess.check_output([objdump, "-d", elf], text=True,
                                   encoding="utf-8", errors="replace")
     for fn in ("rd16", "rd32", "d_rd16", "d_rd32"):
         body = dis.split(f"<{fn}>:", 1)
@@ -212,9 +214,11 @@ def main():
         die("maps hooks do not chain to the games hooks")
     # every BL/B.W that a mod planted in the firmware (= differs from the PAC before any mod cave,
     # read-only reference) and that lands in a cave must be one of the sites this build re-encoded
-    ref = open(os.path.join(b21.DL, "TEST_6_public_vaada_plus_holybooks_final.pac"), "rb").read()
+    ref_pac = os.path.join(b21.DL, "TEST_6_public_vaada_plus_holybooks_final.pac")
+    ref_bin = os.path.join(HERE, "67885be3-006d-414d-bae0-3c52f5bd782b", "scratch", "unpacked", "EXEC_USER_IMAGE.bin")
     U, L = b21.USERIMG_OFF, b21.USERIMG_LEN
-    img, rimg = bytes(pac[U:U + L]), ref[U:U + L]
+    img = bytes(pac[U:U + L])
+    rimg = open(ref_pac, "rb").read()[U:U + L] if os.path.exists(ref_pac) else open(ref_bin, "rb").read()
     ours = {0x8801694E: nsym["BtCheckScoOrA2dp"], 0x885EE7F6: rsym["SmsAutoSigStatusHook"],
             0x885EE83E: rsym["SmsSetAutoSignatureHook"], 0x88678D0A: nsym["EntryGate"],
             0x88AF3972: nsym["DialHook"], 0x88B75B5E: nsym["SearchWrap"],

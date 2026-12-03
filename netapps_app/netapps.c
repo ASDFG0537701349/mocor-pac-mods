@@ -13,7 +13,7 @@
  *
  * No .data/.bss: the cave lives in the read-only firmware image.
  */
-#include "..\epub_reader_v2\mocor_api.h"
+#include "../epub_reader_v2/mocor_api.h"
 
 #define FN_GPRS_GetSwitch   ((uint32_t (*)(void))0x88B2EAE7u)
 #define FN_GPRS_SetSwitch   ((uint32_t (*)(uint32_t))0x88B2ED05u)

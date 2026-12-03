@@ -21,7 +21,7 @@ Changes vs v20 (UserImg only):
   * Israel maps moved 0x88EDA000 -> 0x88EDD000, with map-file chooser (card)
   * EPUB reader rebuilt with PDF support; PDF engine in its own cave 0x88EE0000
 """
-import hashlib, os, struct, subprocess, sys
+import hashlib, os, shutil, struct, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DL = os.path.join(os.path.expanduser("~"), "Downloads")
@@ -31,9 +31,10 @@ BASE_SHA = "9f652b70bfb382655e67a6399fa68b1221a5d133ee5d835cb869b02913745cca"
 BUILD = os.path.join(HERE, "build_v21")
 
 TC = r"C:\Program Files (x86)\Arm GNU Toolchain arm-none-eabi\14.2 rel1\bin"
-GCC, OBJCOPY, NM = (os.path.join(TC, "arm-none-eabi-" + t + ".exe") for t in ("gcc", "objcopy", "nm"))
+GCC, OBJCOPY, NM = (shutil.which("arm-none-eabi-" + t) or os.path.join(TC, "arm-none-eabi-" + t + ".exe") for t in ("gcc", "objcopy", "nm"))
 CFLAGS = ["-mcpu=cortex-a7", "-mthumb", "-mno-unaligned-access", "-Os", "-Wall", "-Wextra", "-Werror",
-          "-ffreestanding", "-fno-builtin", "-nostdlib", "-nostartfiles", "-fno-tree-loop-distribute-patterns"]
+          "-ffreestanding", "-fno-builtin", "-nostdlib", "-nostartfiles", "-fno-tree-loop-distribute-patterns",
+          "-idirafter", os.path.join(HERE, "zim_reader", "target_include")]
 
 USERIMG_OFF, USERIMG_LEN, BASE_VA, CRC_OFF = 966872, 16773120, 0x88000000, 2120
 

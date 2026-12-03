@@ -698,12 +698,7 @@ static void pimg_clamp(app_t *a) {
     if (a->pimg_x < 0) a->pimg_x = 0;
 }
 
-static int page_has_no_text(app_t *a) {
-    const char *t = a->book.clean_utf8;
-    return !t || a->book.clean_len == 0 || (a->book.clean_len == 3 && (uint8_t)t[0] == 0xE2 && (uint8_t)t[1] == 0x80 && (uint8_t)t[2] == 0x94);
-}
-
-/* after a PDF page was loaded: show it as a picture (scanned pages, or when the reader asked for it).
+/* after a PDF page was loaded: show it as a picture (default for PDFs, unless text mode was chosen).
    mode/val as load_chapter_at: 0 = y position, 1 = bottom, 2 = fraction (1/10000 of the height) */
 static void pimg_load(app_t *a, uint8_t mode, uint32_t val) {
     pimg_free(a);
