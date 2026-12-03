@@ -17,8 +17,7 @@ import os, sys, zlib
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FACES = [("frank", r"C:\Windows\Fonts\frank.ttf"),
-         ("sans", os.path.join(HERE, "third_party", "alef", "Alef-Regular.ttf"))]
+FACES = [("frank", r"C:\Windows\Fonts\frank.ttf")]   # v23: Sans removed (space for the scanned-PDF page view)
 SIZES = [14, 16, 18, 20, 22, 24, 26]   # 7 levels (cave space: games v22 + reader share 0x88EC0100..0x88EE4000)
 BASE = list(range(0x20, 0x7F)) + list(range(0x05D0, 0x05EB)) + [0x05BE, 0x05C3, 0x05F3, 0x05F4,
         0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2026, 0x20AA]

@@ -20,6 +20,7 @@
 #include "epub.h"
 #include "util.h"
 #include "inflate.h"
+#include "img_dec.h"
 
 #define PDF_SEC __attribute__((section(".pdf.text")))
 
@@ -183,7 +184,7 @@ PDF_SEC static int xset(pdf_t *p, uint32_t num, uint32_t v) {
     return 0;
 }
 
-PDF_SEC static uint8_t *get_stream_at(pdf_t *p, uint32_t off, uint32_t max_out, uint32_t *out_len);
+PDF_SEC static uint8_t *get_stream_at(pdf_t *p, uint32_t off, uint32_t max_out, uint32_t *out_len, int raw);
 
 PDF_SEC static int load_objstm(pdf_t *p, uint32_t stm_num) {
     if (p->c_data && p->c_num == stm_num) return 0;
@@ -191,7 +192,7 @@ PDF_SEC static int load_objstm(pdf_t *p, uint32_t stm_num) {
     uint32_t x = xget(p, stm_num);
     if (!x || (x & XREF_STM)) return -1;
     uint32_t len = 0;
-    uint8_t *d = get_stream_at(p, x - 1, 1024u * 1024u, &len);
+    uint8_t *d = get_stream_at(p, x - 1, 1024u * 1024u, &len, 0);
     if (!d) return -1;
     p->c_data = d; p->c_len = len; p->c_num = stm_num;
     return 0;
@@ -257,7 +258,8 @@ PDF_SEC static int dict_int(pdf_t *p, const char *d, const char *e, const char *
 }
 
 /* stream of the object whose text starts at file offset `off` */
-PDF_SEC static uint8_t *get_stream_at(pdf_t *p, uint32_t off, uint32_t max_out, uint32_t *out_len) {
+/* keep_raw != 0: the stored bytes, whatever the filter (page images are decoded by img_dec.c) */
+PDF_SEC static uint8_t *get_stream_at(pdf_t *p, uint32_t off, uint32_t max_out, uint32_t *out_len, int keep_raw) {
     *out_len = 0;
     char *hd = (char *)os_alloc(1024 + 1);
     if (!hd) return NULL;
@@ -286,15 +288,15 @@ PDF_SEC static uint8_t *get_stream_at(pdf_t *p, uint32_t off, uint32_t max_out, 
     uint32_t slen = 0;
     int have_len = dict_int(p, hd, st, "Length", &slen);
     os_free(hd);
-    if (other_f) return NULL;
+    if (other_f && !keep_raw) return NULL;
     if (data >= p->fsize) return NULL;
     if (!have_len || slen == 0 || slen > p->fsize - data) slen = p->fsize - data;  /* bad /Length: read to EOF */
-    if (slen > PDF_MAX_COMP) slen = PDF_MAX_COMP;
+    if (slen > (keep_raw ? max_out : PDF_MAX_COMP)) slen = keep_raw ? max_out : PDF_MAX_COMP;
 
     uint8_t *raw = (uint8_t *)os_alloc(slen + 1);
     if (!raw) return NULL;
     if (read_at(p, data, raw, slen, &got) != 0 || got == 0) { os_free(raw); return NULL; }
-    if (!flate_f) {
+    if (!flate_f || keep_raw) {
         if (got > max_out) got = max_out;
         raw[got] = 0;
         *out_len = got;
@@ -309,7 +311,7 @@ PDF_SEC static uint8_t *get_stream(pdf_t *p, uint32_t num, uint32_t max_out, uin
     *out_len = 0;
     uint32_t x = xget(p, num);
     if (!x || (x & XREF_STM)) return NULL;          /* streams are never inside ObjStm */
-    return get_stream_at(p, x - 1, max_out, out_len);
+    return get_stream_at(p, x - 1, max_out, out_len, 0);
 }
 
 /* ------------------------------------------------------------ open: scan */
@@ -382,7 +384,7 @@ PDF_SEC static void index_objstm(pdf_t *p) {
         int ok;
         uint32_t cnt = nv ? parse_uint(&nv, e, &ok) : 0;
         if (cnt == 0 || cnt > 4095) continue;
-        uint8_t *d = get_stream_at(p, x - 1, 1024u * 1024u, &len);
+        uint8_t *d = get_stream_at(p, x - 1, 1024u * 1024u, &len, 0);
         if (!d) continue;
         const char *s = (const char *)d, *de = s + len;
         for (uint32_t i = 0; i < cnt; i++) {
@@ -1111,4 +1113,188 @@ int pdf_load_page(epub_book_t *book, uint16_t idx) {
     book->clean_len = t.n;
     book->cur_chapter = idx;
     return EPUB_OK;
+}
+
+/* ------------------------------------------------------------ page as image (scanned PDFs) */
+#define PDF_IMG_RAW_MAX (3u * 1024u * 1024u + 512u * 1024u)
+
+/* /Resources of a page (inherited from /Parent nodes); the dictionary text is left in p->obuf.
+   Returns its length, 0 if none. */
+PDF_SEC static uint32_t page_resources(pdf_t *p, uint32_t node, const char **rv) {
+    for (int depth = 0; depth < 10 && node; depth++) {
+        uint32_t n = get_obj(p, node);
+        if (!n) return 0;
+        const char *e = p->obuf + n, *r = find_key(p->obuf, e, "Resources");
+        if (r) {
+            uint32_t rr = parse_ref(r, e);
+            if (rr) { n = get_obj(p, rr); *rv = p->obuf; return n; }
+            *rv = r;
+            return (uint32_t)(e - r);
+        }
+        const char *pv = find_key(p->obuf, e, "Parent");
+        node = pv ? parse_ref(pv, e) : 0;
+    }
+    return 0;
+}
+
+/* object numbers of the /XObject entries of a resource dictionary (in p->obuf) */
+PDF_SEC static uint32_t xobj_list(pdf_t *p, const char *rv, uint32_t rlen, uint32_t *out, uint32_t cap) {
+    const char *e = rv + rlen, *xv = find_key(rv, e, "XObject");
+    if (!xv) return 0;
+    uint32_t xr = parse_ref(xv, e);
+    if (xr) { uint32_t n = get_obj(p, xr); xv = p->obuf; e = p->obuf + n; }
+    xv = skip_ws(xv, e);
+    if (xv + 2 > e || xv[0] != '<' || xv[1] != '<') return 0;
+    const char *xe = value_end(xv, e), *s = xv + 2;
+    uint32_t cnt = 0;
+    while (s < xe && cnt < cap) {
+        s = skip_ws(s, xe);
+        if (s >= xe || *s != '/') { s++; continue; }
+        const char *t = ++s;
+        while (t < xe && !is_delim(*t)) t++;
+        uint32_t r = parse_ref(t, xe);
+        if (r) out[cnt++] = r;
+        s = value_end(t, xe);
+    }
+    return cnt;
+}
+
+PDF_SEC static int name_is(const char *v, const char *e, const char *nm) {
+    v = skip_ws(v, e);
+    uint32_t l = (uint32_t)k_strlen(nm);
+    return v + 1 + l <= e && *v == '/' && k_memcmp(v + 1, nm, l) == 0 && (v + 1 + l == e || is_delim(v[1 + l]));
+}
+
+PDF_SEC static uint32_t dict_uint(pdf_t *p, const char *d, const char *e, const char *key, uint32_t dflt) {
+    const char *v = find_key(d, e, key);
+    if (!v) return dflt;
+    int ok;
+    uint32_t r = parse_uint(&v, e, &ok);
+    (void)p;
+    return ok ? r : dflt;
+}
+
+/* codec of one filter name at v */
+PDF_SEC static int filter_kind(const char *v, const char *e) {
+    if (name_is(v, e, "FlateDecode") || name_is(v, e, "Fl")) return 100;
+    if (name_is(v, e, "DCTDecode") || name_is(v, e, "DCT")) return IMGF_DCT;
+    if (name_is(v, e, "CCITTFaxDecode") || name_is(v, e, "CCF")) return IMGF_CCITT;
+    if (name_is(v, e, "JBIG2Decode")) return IMGF_JBIG2;
+    if (name_is(v, e, "JPXDecode")) return IMGF_JPX;
+    return IMGF_OTHER;
+}
+
+/* fills ii from the image dictionary in p->obuf[0..n) */
+PDF_SEC static void image_info(pdf_t *p, uint32_t n, img_info_t *ii) {
+    const char *d = p->obuf, *e = p->obuf + n;
+    k_memset(ii, 0, sizeof(*ii));
+    ii->w = dict_uint(p, d, e, "Width", 0);
+    ii->h = dict_uint(p, d, e, "Height", 0);
+    ii->bpc = (uint8_t)dict_uint(p, d, e, "BitsPerComponent", 8);
+    ii->ncomp = 1;
+    const char *v = find_key(d, e, "ImageMask");
+    if (v && k_memcmp(skip_ws(v, e), "true", 4) == 0) { ii->mask = 1; ii->bpc = 1; }
+    v = find_key(d, e, "Decode");
+    if (v) { v = skip_ws(v, e); if (v < e && *v == '[') { v = skip_ws(v + 1, e); if (v < e && *v == '1') ii->invert = 1; } }
+    v = find_key(d, e, "ColorSpace");
+    if (v) {
+        const char *cv = skip_ws(v, e);
+        if (cv < e && *cv == '[') cv = skip_ws(cv + 1, e);
+        if (name_is(cv, e, "DeviceRGB") || name_is(cv, e, "CalRGB") || name_is(cv, e, "RGB")) ii->ncomp = 3;
+        else if (name_is(cv, e, "DeviceCMYK") || name_is(cv, e, "CMYK")) ii->ncomp = 4;
+        else if (name_is(cv, e, "Indexed") || name_is(cv, e, "I")) ii->indexed = 1;
+        else if (name_is(cv, e, "ICCBased")) {
+            const char *rv = cv; while (rv < e && *rv != ' ') rv++;
+            uint32_t r = parse_ref(rv, e), nn = 3;
+            /* /N of the ICC profile stream; this reuses p->obuf, so it is the last field read here
+               (the caller reloads the image dictionary before reading the filter) */
+            if (r) { uint32_t m = get_obj(p, r); nn = dict_uint(p, p->obuf, p->obuf + m, "N", 3); }
+            ii->ncomp = (uint8_t)(nn == 1 || nn == 3 || nn == 4 ? nn : 3);
+        }
+    }
+}
+
+/* filter chain + decode parameters (image dictionary in p->obuf[0..n)) */
+PDF_SEC static void image_filter(pdf_t *p, uint32_t n, img_info_t *ii) {
+    const char *d = p->obuf, *e = p->obuf + n;
+    ii->filter = IMGF_RAW;
+    const char *v = find_key(d, e, "Filter");
+    if (v) {
+        const char *ve = value_end(v, e), *s = skip_ws(v, ve);
+        if (s < ve && *s == '[') s++;
+        int idx = 0;
+        while (s < ve) {
+            s = skip_ws(s, ve);
+            if (s >= ve || *s != '/') break;
+            int k = filter_kind(s, ve);
+            if (k == 100) { if (idx == 0) ii->pre_flate = 1; else ii->filter = IMGF_OTHER; }
+            else ii->filter = (uint8_t)k;
+            s = value_end(s, ve);
+            idx++;
+        }
+    }
+    const char *dp = find_key(d, e, "DecodeParms");
+    if (!dp) dp = find_key(d, e, "DP");
+    if (dp) {
+        const char *de = value_end(dp, e);
+        int ok;
+        const char *k = find_key(dp, de, "K");
+        if (k) { k = skip_ws(k, de); int neg = (k < de && *k == '-'); if (neg) k++; uint32_t kv = parse_uint(&k, de, &ok); ii->k = (int8_t)(neg ? -(int32_t)kv : (int32_t)kv); }
+        ii->cols = dict_uint(p, dp, de, "Columns", 0);
+        ii->rows = dict_uint(p, dp, de, "Rows", 0);
+        ii->predictor = (uint8_t)dict_uint(p, dp, de, "Predictor", 0);
+        const char *b1 = find_key(dp, de, "BlackIs1");
+        if (b1 && k_memcmp(skip_ws(b1, de), "true", 4) == 0) ii->black1 = 1;
+        const char *al = find_key(dp, de, "EncodedByteAlign");
+        if (al && k_memcmp(skip_ws(al, de), "true", 4) == 0) ii->align = 1;
+        if (ii->filter == IMGF_RAW && ii->cols && ii->pre_flate == 0) ii->cols = 0;
+    }
+    if (ii->filter == IMGF_CCITT) { ii->bpc = 1; ii->ncomp = 1; }
+}
+
+/* The page's main picture (largest /Image XObject, also one level inside a /Form), decoded to grey,
+ * ow pixels wide.  Returns IMG_OK, an IMG_ERR_* code, or 1 if the page has no picture. */
+int pdf_page_image(epub_book_t *book, uint16_t idx, uint32_t ow, uint32_t max_bytes,
+                   uint8_t **out, uint32_t *oh) PDF_SEC;
+int pdf_page_image(epub_book_t *book, uint16_t idx, uint32_t ow, uint32_t max_bytes,
+                   uint8_t **out, uint32_t *oh) {
+    *out = NULL; *oh = 0;
+    pdf_t *p = (pdf_t *)book->pdf;
+    if (!p || idx >= book->chapter_count) return IMG_ERR_DATA;
+    uint32_t list[24], n = 0, best = 0;
+    uint64_t best_area = 0;
+    const char *rv = NULL;
+    uint32_t rl = page_resources(p, book->chapters[idx].local_off, &rv);
+    if (rl) n = xobj_list(p, rv, rl, list, 16);
+    for (uint32_t i = 0; i < n; i++) {
+        uint32_t m = get_obj(p, list[i]);
+        const char *e = p->obuf + m, *st = find_key(p->obuf, e, "Subtype");
+        if (!st) continue;
+        if (name_is(st, e, "Image")) {
+            uint64_t a = (uint64_t)dict_uint(p, p->obuf, e, "Width", 0) * dict_uint(p, p->obuf, e, "Height", 0);
+            if (a > best_area) { best_area = a; best = list[i]; }
+        } else if (name_is(st, e, "Form") && n < 24) {         /* scanners often wrap the page picture in a form */
+            const char *fr = find_key(p->obuf, e, "Resources");
+            if (!fr) continue;
+            uint32_t frr = parse_ref(fr, e), fl;
+            if (frr) { fl = get_obj(p, frr); fr = p->obuf; } else fl = (uint32_t)(e - fr);
+            n += xobj_list(p, fr, fl, list + n, 24 - n);
+        }
+    }
+    if (!best) return 1;
+    img_info_t ii;
+    uint32_t m = get_obj(p, best);
+    image_info(p, m, &ii);
+    m = get_obj(p, best);
+    image_filter(p, m, &ii);
+    if (!ii.w || !ii.h) return IMG_ERR_DATA;
+    if (ii.filter == IMGF_JBIG2 || ii.filter == IMGF_JPX || ii.filter == IMGF_OTHER) return IMG_ERR_FMT;
+    uint32_t x = xget(p, best);
+    if (!x || (x & XREF_STM)) return IMG_ERR_DATA;
+    uint32_t len = 0;
+    uint8_t *raw = get_stream_at(p, x - 1, PDF_IMG_RAW_MAX, &len, 1);
+    if (!raw) return IMG_ERR_MEM;
+    int rc = img_decode(&ii, raw, len, ow, max_bytes, out, oh);
+    os_free(raw);
+    return rc;
 }

@@ -112,8 +112,8 @@ DOC_SEC static void heading_title(const char *t, const char *end, char *out, uin
         if (c == '\x01') continue;
         out[n++] = c;
     }
-    while (n > 0 && ((uint8_t)out[n - 1] & 0xC0u) == 0x80u) n--;          /* never cut a UTF-8 sequence */
-    if (n > 0 && ((uint8_t)out[n - 1] & 0xC0u) == 0xC0u) n--;
+    /* stopped by cap inside a UTF-8 sequence: drop its incomplete start (whole letters are kept) */
+    while (n > 0 && t < end && ((uint8_t)*t & 0xC0u) == 0x80u) { n--; t--; }
     out[n] = 0;
 }
 
@@ -514,7 +514,7 @@ DOC_SEC static int docx_open(epub_book_t *book, doc_ctx_t *dc, SFS_HANDLE h, uin
                 }
             } else if (!closing && tl == 8 && k_strncasecmp(tn, "w:pStyle", 8) == 0) {
                 char val[32];
-                if (epub_xml_get_attr(tn, gt, "w:val", val, sizeof(val))) {
+                if (epub_xml_get_attr(tn, gt, "w:val", val, sizeof(val)) == 0) {      /* 0 = found */
                     if (k_stristr(val, "Heading") || k_stristr(val, "Title") || k_stristr(val, "Subtitle")) is_head = 1;
                 }
             } else if (!closing && tl == 7 && k_strncasecmp(tn, "w:numPr", 7) == 0) {

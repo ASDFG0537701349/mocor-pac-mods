@@ -11,7 +11,8 @@ Steps
      Mobile-data row removed from Settings), dialer/Dorado/search/BT patches
   2. games v22 (build_v22.build(): G0 0x88ED8000, G1 0x88ED6200, G2 0x88EE2500)
   3. File Reader v23 (epub_reader_v2/linker_v23.ld):
-       main  0x88EC0100..0x88ED4400, DOC engine 0x88ED4400..0x88ED6200, PDF 0x88EE0000..0x88EE2500
+       main (+ PDF engine) 0x88EC0100..0x88ED4400, DOC engine 0x88ED4400..0x88ED6200,
+       scanned-page decoders (JPEG / CCITT G4 / Flate) 0x88EE0000..0x88EE2500
   4. SMS: the new editor's send path (0x880C5436 "send -> choose recipients") built the message
      body WITHOUT the auto-signature (bl 0x880C53F2); it now calls the firmware's own
      "body + signature" builder 0x880C54F4, exactly like the old editor's send path.
@@ -32,7 +33,7 @@ GCC, CFLAGS, objcopy, syms_of = b21.GCC, b21.CFLAGS, b21.objcopy, b21.syms_of
 
 RD_MAIN = (0x88EC0100, 0x88ED4400)
 RD_DOC = (0x88ED4400, 0x88ED6200)
-RD_PDF = (0x88EE0000, 0x88EE2500)
+RD_PDF = (0x88EE0000, 0x88EE2500)       # v23: scanned-page decoders (the PDF engine moved to RD_MAIN)
 NET = (0x88EDC000, 0x88EDD100)    # v23: +256 B for the quick menu
 MAPS = (0x88EDD100, 0x88EE0000)
 GAMES = b22.CAVES           # .text G0 0x88ED8000.., .text1 G1 0x88ED6200.., .text2 G2 0x88EE2500..
@@ -60,13 +61,14 @@ def build_reader():
     os.makedirs(BUILD, exist_ok=True)
     ep_d = os.path.join(HERE, "epub_reader_v2")
     subprocess.check_call([sys.executable, "-I", os.path.join(ep_d, "gen_fonts.py")])
-    pdf_o, doc_o = os.path.join(BUILD, "pdf.o"), os.path.join(BUILD, "doc_formats.o")
+    pdf_o, doc_o, img_o = (os.path.join(BUILD, n) for n in ("pdf.o", "doc_formats.o", "img_dec.o"))
     subprocess.check_call([GCC, *CFLAGS, "-c", os.path.join(ep_d, "pdf.c"), "-o", pdf_o])
+    subprocess.check_call([GCC, *CFLAGS, "-c", os.path.join(ep_d, "img_dec.c"), "-o", img_o])
     subprocess.check_call([GCC, *CFLAGS, "-c", os.path.join(ep_d, "doc_formats.c"), "-o", doc_o])
     elf = os.path.join(BUILD, "reader.elf")
     subprocess.check_call([GCC, *CFLAGS, "-T", os.path.join(ep_d, "linker_v23.ld"),
                            *[os.path.join(ep_d, s) for s in ("entry.S", "util.c", "inflate.c", "epub.c", "epub_ui.c")],
-                           pdf_o, doc_o, "-lgcc", "-o", elf])
+                           pdf_o, doc_o, img_o, "-lgcc", "-o", elf])
     dis = subprocess.check_output([os.path.join(b21.TC, "arm-none-eabi-objdump.exe"), "-d", elf], text=True,
                                   encoding="utf-8", errors="replace")
     for fn in ("rd16", "rd32", "d_rd16", "d_rd32"):

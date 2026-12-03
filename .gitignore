@@ -10,3 +10,5 @@ __pycache__/
 *.pac
 !67885be3-006d-414d-bae0-3c52f5bd782b/scratch/unpacked/*.bin
 israel_maps/simM/
+firmware_notes_epub_v2/emu2/sim23/
+firmware_notes_epub_v2/emu2/imgdec_build/

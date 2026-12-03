@@ -106,6 +106,8 @@ int      epub_decode_entity(const char **src, const char *end, char *out);
 int      epub_xml_get_attr(const char *tag, const char *tag_end, const char *attr, char *out, size_t cap);
 
 /* search forward from (start_ch, start_off); returns 1 if found and sets out_ch/out_off */
+/* scanned PDF page: main picture decoded to grey, ow wide (pdf.c). 0 ok, 1 no picture, <0 IMG_ERR_* */
+int  pdf_page_image(epub_book_t *book, uint16_t idx, uint32_t ow, uint32_t max_bytes, uint8_t **out, uint32_t *oh);
 int  epub_search(epub_book_t *book, const char *needle_utf8, uint16_t start_ch, uint32_t start_off,
                  uint16_t *out_ch, uint32_t *out_off);
 

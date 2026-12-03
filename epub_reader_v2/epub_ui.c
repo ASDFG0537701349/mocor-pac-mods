@@ -10,6 +10,7 @@
 #include "epub.h"
 #include "util.h"
 #include "inflate.h"
+#include "img_dec.h"
 #include "fonts_blob.h"
 
 #define APP_WIN_ID   0x00330077u
@@ -143,6 +144,11 @@ typedef struct {
     uint16_t         srch_ch;
     uint32_t         srch_off;
     /* bitmap typeface cache: one face+size inflated at a time */
+    /* scanned PDF page shown as a picture */
+    uint8_t         *pimg;
+    uint32_t         pimg_w, pimg_h;
+    int32_t          pimg_x, pimg_y;
+    uint8_t          pimg_on, pimg_zoom;
     uint8_t         *fraw;
     int8_t           fface;
     uint8_t          fsi;
@@ -227,14 +233,14 @@ static void view_defaults(view_t *v) {
     v->theme = 0; v->scroll = 1; v->nikud = 1; v->status = 0;
 }
 
-#define TF_COUNT 5   /* 0 firmware font, 1 Frank Ruehl, 2 Frank Ruehl bold, 3 Sans, 4 Sans bold */
+#define TF_COUNT 3   /* 0 firmware font, 1 Frank Ruehl, 2 Frank Ruehl bold */
 static int tf_of(const view_t *v) { int t = (v->nikud >> 1) & 7; return t < TF_COUNT ? t : 0; }
 
 static void view_sanitize(view_t *v) {
     int ok = 0;
     for (unsigned i = 0; i < sizeof(FONT_SIZES); i++) if (v->font_px == FONT_SIZES[i]) ok = 1;
     if (!ok) v->font_px = 18;
-    if (((v->nikud >> 1) & 7) && ((v->nikud >> 1) & 7) < 5) {      /* embedded typeface: 14..26 px */
+    if (((v->nikud >> 1) & 7) && ((v->nikud >> 1) & 7) < TF_COUNT) {   /* embedded typeface: 14..26 px */
         if (v->font_px < 14) v->font_px = 14;
         if (v->font_px > 26) v->font_px = 26;
     }
@@ -330,8 +336,8 @@ static uint32_t c16_to_32(uint16_t c) {
    line top), adv, flags (1 mark, 2 mark on the right, 4 mark on the left), bitmap offset (16 bit).
    Text measurement for pagination uses exactly the same advances as drawing, so lines never run
    past the margins. */
-static int tf_face(int tf) { return (tf == 1 || tf == 2) ? 0 : 1; }
-static int tf_bold(int tf) { return (tf == 2 || tf == 4) ? 1 : 0; }
+static int tf_face(int tf) { (void)tf; return 0; }
+static int tf_bold(int tf) { return tf == 2; }
 
 static int fnt_idx(uint16_t cp) {
     int lo = 0, hi = FONT_NG - 1;
@@ -656,7 +662,7 @@ static void book_save(app_t *a) {
     a->rec.magic = BOOK_MAGIC;
     a->rec.path_hash = wpath_hash(a->book_path);
     a->rec.chapter = a->book.cur_chapter;
-    a->rec.off = (a->book.line_count && a->top_line < a->book.line_count) ? a->book.lines[a->top_line].text_off : 0;
+    a->rec.off = a->pimg_on ? (uint32_t)a->pimg_y : (a->book.line_count && a->top_line < a->book.line_count) ? a->book.lines[a->top_line].text_off : 0;
     a->rec.view = a->view;
     a->rec.has_view = 1;
     a->rec.pct = progress_pct(a);
@@ -672,6 +678,77 @@ static void recent_push(app_t *a, const uint16_t *path) {
     for (int i = 0; i < MAX_RECENT; i++) if (wstr_eq_ci(a->set.recent[i], path)) { found = i; break; }
     for (int i = found; i > 0; i--) k_memcpy(a->set.recent[i], a->set.recent[i - 1], sizeof(a->set.recent[0]));
     k_wstrcpy(a->set.recent[0], path, PATH_STORE);
+}
+
+/* ===================== scanned PDF pages ===================== */
+/* rec.pad[0]: 0 automatic (picture when the page has no text), 1 always text, 2 always picture */
+#define PIMG_MAX   (2600u * 1024u)
+static const uint16_t PIMG_ZW[5] = { 240, 360, 480, 720, 960 };      /* 100% .. 400% of the screen width */
+
+static void pimg_free(app_t *a) { os_free(a->pimg); a->pimg = NULL; a->pimg_on = 0; }
+
+static int pimg_view_top(app_t *a) { return STATUS_H + (a->view.status == 0 ? 22 : 0); }
+static int pimg_view_h(app_t *a) { return LCD_H - (a->view.status <= 1 ? 16 : 0) - pimg_view_top(a); }
+
+static void pimg_clamp(app_t *a) {
+    int32_t my = (int32_t)a->pimg_h - pimg_view_h(a), mx = (int32_t)a->pimg_w - LCD_W;
+    if (a->pimg_y > my) a->pimg_y = my;
+    if (a->pimg_y < 0) a->pimg_y = 0;
+    if (a->pimg_x > mx) a->pimg_x = mx;
+    if (a->pimg_x < 0) a->pimg_x = 0;
+}
+
+static int page_has_no_text(app_t *a) {
+    const char *t = a->book.clean_utf8;
+    return !t || a->book.clean_len == 0 || (a->book.clean_len == 3 && (uint8_t)t[0] == 0xE2 && (uint8_t)t[1] == 0x80 && (uint8_t)t[2] == 0x94);
+}
+
+/* after a PDF page was loaded: show it as a picture (scanned pages, or when the reader asked for it).
+   mode/val as load_chapter_at: 0 = y position, 1 = bottom, 2 = fraction (1/10000 of the height) */
+static void pimg_load(app_t *a, uint8_t mode, uint32_t val) {
+    pimg_free(a);
+    if (a->book.fmt != DOC_FMT_PDF || !a->book.pdf) return;
+    uint8_t want = a->rec.pad[0];
+    if (want == 1 || (want == 0 && !page_has_no_text(a))) return;
+    if (a->pimg_zoom > 4) a->pimg_zoom = 0;
+    int rc;
+    uint32_t oh = 0;
+    for (;;) {
+        rc = pdf_page_image(&a->book, a->book.cur_chapter, PIMG_ZW[a->pimg_zoom], PIMG_MAX, &a->pimg, &oh);
+        if ((rc == IMG_ERR_BIG || rc == IMG_ERR_MEM) && a->pimg_zoom > 0) { a->pimg_zoom--; continue; }   /* smaller zoom */
+        break;
+    }
+    if (rc == 0 && a->pimg) {
+        a->pimg_on = 1; a->pimg_w = PIMG_ZW[a->pimg_zoom]; a->pimg_h = oh;
+        a->pimg_y = mode == 1 ? 0x7FFFFFFF : mode == 2 ? (int32_t)(((uint64_t)oh * val) / 10000u) : (int32_t)val;
+        pimg_clamp(a);
+        return;
+    }
+    a->pimg = NULL;
+    if (rc == 1) { if (want == 2) k_strlcpy(a->toast, T("אין תמונה בעמוד זה - מוצג טקסט", "No picture on this page - text shown"), sizeof(a->toast)); return; }
+    k_strlcpy(a->toast, rc == IMG_ERR_FMT ? T("סוג התמונה בעמוד אינו נתמך", "Page picture format not supported") :
+                        rc == IMG_ERR_DATA ? T("התמונה בעמוד פגומה", "Page picture is damaged") :
+                        T("אין מספיק זיכרון להצגת העמוד", "Not enough memory for this page"), sizeof(a->toast));
+}
+
+static void paint_pimg(app_t *a) {
+    int top = pimg_view_top(a), vh = pimg_view_h(a);
+    int night = (a->view.theme == 3);
+    uint32_t w = a->pimg_w < LCD_W ? a->pimg_w : LCD_W;
+    int x0 = (int)(LCD_W - w) / 2;
+    for (int r = 0; r < vh; r++) {
+        uint32_t sy = (uint32_t)(a->pimg_y + r);
+        if (sy >= a->pimg_h) { fill(a, 0, top + r, LCD_W, vh - r, night ? 0 : 0xFFFF); break; }
+        const uint8_t *src = a->pimg + sy * a->pimg_w + (uint32_t)a->pimg_x;
+        uint32_t yy = (uint32_t)(top + r);
+        if (a->bpp32) {
+            uint32_t *row = (uint32_t *)a->fb + yy * a->stride + (uint32_t)x0;
+            for (uint32_t x = 0; x < w; x++) { uint32_t g = night ? 255u - src[x] : src[x]; row[x] = 0xFF000000u | (g << 16) | (g << 8) | g; }
+        } else {
+            uint16_t *row = (uint16_t *)a->fb + yy * a->stride + (uint32_t)x0;
+            for (uint32_t x = 0; x < w; x++) { uint32_t g = night ? 255u - src[x] : src[x]; row[x] = (uint16_t)(((g >> 3) << 11) | ((g >> 2) << 5) | (g >> 3)); }
+        }
+    }
 }
 
 /* ===================== reader layout & progress ===================== */
@@ -695,6 +772,10 @@ static uint32_t max_top(app_t *a) {
 
 static uint8_t progress_pct(app_t *a) {
     if (!a->book_open || !a->book.total_uncomp) return 0;
+    if (a->pimg_on && a->pimg_h && a->book.chapter_count) {
+        uint32_t in = (uint32_t)(((uint64_t)a->pimg_y * 100u) / a->pimg_h);
+        return (uint8_t)((a->book.cur_chapter * 100u + in) / a->book.chapter_count);
+    }
     uint32_t before = 0;
     for (uint16_t i = 0; i < a->book.cur_chapter && i < a->book.chapter_count; i++) {
         uint32_t u = a->book.chapters[i].uncomp_size;
@@ -752,6 +833,7 @@ static void close_book(app_t *a) {
         epub_close(&a->book);
         a->book_open = 0;
     }
+    pimg_free(a);
     if (a->set_dirty) { settings_save(a); a->set_dirty = 0; }
 }
 
@@ -765,6 +847,7 @@ static int load_chapter_at(app_t *a, uint16_t ch, uint8_t mode, uint32_t val) {
         a->top_line = epub_line_for_offset(&a->book, off);
     } else a->top_line = epub_line_for_offset(&a->book, val);
     if (a->top_line > max_top(a)) a->top_line = max_top(a);
+    pimg_load(a, mode, val);
     return 0;
 }
 
@@ -882,6 +965,7 @@ static void job_search(app_t *a) {
             return;
         }
         if (!found) a->top_line = epub_line_for_offset(&a->book, cur_off);
+        if (a->book.fmt == DOC_FMT_PDF) pimg_load(a, 0, 0);
     }
     if (found) {
         a->top_line = epub_line_for_offset(&a->book, out_off);
@@ -1190,6 +1274,34 @@ static void paint_reader(app_t *a) {
         fill(a, 0, STATUS_H + 20, LCD_W * pct / 100, 2, t->accent);
     }
 
+    if (a->pimg_on) {
+        paint_pimg(a);
+        if (a->view.status <= 1) {
+            int fy = LCD_H - 16;
+            fill(a, 0, fy, LCD_W, 16, t->bg);
+            if (a->toast[0]) { txt(a, 4, fy, LCD_W - 8, 16, a->toast, t->accent, 13, ALIGN_CENTER_VMID); a->toast[0] = 0; }
+            else {
+                a->u8b[0] = 0;
+                str_append(a->u8b, sizeof(a->u8b), T("דף ", "pg "));
+                str_append_num(a->u8b, sizeof(a->u8b), a->book.cur_chapter + 1u); str_append(a->u8b, sizeof(a->u8b), "/"); str_append_num(a->u8b, sizeof(a->u8b), a->book.chapter_count);
+                txt(a, 4, fy, 110, 16, a->u8b, t->dim, 12, ALIGN_LEFT_VMID);
+                a->u8b[0] = 0;
+                str_append_num(a->u8b, sizeof(a->u8b), (uint32_t)PIMG_ZW[a->pimg_zoom] * 100u / 240u); str_append(a->u8b, sizeof(a->u8b), "%");
+                txt(a, 120, fy, 116, 16, a->u8b, t->dim, 12, ALIGN_RIGHT_VMID);
+                /* position in the page */
+                int32_t vh = pimg_view_h(a);
+                if ((int32_t)a->pimg_h > vh) {
+                    int32_t bar = vh * vh / (int32_t)a->pimg_h, by = pimg_view_top(a) + (int32_t)(((int64_t)a->pimg_y * vh) / (int32_t)a->pimg_h);
+                    fill(a, LCD_W - 3, by, 3, bar < 6 ? 6 : bar, t->accent);
+                }
+            }
+        } else if (a->toast[0]) {
+            fill(a, 0, LCD_H - 18, LCD_W, 18, t->bar);
+            txt(a, 4, LCD_H - 18, LCD_W - 8, 18, a->toast, t->bar_fg, 13, ALIGN_CENTER_VMID);
+            a->toast[0] = 0;
+        }
+        return;
+    }
     uint32_t strip = (a->view.nikud & 1) ? 0 : 1;
     int tf = tf_of(&a->view);
     a->clip_t = (int16_t)(a->text_y - 3); a->clip_b = (int16_t)(a->text_y + a->text_h + 3);
@@ -1246,14 +1358,15 @@ static void paint_reader(app_t *a) {
 }
 
 /* ---- menu ---- */
-enum { M_CONTINUE, M_SEARCH, M_SEARCH_NEXT, M_TOC, M_BOOKMARKS, M_ADD_BM, M_GOTO, M_SETTINGS, M_NIGHT, M_OPEN, M_HOME, M_HELP, M_EXIT, M_COUNT };
+enum { M_CONTINUE, M_SEARCH, M_SEARCH_NEXT, M_TOC, M_BOOKMARKS, M_ADD_BM, M_GOTO, M_SETTINGS, M_NIGHT, M_PAGEVIEW, M_OPEN, M_HOME, M_HELP, M_EXIT, M_COUNT };
 static void row_menu(app_t *a, int idx) {
     static const char *const he[M_COUNT] = { "המשך קריאה", "חיפוש במסמך", "חפש את הבא", "תוכן עניינים", "סימניות", "הוסף סימניה כאן", "מעבר למיקום (%)",
-                                             "הגדרות תצוגה", "מצב לילה", "פתח קובץ אחר", "מסך הבית", "עזרה ומקשים", "יציאה" };
+                                             "הגדרות תצוגה", "מצב לילה", "הצג עמוד מקורי (PDF)", "פתח קובץ אחר", "מסך הבית", "עזרה ומקשים", "יציאה" };
     static const char *const en[M_COUNT] = { "Continue reading", "Search text", "Find next", "Table of contents", "Bookmarks", "Add bookmark here", "Go to position (%)",
-                                             "Display settings", "Night mode", "Open another file", "Home screen", "Help & keys", "Exit" };
+                                             "Display settings", "Night mode", "Original page view (PDF)", "Open another file", "Home screen", "Help & keys", "Exit" };
     k_strlcpy(a->row_l, a->is_heb ? he[idx] : en[idx], sizeof(a->row_l));
     if (idx == M_NIGHT && a->view.theme == 3) k_strlcpy(a->row_l, T("מצב יום", "Day mode"), sizeof(a->row_l));
+    if (idx == M_PAGEVIEW && a->pimg_on) k_strlcpy(a->row_l, T("הצג כטקסט", "Show as text"), sizeof(a->row_l));
     if (idx == M_BOOKMARKS) { a->row_v[0] = 0; str_append_num(a->row_v, sizeof(a->row_v), a->rec.bm_count); }
     if (idx == M_GOTO) { a->row_v[0] = 0; str_append_num(a->row_v, sizeof(a->row_v), progress_pct(a)); str_append(a->row_v, sizeof(a->row_v), "%"); }
 }
@@ -1304,8 +1417,8 @@ static void row_settings(app_t *a, int idx) {
                          k_strlcpy(a->row_v, a->is_heb ? h[v->status] : e[v->status], sizeof(a->row_v)); break; }
         case S_AWAKE: k_strlcpy(a->row_v, a->set.keep_awake ? T("כן", "yes") : T("לא", "no"), sizeof(a->row_v)); break;
         case S_TYPEFACE: {
-            static const char *const h[TF_COUNT] = { "גופן המכשיר", "פרנק-ריהל", "פרנק-ריהל מודגש", "מודרני", "מודרני מודגש" };
-            static const char *const e[TF_COUNT] = { "phone font", "Frank Ruehl", "Frank Ruehl bold", "Sans", "Sans bold" };
+            static const char *const h[TF_COUNT] = { "גופן המכשיר", "פרנק-ריהל", "פרנק-ריהל מודגש" };
+            static const char *const e[TF_COUNT] = { "phone font", "Frank Ruehl", "Frank Ruehl bold" };
             int tf = tf_of(v);
             k_strlcpy(a->row_v, a->is_heb ? h[tf] : e[tf], sizeof(a->row_v));
             break;
@@ -1319,15 +1432,17 @@ static void row_help(app_t *a, int idx) {
         "ימינה / 6: עמוד הבא", "שמאלה / 4: עמוד קודם", "למעלה/למטה, 2/8: גלילה",
         "1 / 3: פרק קודם / הבא", "* / #: הקטנה / הגדלת טקסט", "0: הוספת סימניה", "5: מסך מלא / שורת מצב",
         "7: תוכן עניינים", "9: סימניות", "אישור / מקש שמאלי: תפריט", "מקש ימני: חזרה", "המיקום נשמר לכל קובץ",
-        "המקש המרובע המרכזי (אישור) פועל כמו המקש השמאלי העליון בכל המסכים" };
+        "המקש המרובע המרכזי (אישור) פועל כמו המקש השמאלי העליון בכל המסכים",
+        "PDF סרוק: * / # זום, 4/6 הזזה לצדדים, ימינה/שמאלה דף" };
     static const char *const en[] = {
         "Right / 6: next page", "Left / 4: previous page", "Up/Down, 2/8: scroll",
         "1 / 3: previous / next chapter", "* / #: smaller / larger text", "0: add bookmark", "5: full screen / status bar",
         "7: table of contents", "9: bookmarks", "OK / left soft key: menu", "Right soft key: back", "Position is saved per file",
-        "The square centre key (OK) works like the left soft key on every screen" };
+        "The square centre key (OK) works like the left soft key on every screen",
+        "Scanned PDF: * / # zoom, 4/6 pan sideways, right/left page" };
     k_strlcpy(a->row_l, a->is_heb ? he[idx] : en[idx], sizeof(a->row_l));
 }
-#define HELP_COUNT 13
+#define HELP_COUNT 14
 
 static void paint_msg(app_t *a, int confirm) {
     const theme_t *t = TH(a);
@@ -1504,8 +1619,15 @@ static void add_bookmark(app_t *a) {
     bmark_t *b = &a->rec.bm[a->rec.bm_count++];
     k_memset(b, 0, sizeof(*b));
     b->chapter = a->book.cur_chapter;
-    b->off = (a->book.line_count && a->top_line < a->book.line_count) ? a->book.lines[a->top_line].text_off : 0;
+    b->off = a->pimg_on ? (uint32_t)a->pimg_y : (a->book.line_count && a->top_line < a->book.line_count) ? a->book.lines[a->top_line].text_off : 0;
     b->pct = progress_pct(a);
+    if (a->pimg_on) {                                       /* "דף 12" */
+        k_strlcpy(b->label, T("דף ", "Page "), sizeof(b->label));
+        str_append_num(b->label, sizeof(b->label), a->book.cur_chapter + 1u);
+        book_save(a);
+        k_strlcpy(a->toast, T("סימניה נוספה", "Bookmark added"), sizeof(a->toast));
+        return;
+    }
     /* label: first words of the first non-empty visible line */
     for (uint32_t i = a->top_line; i < a->book.line_count && i < a->top_line + a->lpp; i++) {
         const epub_line_t *ln = &a->book.lines[i];
@@ -1668,6 +1790,51 @@ static int handle_key(app_t *a, uint8_t key, int is_repeat) {
     }
     case SC_READER: {
         if (!a->book_open) { go_screen(a, SC_HOME); break; }
+        if (a->pimg_on) {                              /* scanned page: scroll, pan, real zoom */
+            int32_t vh = pimg_view_h(a), st = vh / 3, ch = a->book.cur_chapter;
+            int32_t y0 = a->pimg_y, x0 = a->pimg_x;
+            int zoom_dir = 0;
+            switch (key) {
+                case KEY_DOWN: case KEY_8:
+                    if (a->pimg_y + vh < (int32_t)a->pimg_h) { a->pimg_y += st; pimg_clamp(a); }
+                    else if (ch + 1 < a->book.chapter_count) request_chapter(a, (uint16_t)(ch + 1), 0, 0);
+                    else k_strlcpy(a->toast, T("סוף הקובץ", "End of file"), sizeof(a->toast));
+                    break;
+                case KEY_UP: case KEY_2:
+                    if (a->pimg_y > 0) { a->pimg_y -= st; pimg_clamp(a); }
+                    else if (ch > 0) request_chapter(a, (uint16_t)(ch - 1), 1, 0);
+                    else k_strlcpy(a->toast, T("תחילת הקובץ", "Start of file"), sizeof(a->toast));
+                    break;
+                case KEY_6: case KEY_4:
+                    if (a->pimg_w > LCD_W) { a->pimg_x += (key == KEY_6) ? LCD_W / 2 : -(LCD_W / 2); pimg_clamp(a); break; }
+                    /* fall through: no zoom -> pages */
+                    if (key == KEY_4) { if (ch > 0) request_chapter(a, (uint16_t)(ch - 1), 0, 0); break; }
+                    if (ch + 1 < a->book.chapter_count) request_chapter(a, (uint16_t)(ch + 1), 0, 0);
+                    break;
+                case KEY_RIGHT: case KEY_3:
+                    if (ch + 1 < a->book.chapter_count) request_chapter(a, (uint16_t)(ch + 1), 0, 0);
+                    else k_strlcpy(a->toast, T("סוף הקובץ", "End of file"), sizeof(a->toast));
+                    break;
+                case KEY_LEFT: case KEY_1:
+                    if (ch > 0) request_chapter(a, (uint16_t)(ch - 1), 0, 0);
+                    else k_strlcpy(a->toast, T("תחילת הקובץ", "Start of file"), sizeof(a->toast));
+                    break;
+                case KEY_HASH: zoom_dir = 1; break;
+                case KEY_STAR: zoom_dir = -1; break;
+                default: goto reader_common;
+            }
+            if (zoom_dir) {
+                int z = (int)a->pimg_zoom + zoom_dir;
+                if (z < 0 || z > 4) { k_strlcpy(a->toast, zoom_dir > 0 ? T("זום מרבי", "Maximum zoom") : T("זום מזערי", "Minimum zoom"), sizeof(a->toast)); break; }
+                uint32_t frac = a->pimg_h ? (uint32_t)(((uint64_t)a->pimg_y * 10000u) / a->pimg_h) : 0;
+                a->pimg_zoom = (uint8_t)z;
+                request_chapter(a, a->book.cur_chapter, 2, frac);      /* re-decoded at the new size */
+                break;
+            }
+            if (a->pimg_y != y0 || a->pimg_x != x0) note_move(a);
+            break;
+        }
+    reader_common:;
         int step = a->view.scroll == 3 ? (int)(a->lpp / 2 ? a->lpp / 2 : 1) : a->view.scroll + 1;
         int page = (int)a->lpp;                            /* exact pages: page numbers stay consistent */
         switch (key) {
@@ -1704,6 +1871,12 @@ static int handle_key(app_t *a, uint8_t key, int is_repeat) {
                 case M_GOTO:      go_screen(a, SC_GOTO); a->goto_pct = progress_pct(a); break;
                 case M_SETTINGS:  go_screen(a, SC_SETTINGS); break;
                 case M_NIGHT:     a->view.theme = (a->view.theme == 3) ? 0 : 3; a->dirty = 1; view_changed(a); book_save(a); go_screen(a, SC_READER); break;
+                case M_PAGEVIEW:
+                    go_screen(a, SC_READER);
+                    if (a->book.fmt != DOC_FMT_PDF) { k_strlcpy(a->toast, T("זמין לקובצי PDF בלבד", "PDF files only"), sizeof(a->toast)); break; }
+                    a->rec.pad[0] = a->pimg_on ? 1 : 2;
+                    request_chapter(a, a->book.cur_chapter, 0, 0);
+                    break;
                 case M_OPEN:      open_browser(a); break;
                 case M_HOME:      close_book(a); go_screen(a, SC_HOME); break;
                 case M_HELP:      a->back_screen = SC_READER; go_screen(a, SC_HELP); break;

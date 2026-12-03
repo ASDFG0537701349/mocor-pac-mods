@@ -2,7 +2,8 @@
  *   CAVE 0x88EC0100..0x88ED4400  reader code + embedded typefaces (fonts_blob.h)
  *   DOCC 0x88ED4400..0x88ED6200  DOC/DOCX/TXT/RTF/HTML engine   (moved from 0x88EDA000: games G0)
  *   ---- 0x88ED6200..0x88ED8000  games G1;  0x88ED8000..0x88EDC000 games G0 (hooks)
- *   PDFC 0x88EE0000..0x88EE2500  PDF engine                      (0x88EE2500.. games G2) */
+ *   PDFC 0x88EE0000..0x88EE2500  scanned-page decoders (img_dec.c) (0x88EE2500.. games G2)
+ *   the PDF engine (section .pdf.text + pdf.o rodata) now lives in CAVE */
 MEMORY {
     CAVE (rx) : ORIGIN = 0x88EC0100, LENGTH = 0x88ED4400 - 0x88EC0100
     DOCC (rx) : ORIGIN = 0x88ED4400, LENGTH = 0x1E00
@@ -17,14 +18,14 @@ SECTIONS {
     } > DOCC
 
     .pdf : {
-        *(.pdf.text)
-        *pdf.o(.rodata*)
+        *img_dec.o(.text* .rodata*)
         . = ALIGN(4);
     } > PDFC
 
     .text 0x88EC0100 : {
         *(.text.hooks)
         *(.text*)
+        *(.pdf.text)
         *(.rodata*)
     } > CAVE
 
