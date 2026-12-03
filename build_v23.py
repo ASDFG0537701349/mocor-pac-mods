@@ -40,6 +40,7 @@ GAMES = b22.CAVES           # .text G0 0x88ED8000.., .text1 G1 0x88ED6200.., .te
 
 # SMS
 SMS_SITE, SMS_PLAIN, SMS_WITH_SIG = 0x880C543A, 0x880C53F2, 0x880C54F4
+SMS_FONT_TABLE = 0x88FA259F
 SIG_HOOKS = {0x885EE83E: ("SmsSetAutoSignatureHook", 0x88EC0576), 0x885EE7F6: ("SmsAutoSigStatusHook", 0x88EC05BC)}
 
 
@@ -194,6 +195,8 @@ def main():
         patch(pac, va, enc_branch(va, v20_target, False), enc_branch(va, rsym[name], False), f"SMS hook -> {name}", log)
     patch(pac, SMS_SITE, enc_branch(SMS_SITE, SMS_PLAIN, True), enc_branch(SMS_SITE, SMS_WITH_SIG, True),
           "SMS send (new editor): body built with auto-signature (0x880C54F4)", log)
+    patch(pac, SMS_FONT_TABLE, bytes.fromhex("211a1614"), bytes.fromhex("14141414"),
+          "SMS chat bubble font: fixed 20px (was 33/26/22/20)", log)
 
     # ---------------- post checks ----------------
     if r32(pac, 0x88ED8000 + 0x18) != 0xB0C00 or r32(pac, 0x88ED8000 + 0x1C) != RD_MAIN[0] | 1:
