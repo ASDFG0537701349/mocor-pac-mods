@@ -483,9 +483,9 @@ void MainMenu_LoadIconsHook(uint8_t *ctx) {
         buf[1] = 48u;
         uint32_t *px = buf + 2;
         for (int y = 0; y < 48; y++) {
-            uint32_t r = (uint32_t)(58 + (y * 52) / 47);
-            uint32_t g = (uint32_t)(72 - (y * 40) / 47);
-            uint32_t b = (uint32_t)(210 - (y * 42) / 47);
+            uint32_t r = (uint32_t)(248 - (y * 36) / 47);
+            uint32_t g = (uint32_t)(251 - (y * 21) / 47);
+            uint32_t b = 255u;
             uint32_t base = 0xFF000000u | (r << 16) | (g << 8) | b;
             for (int x = 0; x < 48; x++) {
                 /* Rounded square 44x44 centered at (23.5, 23.5) with radius 10 */
@@ -495,18 +495,16 @@ void MainMenu_LoadIconsHook(uint8_t *ctx) {
                 if (x < 2 || x > 45 || y < 2 || y > 45 || d2 > 121) { *px++ = 0; continue; }
                 uint32_t c = base;
                 if (d2 > 100) c = ico_blend(0x00000000u, base, (uint32_t)((121 - d2) * 12));
-                if (y <= 5 && d2 <= 90) c = ico_blend(c, 0xFFFFFFFFu, 48);
-                /* Gamepad body: two grips + center bridge */
+                /* Gamepad body: bold dark navy on bright ice-blue/white background */
                 int gx = x - 24, gy = y - 24;
                 int l2 = (x - 14) * (x - 14) + (y - 25) * (y - 25);
                 int r2 = (x - 33) * (x - 33) + (y - 25) * (y - 25);
                 int in_body = (l2 <= 72) || (r2 <= 72) || (gx >= -10 && gx <= 10 && gy >= -6 && gy <= 5);
                 if (in_body) {
-                    c = 0xFFF8FAFCu;
-                    if (y > 28) c = 0xFFE2E8F0u;
-                    /* Left D-pad */
+                    c = (y > 28) ? 0xFF1E293Bu : 0xFF334155u;
+                    /* Left D-pad (bright white) */
                     if (((x >= 13 && x <= 15 && y >= 21 && y <= 27) || (y >= 23 && y <= 25 && x >= 11 && x <= 17)))
-                        c = 0xFF1E293Bu;
+                        c = 0xFFF8FAFCu;
                     /* Right 4 colored ABXY buttons */
                     if ((x - 33) * (x - 33) + (y - 21) * (y - 21) <= 2) c = 0xFFFACC15u; /* yellow */
                     if ((x - 33) * (x - 33) + (y - 27) * (y - 27) <= 2) c = 0xFF22C55Eu; /* green */

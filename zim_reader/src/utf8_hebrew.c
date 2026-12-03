@@ -172,26 +172,26 @@ int kx_utf8_find_ci(const char *haystack, int hay_len,
 static const kx_u32 *get_hebrew_key_table(pal_key_t key, int *out_len)
 {
     static const kx_u32 k1[] = { '.', ',', '?', '!', '-', '1', ':' };
-    static const kx_u32 k2[] = { 0x05D0, 0x05D1, 0x05D2, '2' };                  /* א ב ג */
-    static const kx_u32 k3[] = { 0x05D3, 0x05D4, 0x05D5, '3' };                  /* ד ה ו */
-    static const kx_u32 k4[] = { 0x05D6, 0x05D7, 0x05D8, '4' };                  /* ז ח ט */
+    static const kx_u32 k2[] = { 0x05D3, 0x05D4, 0x05D5, '2' };                  /* ד ה ו */
+    static const kx_u32 k3[] = { 0x05D0, 0x05D1, 0x05D2, '3' };                  /* א ב ג */
+    static const kx_u32 k4[] = { 0x05DE, 0x05DD, 0x05E0, 0x05DF, '4' };          /* מ ם נ ן */
     static const kx_u32 k5[] = { 0x05D9, 0x05DB, 0x05DA, 0x05DC, '5' };          /* י כ ך ל */
-    static const kx_u32 k6[] = { 0x05DE, 0x05DD, 0x05E0, 0x05DF, '6' };          /* מ ם נ ן */
-    static const kx_u32 k7[] = { 0x05E1, 0x05E2, 0x05E4, 0x05E3, '7' };          /* ס ע פ ף */
-    static const kx_u32 k8[] = { 0x05E6, 0x05E5, 0x05E7, 0x05E8, '8' };          /* צ ץ ק ר */
-    static const kx_u32 k9[] = { 0x05E9, 0x05EA, '9' };                          /* ש ת */
+    static const kx_u32 k6[] = { 0x05D6, 0x05D7, 0x05D8, '6' };                  /* ז ח ט */
+    static const kx_u32 k7[] = { 0x05E8, 0x05E9, 0x05EA, '7' };                  /* ר ש ת */
+    static const kx_u32 k8[] = { 0x05E6, 0x05E5, 0x05E7, '8' };                  /* צ ץ ק */
+    static const kx_u32 k9[] = { 0x05E1, 0x05E2, 0x05E4, 0x05E3, '9' };          /* ס ע פ ף */
     static const kx_u32 k0[] = { ' ', '0' };
 
     switch (key) {
     case PAL_KEY_1: *out_len = 7; return k1;
     case PAL_KEY_2: *out_len = 4; return k2;
     case PAL_KEY_3: *out_len = 4; return k3;
-    case PAL_KEY_4: *out_len = 4; return k4;
+    case PAL_KEY_4: *out_len = 5; return k4;
     case PAL_KEY_5: *out_len = 5; return k5;
-    case PAL_KEY_6: *out_len = 5; return k6;
-    case PAL_KEY_7: *out_len = 5; return k7;
-    case PAL_KEY_8: *out_len = 5; return k8;
-    case PAL_KEY_9: *out_len = 3; return k9;
+    case PAL_KEY_6: *out_len = 4; return k6;
+    case PAL_KEY_7: *out_len = 4; return k7;
+    case PAL_KEY_8: *out_len = 4; return k8;
+    case PAL_KEY_9: *out_len = 5; return k9;
     case PAL_KEY_0: *out_len = 2; return k0;
     default: *out_len = 0; return NULL;
     }

@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 DL = Path.home() / "Downloads"
 SOURCE = DL / "TEST_6_holybooks_plus_epub_v23.pac"
 OUTPUT = DL / "TEST_6_holybooks_plus_epub_v24_zim.pac"
-EXPECTED_SHA = "b1be28db6854243e1fadf9e63d0d204aa1f5ca1de56e0e166907b8f0d7551ad8"
+EXPECTED_SHA = "a398a60d3c77244a7c0e808c8ca84212f33a43029798529513ba0d3c65dccc83"
 BUILD = HERE / "build_v24_zim"
 ZIM = HERE / "zim_reader"
 REGIONS = {
@@ -92,7 +92,7 @@ def main():
     main_slot = 0x88D87BF0 + (cnt - 1) * 40
     if base.r32(pac, MENU_HOOK_PTR) != 0x88EDC001 or \
        base.r32(pac, LABEL_HOOK_PTR) != 0x88EDC021 or \
-       cnt not in (12, 13) or \
+       cnt not in (11, 12, 13) or \
        base.r32(pac, main_slot) != 0x000B0B00:
         raise SystemExit("v23 menu/hook preconditions failed")
     for section, (start, end) in REGIONS.items():

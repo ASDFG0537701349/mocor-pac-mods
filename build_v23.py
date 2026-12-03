@@ -82,17 +82,13 @@ def build_reader():
             objcopy(elf, ".doc", os.path.join(BUILD, "doc.bin")), syms_of(elf))
 
 
-def build_net_maps():
+def build_net():
     os.makedirs(BUILD, exist_ok=True)
-    net_d, maps_d = os.path.join(HERE, "netapps_app"), os.path.join(HERE, "israel_maps")
+    net_d = os.path.join(HERE, "netapps_app")
     elf = os.path.join(BUILD, "netapps.elf")
-    subprocess.check_call([GCC, *CFLAGS, f"-Wa,--defsym,MAPS_VA={MAPS[0]:#x}", "-T", os.path.join(net_d, "linker_v23.ld"),
+    subprocess.check_call([GCC, *CFLAGS, "-Wa,--defsym,MAPS_VA=0x88ed8000", "-T", os.path.join(net_d, "linker_v23.ld"),
                            os.path.join(net_d, "entry.S"), os.path.join(net_d, "netapps.c"), "-lgcc", "-o", elf])
-    net = objcopy(elf, ".text", os.path.join(BUILD, "netapps.bin")), syms_of(elf)
-    elf = os.path.join(BUILD, "maps.elf")
-    subprocess.check_call([GCC, *CFLAGS, "-T", os.path.join(maps_d, "linker_v23.ld"),
-                           os.path.join(maps_d, "entry.S"), os.path.join(maps_d, "maps_ui.c"), "-lgcc", "-o", elf])
-    return net, (objcopy(elf, ".text", os.path.join(BUILD, "maps.bin")), syms_of(elf))
+    return objcopy(elf, ".text", os.path.join(BUILD, "netapps.bin")), syms_of(elf)
 
 
 def main():
@@ -102,13 +98,11 @@ def main():
     pac = bytearray(raw)
     log = []
 
-    (net, nsym), (maps, msym) = build_net_maps()
+    net, nsym = build_net()
     reader, pdf, doc, rsym = build_reader()
     gsym, gblobs, gworst = b22.build()
     if nsym["NetMenuHook"] != NET[0] or nsym["NetLabelHook"] != NET[0] + 0x20:
         die("netapps hook offsets")
-    if msym["Maps_Entry"] != MAPS[0] or msym["MapsLabelHook"] != MAPS[0] + 0x20:
-        die("maps hook offsets")
     if rsym["EpubMenuHook"] != RD_MAIN[0]:
         die("reader hook offset")
     if gsym["GamesMenuHook"] != 0x88ED8000 or gsym["GamesLabelHook"] != 0x88ED8020:
@@ -128,7 +122,7 @@ def main():
         die("SMS send path: bl 0x880C53F2 not found at 0x880C543A")
 
     # ---------------- caves: no overlap, inside the reviewed mod area ----------------
-    regions = [("reader", RD_MAIN, reader), ("doc", RD_DOC, doc), ("pdf", RD_PDF, pdf), ("netapps", NET, net), ("maps", MAPS, maps)]
+    regions = [("reader", RD_MAIN, reader), ("doc", RD_DOC, doc), ("pdf", RD_PDF, pdf), ("netapps", NET, net)]
     regions += [("games" + sec, rng, gblobs[sec]) for sec, rng in GAMES.items()]
     spans = sorted((lo, hi, n) for n, (lo, hi), _ in regions)
     for (a0, a1, an), (b0, b1, bn) in zip(spans, spans[1:]):
@@ -159,6 +153,7 @@ def main():
     # ---------------- code ----------------
     for n, (lo, hi), code in regions:
         put(pac, lo, hi, code, n, log)
+    pac[off(MAPS[0]):off(MAPS[1])] = bytes(MAPS[1] - MAPS[0])
     # the reader cave now ends at 0x88ED4400: zero the rest of the old EPUB area below G1 is done by put();
     # old v16 games hub tail / old maps in G0 are overwritten by put(G0)
 
@@ -169,11 +164,10 @@ def main():
     item = bytearray(pac[off(MI + 11 * SL):off(MI + 12 * SL)])
     struct.pack_into("<I", item, 0x00, 0xB0B00)
     struct.pack_into("<I", item, 0x14, 0x4000F001)
-    # Remove Games (0xB0C00, slot 10) from Tools; shift Maps (slot 11) to slot 10, EPUB (0xB0B00) to slot 11
-    pac[off(MI + 10 * SL):off(MI + 11 * SL)] = pac[off(MI + 11 * SL):off(MI + 12 * SL)]
-    pac[off(MI + 11 * SL):off(MI + 12 * SL)] = item
-    pac[off(MI + 12 * SL):off(MI + 14 * SL)] = bytes(2 * SL)
-    w32(pac, b21.MAIN_COUNT, 12)
+    # Remove Games (0xB0C00, slot 10) and Israel Maps (0xB0D00, slot 11) from Tools; put EPUB (0xB0B00) at slot 10
+    pac[off(MI + 10 * SL):off(MI + 11 * SL)] = item
+    pac[off(MI + 11 * SL):off(MI + 14 * SL)] = bytes(3 * SL)
+    w32(pac, b21.MAIN_COUNT, 11)
     # Put Games in Main Menu slot 5 (0x8842A328, replacing Profiles 0x40070090 / 0x8867943D) with custom 48x48 icon
     patch(pac, 0x8842A328, struct.pack("<I", 0x40070090), struct.pack("<I", 0x4000F002), "MainMenu[5] label -> Games", log)
     patch(pac, 0x8842A32C, struct.pack("<I", 0x400000D4), struct.pack("<I", 0x00000000), "MainMenu[5] icon -> custom", log)
@@ -209,9 +203,6 @@ def main():
     # ---------------- post checks ----------------
     if r32(pac, 0x88ED8000 + 0x18) != 0xB0C00 or r32(pac, 0x88ED8000 + 0x1C) != RD_MAIN[0] | 1:
         die("games hook does not chain to the reader")
-    maps_code = bytes(pac[off(MAPS[0]):off(MAPS[1])])
-    if struct.pack("<I", 0x88ED8001) not in maps_code or struct.pack("<I", 0x88ED8021) not in maps_code:
-        die("maps hooks do not chain to the games hooks")
     # every BL/B.W that a mod planted in the firmware (= differs from the PAC before any mod cave,
     # read-only reference) and that lands in a cave must be one of the sites this build re-encoded
     ref_pac = os.path.join(b21.DL, "TEST_6_public_vaada_plus_holybooks_final.pac")
